@@ -54,6 +54,7 @@ This repository contains code and data which corresponds to the paper [[1]](#ref
   - [2b. Tech stack](#2b-tech-stack)
   - [2c. Environment setup](#2c-environment-setup)
   - [2d. Dataset Installation](#2d-dataset-installation)
+  - [2e. ISIC full-data build (Kaggle)](#2e-isic-full-data-build-kaggle)
 - [3. Usage Instructions](#3-usage-instructions)
   - [3a. Train a classifier](#3a-train-a-classifier)
   - [3b. Evaluate an OOD detection method](#3b-evaluate-an-ood-detection-method)
@@ -187,6 +188,35 @@ Download instructions:
 
 Each dataset defines **preset experiment settings** (`setting1`, `setting2`, …) in its config file under `dataset_selection_settings` and `OOD_selection_settings`. These control which classes are in-distribution vs OOD, demographic filters, and train/val/test splitting (including k-fold).
 
+### 2e. ISIC full-data build (Kaggle) — `build_full_csv.py`
+
+Builds the full-scale ISIC dataset for the Part I retrain: per-collection metadata (`isic metadata download`), the artefact-free clean list plus red/black ink images, 224×224 pre-resized images, and pilot-compatible `train.csv`/`valid.csv`. **One collection at a time**: download to a temp dir, keep only needed images, pre-resize, delete the raw download — the disk never holds more than one collection's raw files. Small collections first; collection 70 (2020/train) last. Resumable: existing metadata CSVs and existing final images are reused, so a re-run only fetches what is missing.
+
+**isic-cli patch (required).** The installed `isic-cli` package has a bug in `isic_cli/session.py`: `IsicCliSession(base_url)` must be `IsicCliSession(base_url=base_url)`, or every CLI call fails. The setup step applies it (idempotent, keeps a `.py.orig` backup):
+
+```bash
+pip install isic-cli
+python patch_isic_cli.py     # prints the real session.py lines and exits non-zero if the pattern moved
+```
+
+`kaggle_setup.sh` runs both steps plus a smoke test, and `build_full_csv.py` re-runs the patch at startup (disable with `--skip-patch`).
+
+**Login-gated collections** (some collections need `isic user login`, which is interactive): the script never crashes on them — it detects login/auth output, marks the affected rows `login_required` in the manifest, reports them per collection, and continues. Log in and re-run to fill the gaps.
+
+**Pre-resize (lossless for this pipeline).** Each kept image is stored as `img.convert("RGB").resize((224, 224), Image.BILINEAR)`, saved as **PNG bytes under the original `.jpg` filename** (PIL reads by content). Since the pipeline's first transform is also `T.Resize((224,224))` on a bare `Image.open`, the pre-resized file should feed the model bit-identically; `verify_resize.py` checks this for ~20 sampled images (raw originals are stashed under `data/ISIC/verify_originals/`). **UNTESTED until you run it**: written to mirror the loader and config transform exactly, but never executed on real files — treat its first run as the validation.
+
+**Outputs** (under `data/ISIC/`): `manifest_full.csv` (`path, collection, label, status`; compound statuses joined with `+`, e.g. `no_label+image_missing`), `train.csv` (clean rows) and `valid.csv` (red/black ink rows — the split carries no meaning, `training.py` concatenates them; existing files are backed up to `*.prev_build.csv`), `build_report.txt` (per-collection label coverage and failures), `resize_verification_pairs.csv`, `metadata/meta_<id>.csv`, `logs/`. Rows whose `diagnosis_1` is neither benign nor malignant (or missing) are dropped from the CSVs, and the count is printed and written to the report; rows whose image could not be produced are dropped separately.
+
+**Collection 70 (2020/train)**: 16,656 clean + 78 red/black ink needed images, but the full collection is ~2× larger. It is downloaded whole in this version and the script prints a size estimate from the metadata, warning above ~15 GB. A chunked download (only the needed images, in batches) will be proposed once the `isic image download --help` output confirms which filtering flags exist — paste that output back before deciding.
+
+```bash
+bash kaggle_setup.sh                     # install isic-cli, apply the patch, print --help outputs (paste back)
+python build_full_csv.py --dry-run       # plan only: order, counts, commands; nothing downloaded or written
+python build_full_csv.py                 # full build (resumable; rerun after login-gated failures)
+python verify_resize.py                  # UNTESTED until this run — paste the output back
+```
+
+Run from the repository root (annotation paths in `ISIC_dataloader.py` are CWD-relative). If the working disk is tight, add `--raw-tmp-root /kaggle/tmp/isic_raw` so raw downloads never share the repo disk.
 
 ## 3. Usage Instructions
 
