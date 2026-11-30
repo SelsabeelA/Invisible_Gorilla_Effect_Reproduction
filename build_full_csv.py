@@ -65,13 +65,15 @@ import pandas as pd
 # Constants
 # --------------------------------------------------------------------------
 
-DEFAULT_DOWNLOAD_TEMPLATE = 'isic image download --collections {cid}'
+DEFAULT_DOWNLOAD_TEMPLATE = 'isic image download --collections {cid} {dest}'
 DEFAULT_METADATA_TEMPLATE = 'isic metadata download -c {cid} -o {dest}'
 COLLECTION_70 = 70
 COLLECTION_70_NOTE = (
-    'collection 70 (2020/train) is the largest and is downloaded whole in this '
-    'version; a chunked download will be proposed after the '
-    '`isic image download --help` output is available (README 2e)'
+    'collection 70 (2020/train) is the largest; this version downloads it whole '
+    '(the size estimate prints before it starts). isic-cli 12.8.0 also supports '
+    '--search (DSL) and --limit, so chunked downloading of only the needed subset '
+    'is possible if the search DSL accepts isic_id name filters -- decided by a '
+    'cheap metadata-only probe before 70 is downloaded'
 )
 INK_LIST_PREFIX = '../../data/ISIC_collection_processed/'
 PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
@@ -328,7 +330,7 @@ class MetadataError(RuntimeError):
 
 def download_metadata(cid: int, meta_csv: Path, template: str, logs_dir: Path) -> str:
     """Run the metadata download; return 'ok' or a failure status string."""
-    argv, cwd = build_command(template, cid, meta_csv.parent)
+    argv, cwd = build_command(template, cid, meta_csv)
     eprint(f'[meta] collection {cid}: running: {" ".join(argv)}')
     code, tail = run_streaming(argv, cwd, logs_dir / f'metadata_{cid}.log')
     if code != 0:
@@ -490,7 +492,9 @@ def process_collection(cid: int, needed: dict, labels: dict, present: set,
     missing = [p for p in all_paths
                if labels.get(stem_of(p)) in ('benign', 'malignant')
                and not final_ok(p)]
-    do_download = (bool(missing) or args.force_download) and not args.skip_images
+    meta_ok = meta_status == 'ok'
+    do_download = ((bool(missing) or args.force_download) and not args.skip_images
+                   and (meta_ok or args.force_download))
 
     if do_download:
         raw_dir.mkdir(parents=True, exist_ok=True)
@@ -513,6 +517,8 @@ def process_collection(cid: int, needed: dict, labels: dict, present: set,
             stats['download_status'] = 'ok'
     elif args.skip_images:
         stats['download_status'] = 'not attempted (--skip-images)'
+    elif not meta_ok:
+        stats['download_status'] = 'not attempted (metadata unavailable)'
     else:
         stats['download_status'] = 'skipped (all needed images present)'
 
