@@ -29,18 +29,20 @@ from the CSVs; the dropped count is printed and written to the report. Rows
 whose image file could not be produced are dropped too (they would crash the
 loader); both drop counts are reported separately.
 
-UNTESTED on real ISIC downloads until run on Kaggle. Validated so far:
-  - list parsing / collection mapping / ordering / CSV + report writing:
-    local end-to-end test on a synthetic sandbox
-  - pre-resize: local synthetic-JPEG smoke test
-  - verify_resize.py: NOT executed locally (needs torchvision) -- untested
-    until you run it
-  - the exact `isic image download` output layout/naming is unverified: the
-    command is a template (--download-cmd-template); adjust it once from
-    `isic image download --help` (kaggle_setup.sh prints it). The script fails
-    loudly with diagnostics if the raw layout is unexpected.
-  - collection 70 (2020/train) is downloaded whole and forced last; a chunked
-    download will be proposed once the --help output is known (README 2e).
+Validated on the first real Kaggle run (isic-cli 12.8.0), Phase A: all 24
+smaller collections (70 excluded) built successfully.
+  - CLI commands confirmed against the live help: metadata `-o` takes the CSV
+    file path; `isic image download` takes a positional OUTDIR (plus
+    -s/--search DSL, -c/--collections, -l/--limit); metadata needs no login
+  - build result: 15,756 ok rows (train.csv 14,649 + valid.csv 769),
+    338 rows dropped with no benign/malignant diagnosis_1, 0 image problems
+  - verify_resize.py: 32/32 sampled pairs bit-identical through the loader's
+    Resize((224,224)) -> CenterCrop(224) -> ToTensor prefix
+  - earlier local validation: synthetic sandbox (list parsing / collection
+    mapping / ordering / CSV + report writing) and pre-resize smoke test
+  - collection 70 (2020/train) is downloaded whole and forced last; chunking
+    via the --search DSL (isic_id name filters) is pending a probe on real
+    names (README 2e)
 
 Run from the repository root:  python build_full_csv.py [--dry-run]
 """
