@@ -40,9 +40,9 @@ smaller collections (70 excluded) built successfully.
     Resize((224,224)) -> CenterCrop(224) -> ToTensor prefix
   - earlier local validation: synthetic sandbox (list parsing / collection
     mapping / ordering / CSV + report writing) and pre-resize smoke test
-  - collection 70 (2020/train) is downloaded whole and forced last; chunking
-    via the --search DSL (isic_id name filters) is pending a probe on real
-    names (README 2e)
+  - collection 70 (2020/train) is forced last; whole-download is not viable
+    (~100 GB), so chunked mode exists behind --collection-70-chunks N
+    (isic_id OR-list searches), gated on a DSL probe with real names
 
 Run from the repository root:  python build_full_csv.py [--dry-run]
 """
@@ -71,11 +71,10 @@ DEFAULT_DOWNLOAD_TEMPLATE = 'isic image download --collections {cid} {dest}'
 DEFAULT_METADATA_TEMPLATE = 'isic metadata download -c {cid} -o {dest}'
 COLLECTION_70 = 70
 COLLECTION_70_NOTE = (
-    'collection 70 (2020/train) is the largest; this version downloads it whole '
-    '(the size estimate prints before it starts). isic-cli 12.8.0 also supports '
-    '--search (DSL) and --limit, so chunked downloading of only the needed subset '
-    'is possible if the search DSL accepts isic_id name filters -- decided by a '
-    'cheap metadata-only probe before 70 is downloaded'
+    'collection 70 (2020/train) is ~33k images at ~18 MP; the whole collection '
+    'is far too large for one Kaggle session (~100 GB). Use '
+    '--collection-70-chunks N (isic_id OR-list searches; only the needed '
+    'subset) once the DSL probe passes'
 )
 INK_LIST_PREFIX = '../../data/ISIC_collection_processed/'
 PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
@@ -462,6 +461,75 @@ def ensure_raw_index(raw_dir: Path):
 # Per-collection processing (one collection at a time)
 # --------------------------------------------------------------------------
 
+def chunked_image_prefetch(cid: int, all_paths: list, args, isic_root: Path,
+                           raw_root: Path, logs_dir: Path, stats: dict,
+                           resized_this_run: list, byte_stats: dict) -> str:
+    """Download collection 70's missing images in isic_id OR-list chunks.
+
+    Per chunk: `isic image download --collections 70 --search
+    'isic_id:(A OR B ...)' <chunk_dir>` (the command form verified against
+    isic-cli 12.8.0), pre-resize whatever arrived, then delete the chunk dir --
+    the disk holds only one chunk at a time. Chunks whose images are already
+    present are skipped (resumable). Per-image statuses are left to the
+    caller's generic loop: chunk-resized files appear there as already present,
+    names not found in their chunk end up as image_missing.
+    """
+    per_chunk = args.collection_70_chunks
+
+    def final_ok(rel: str) -> bool:
+        f = isic_root / rel
+        return f.is_file() and png_signature_ok(f)
+
+    info = {}
+    for p in all_paths:
+        info.setdefault(stem_of(p), (p, patient_id_of(p)))
+    stems = sorted(info)
+    chunks = [stems[i:i + per_chunk] for i in range(0, len(stems), per_chunk)]
+    eprint(f'[img ] collection {cid}: chunked mode: {len(stems)} needed name(s) '
+           f'in {len(chunks)} chunk(s) of <= {per_chunk}')
+    had_login = False
+    for j, chunk in enumerate(chunks, 1):
+        if all(final_ok(info[s][0]) for s in chunk):
+            continue                      # chunk already complete (resumable)
+        chunk_dir = raw_root / f'{cid}_chunk{j:03d}'
+        chunk_dir.mkdir(parents=True, exist_ok=True)
+        query = 'isic_id:(' + ' OR '.join(f'isic_id:{info[s][1]}' for s in chunk) + ')'
+        argv = ['isic', 'image', 'download', '--collections', str(cid),
+                '--search', query, chunk_dir.as_posix()]
+        argv += list(args.download_extra_args)
+        eprint(f'[img ] collection {cid}: chunk {j}/{len(chunks)} '
+               f'({len(chunk)} names) -> {chunk_dir.as_posix()}')
+        code, tail = run_streaming(argv, None,
+                                   logs_dir / f'download_{cid}_chunk{j:03d}.log')
+        if code != 0 and looks_like_login_problem('\n'.join(tail)):
+            had_login = True
+            stats['notes'].append(f'chunk {j}: login_required')
+        elif code != 0:
+            stats['notes'].append(f'chunk {j}: download exit={code}')
+        index = index_raw_files(chunk_dir)
+        for s in chunk:
+            rel = info[s][0]
+            if final_ok(rel) or s not in index:
+                continue
+            src = index[s][0]
+            try:
+                (isic_root / rel).parent.mkdir(parents=True, exist_ok=True)
+                pre_resize_to_store(src, isic_root / rel)
+            except Exception as exc:
+                stats['notes'].append(f'resize failed for {rel}: '
+                                      f'{type(exc).__name__}: {exc}')
+                continue
+            if png_signature_ok(isic_root / rel):
+                stats['resized_now'] += 1
+                resized_this_run.append((src, rel))
+                byte_stats['count'] += 1
+                byte_stats['bytes'] += src.stat().st_size
+        shutil.rmtree(chunk_dir, ignore_errors=True)
+    if had_login:
+        return 'login_required (chunked)'
+    return f'ok (chunked: {len(chunks)} chunk(s) of <= {per_chunk} names)'
+
+
 def process_collection(cid: int, needed: dict, labels: dict, present: set,
                        meta_status: str, meta_info, args, isic_root: Path,
                        raw_root: Path, logs_dir: Path, byte_stats: dict,
@@ -495,10 +563,16 @@ def process_collection(cid: int, needed: dict, labels: dict, present: set,
                if labels.get(stem_of(p)) in ('benign', 'malignant')
                and not final_ok(p)]
     meta_ok = meta_status == 'ok'
+    chunk_mode = (bool(args.collection_70_chunks) and cid == COLLECTION_70
+                  and meta_ok and not args.skip_images and bool(missing))
     do_download = ((bool(missing) or args.force_download) and not args.skip_images
                    and (meta_ok or args.force_download))
 
-    if do_download:
+    if chunk_mode:
+        stats['download_status'] = chunked_image_prefetch(
+            cid, all_paths, args, isic_root, raw_root, logs_dir,
+            stats, resized_this_run, byte_stats)
+    elif do_download:
         raw_dir.mkdir(parents=True, exist_ok=True)
         argv, cwd = build_command(args.download_cmd_template, cid, raw_dir)
         argv = argv + list(args.download_extra_args)
@@ -562,7 +636,7 @@ def process_collection(cid: int, needed: dict, labels: dict, present: set,
                     image_status = 'resize_failed'
         elif args.skip_images:
             image_status = 'images_not_attempted'
-        elif stats['download_status'] == 'login_required':
+        elif stats['download_status'].startswith('login_required'):
             image_status = 'login_required'
         elif stats['download_status'] == 'image_download_failed':
             image_status = 'image_download_failed'
@@ -720,6 +794,11 @@ def parse_args():
                    help='command template with {cid} and {dest}')
     p.add_argument('--download-extra-args', nargs='*', default=[],
                    help='extra argv tokens appended to the download command')
+    p.add_argument('--collection-70-chunks', type=int, default=0,
+                   help='collection 70 only: download the missing images in '
+                        'batches of N names via --search "isic_id:(A OR B ...)" '
+                        '(enable only after the DSL probe passes); 0 = download '
+                        'the whole collection (~100 GB -- not viable on Kaggle)')
     p.add_argument('--verify-sample', type=int, default=20,
                    help='approx. number of raw originals stashed for '
                         'verify_resize.py (0 disables)')
@@ -773,6 +852,10 @@ def main():
             print(f'  meta   [{cid}]: {args.metadata_cmd_template.format(cid=cid, dest=f"<root>/metadata/meta_{cid}.csv")}')
             print(f'  images [{cid}]: {" ".join(d_argv + list(args.download_extra_args))}'
                   + ('' if d_cwd is None else f'   (cwd={d_cwd})'))
+        if args.collection_70_chunks and COLLECTION_70 in per_c:
+            n70 = len(per_c[COLLECTION_70]['clean']) + len(per_c[COLLECTION_70]['ink'])
+            print(f'collection 70 would run CHUNKED: {n70} needed name(s) in '
+                  f'batches of {args.collection_70_chunks} (isic_id OR-list searches)')
         print(f'\n{COLLECTION_70_NOTE}.')
         print('Dry run: nothing downloaded, nothing written.')
         return 0
