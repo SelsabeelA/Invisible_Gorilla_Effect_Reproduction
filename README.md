@@ -218,6 +218,13 @@ python verify_resize.py                  # UNTESTED until this run — paste the
 
 Run from the repository root (annotation paths in `ISIC_dataloader.py` are CWD-relative). If the working disk is tight, add `--raw-tmp-root /kaggle/tmp/isic_raw` so raw downloads never share the repo disk.
 
+**Getting the data (for teammates).** Images are never committed to git. Two ways to get the built ISIC dataset (224×224 pre-resized store + `data/ISIC/train.csv`, `valid.csv`, `manifest_full.csv` + the fold CSVs under `data/ISIC/folds/`):
+
+1. **Attach our Kaggle Dataset** — `<KAGGLE_DATASET_NAME>` *(name to be filled in)* — via Add Input → Datasets; it mounts under `/kaggle/input/<name>/`, so link or copy its `data/ISIC/` tree into the repo before running training/evaluation.
+2. **Rebuild from scratch**: `bash kaggle_setup.sh`, then `python build_full_csv.py` (all 25 collections; collection 70 requires `--collection-70-chunks 400` after the DSL probe — see above). Budget ~1–2 h for the 24 smaller collections and ~1–2 h for collection 70's ~50 GB needed subset.
+
+Fold CSVs for Part II: `data/ISIC/folds/fold_0.csv` … `fold_4.csv` — columns `Path, label, split ∈ {train, val, id_test}`, 5-fold StratifiedKFold with `dataset_seed 0` over the artefact-free pool; note that under this pipeline the eval-time ID test set is the fold's `val` split (those rows carry both markers).
+
 ## 3. Usage Instructions
 
 ### 3a. Train a classifier
