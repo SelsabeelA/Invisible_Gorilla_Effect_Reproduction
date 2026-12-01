@@ -13,7 +13,7 @@ Cut order when quota/time is tight: **BP1 → fewer folds → smaller sweeps. Ne
 
 | ID | Task | Status | Notes / blockers |
 |----|------|--------|------------------|
-| #1.3a | Collection 70: chunked download | **in progress** | Chunked mode built + pushed (`5e35227`: `--collection-70-chunks N`, `isic_id` OR-list searches, one ~1.2 GB chunk on disk at a time, resumable per chunk). **Blocked on the DSL probe** (auto cell issued). Whole-70 is impossible: 33,126 imgs @ ~18 MP median ≈ **101 GB**. Fallback if the probe fails: Kaggle-hosted ISIC 2020 dataset — verify names/sizes the same day. |
+| #1.3a | Collection 70: chunked download | **in progress** | Chunked mode built + pushed (`5e35227`: `--collection-70-chunks N`, `isic_id` OR-list searches, one ~1.2 GB chunk on disk at a time, resumable per chunk). **Blocked on the DSL probe** (self-substituting probe issued inside CELL DATA). Whole-70 is impossible: 33,126 imgs @ ~18 MP median ≈ **101 GB**. Fallback if the probe fails: Kaggle-hosted ISIC 2020 dataset — verify names/sizes the same day. Phase A must re-run (session wiped before anything was saved); the old multi-cell sequence is **replaced by ONE idempotent CELL DATA** (bootstrap → probe gate → full build incl. chunked 70 → publish → push). |
 | #1.3b | `export_folds.py`: 5 folds, dataset_seed 0, per-fold CSVs (`Path, label, split ∈ {train, val, id_test}`) | not started | Run ONLY on the FINAL train/valid CSV. Must replicate `Select_dataset.k_fold_cross_val` exactly (StratifiedKFold k=5, shuffle, random_state=0, over the artefact-free pool). Note: under the authors' pipeline the eval-time ID test set IS the fold's val split — flag to Harshit. **Harshit needs these ASAP.** |
 | #1.3c | Commit the derived CSVs by name; README "Getting the data"; notify → Harshit | not started | After #1.3b works: **size-check first** (flag anything > ~20 MB; estimates: train ≈ 2.5–4 MB, valid < 0.1 MB, manifest ≈ 3 MB, 5 fold CSVs ≈ 1.7 MB each), then commit **by name only**: the 5 `data/ISIC/folds/fold_*.csv` + `data/ISIC/train.csv` + `data/ISIC/valid.csv` + `data/ISIC/manifest_full.csv`. **Never images.** README section already added (Kaggle Dataset name is a placeholder until provided). Then tell the user → Harshit message. |
 | #2.2/#2.3 | Training config + fold 0 run | not started | AdamW lr 1e-4; `--weight_decay 0.01` explicit (CLI, not the config value); batch 256 (halve on OOM); 30 epochs (documented reduction from 600 → README edit at this step); `--seed 100 --dataset_seed 0`. Time one epoch; report balanced accuracy + AUC on the val fold vs the 80% always-benign baseline; diagnose before scaling. |
@@ -25,17 +25,20 @@ Cut order when quota/time is tight: **BP1 → fewer folds → smaller sweeps. Ne
 | #8 BP4 | 100-epoch run (one seed) vs 30 epochs | not started | |
 | #8 BP1 | Tune settings on colour charts, test on ink | not started | LAST; needs a small colour-chart download; cut FIRST if tight. |
 | Hand-off | Parnian (Ext1): same splits, seeds, OOD settings as Part I | not started | |
+| #1.3d | Publish the store+CSVs as a Kaggle Dataset (`publish_data.py`) | not started (script written, **UNTESTED**) | Packs `isic_store_224.tar` + key CSVs into a staging dir; `kaggle datasets create`/`version` (create-or-version is automatic); on auth failure keeps the tar and prints manual-upload instructions. |
+| #1.3e | Push small artifacts to GitHub straight from Kaggle (`push_artifacts.py`) | not started (script written, **UNTESTED**) | By-name commit list only (train/valid/manifest/report/pairs + `folds/*` + `metadata/*` when present); files > 20 MB excluded and reported; auth = Kaggle Secret `GITHUB_TOKEN` (PAT, repo scope); fallback = `artifacts_to_commit.zip` + local push. **One-time setup: create the PAT, add the secret, attach it to the notebook.** |
 | Hand-off | Harshit: fold CSVs + final settings | not started | Fold CSVs due immediately after the #1.3c push. |
 | #14 | Repo clean-up: repro README, deviations+patches list, checkpoints via Git LFS or release | not started | Checkpoints NOT in plain git. |
 
 **Threats to the deadline (flagged early):**
 1. **GPU quota (~30 h/week) is the binding constraint.** Rough need: 5×(30-epoch folds) + BP4 (100 epochs) + sweep evals ≈ 25–35 GPU h over two weeks — fits only with care: run *evaluations* on CPU sessions (forward passes only), GPU only for training; the fold-0 epoch timing (#2.3) pins the real numbers.
 2. **Collection 70 probe**: if the DSL rejects `isic_id` searches there is no isic-cli path (whole = 101 GB) → same-day decision on the Kaggle-hosted ISIC 2020 fallback.
-3. **/kaggle/working volatility**: Save Version after every long cell (one session's outputs already lost this way).
+3. **/kaggle/working volatility + the Save & Run workflow**: the user runs Save & Run All and starts a new session per edit — every notebook cell must be standalone and idempotent (CELL DATA design), and long-lived artifacts must live in git (text) + a Kaggle Dataset (image store), never only in a session.
 4. 338 `no_label` rows dropped by design — not a threat; optional value breakdown available.
 
 **Session log:**
 - 2026-11-30 Phase A (24 collections) ×2: 15,756 ok rows (train 14,649 + valid 769), 338 `no_label` drops, 0 image problems; `verify_resize.py` 32/32 bit-identical through the loader's `Resize((224,224))` prefix.
+- 2026-11-30 (later): first attempt at the standalone #1.3a cell failed its own Phase-A sanity check exactly as designed (fresh session, pilot `train.csv` only — 1,017 rows); the earlier session's outputs were gone. Workflow fix shipped: `publish_data.py` + `push_artifacts.py` + one idempotent CELL DATA.
 
 ---
 

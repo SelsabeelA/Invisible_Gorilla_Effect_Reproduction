@@ -220,8 +220,8 @@ Run from the repository root (annotation paths in `ISIC_dataloader.py` are CWD-r
 
 **Getting the data (for teammates).** Images are never committed to git. Two ways to get the built ISIC dataset (224×224 pre-resized store + `data/ISIC/train.csv`, `valid.csv`, `manifest_full.csv` + the fold CSVs under `data/ISIC/folds/`):
 
-1. **Attach our Kaggle Dataset** — `<KAGGLE_DATASET_NAME>` *(name to be filled in)* — via Add Input → Datasets; it mounts under `/kaggle/input/<name>/`, so link or copy its `data/ISIC/` tree into the repo before running training/evaluation.
-2. **Rebuild from scratch**: `bash kaggle_setup.sh`, then `python build_full_csv.py` (all 25 collections; collection 70 requires `--collection-70-chunks 400` after the DSL probe — see above). Budget ~1–2 h for the 24 smaller collections and ~1–2 h for collection 70's ~50 GB needed subset.
+1. **Attach our Kaggle Dataset** — created/updated by `publish_data.py --user <kaggle-username>` from a Kaggle session (default slug `isic-part1-224store`; the exact name is recorded here once created: `<KAGGLE_DATASET_NAME>`). It contains `isic_store_224.tar` (the whole image store) plus the key CSVs and report. Restore in any session: `tar -xf /kaggle/input/<slug>/isic_store_224.tar -C data/ISIC/`. The small artifacts (CSVs, metadata, reports, fold CSVs) are *also* pushed to git by `push_artifacts.py` from the same session.
+2. **Rebuild from scratch**: `bash kaggle_setup.sh`, then `python build_full_csv.py --collection-70-chunks 400` (all 25 collections; collection 70 requires the chunked mode after the DSL probe — see above). Budget ~1–2 h for the 24 smaller collections and ~1–2 h for collection 70's ~50 GB needed subset; every completed part is skipped on re-runs.
 
 Fold CSVs for Part II: `data/ISIC/folds/fold_0.csv` … `fold_4.csv` — columns `Path, label, split ∈ {train, val, id_test}`, 5-fold StratifiedKFold with `dataset_seed 0` over the artefact-free pool; note that under this pipeline the eval-time ID test set is the fold's `val` split (those rows carry both markers).
 
