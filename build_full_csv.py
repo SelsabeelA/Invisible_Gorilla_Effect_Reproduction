@@ -926,8 +926,12 @@ def main():
 
     # --- outputs
     train_n, valid_n = write_manifest_and_csvs(isic_root, header, all_rows, set(clean))
-    pairs = pd.DataFrame(samples, columns=['original_path', 'resized_path', 'collection'])
-    pairs.to_csv(isic_root / 'resize_verification_pairs.csv', index=False)
+    if samples:
+        pd.DataFrame(samples, columns=['original_path', 'resized_path', 'collection']).to_csv(
+            isic_root / 'resize_verification_pairs.csv', index=False)
+    else:
+        eprint('no new verification pairs this run (no raw originals available); '
+               'keeping the existing resize_verification_pairs.csv')
     report, label_dropped, image_dropped = build_report(
         args, isic_root, order, stats_by_c, train_n, valid_n, header,
         len(samples), total_needed)
