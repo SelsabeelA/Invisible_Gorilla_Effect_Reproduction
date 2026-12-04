@@ -104,6 +104,16 @@ documented, justified reduction (grading guide Note 1)."""),
         code("if WITH_CHARTS:\n    !python build_chart_set.py --raw-tmp-root /kaggle/temp/isic_raw"),
         code("!python export_folds.py"),
         code("!cat data/ISIC/build_report.txt | tail -45; cat data/ISIC/folds/folds_summary.csv"),
+        code("# Kaggle API credentials from your secrets (KAGGLE_USERNAME / KAGGLE_KEY must be attached to this notebook)\n"
+             "try:\n"
+             "    from kaggle_secrets import UserSecretsClient\n"
+             "    _c = UserSecretsClient()\n"
+             "    os.environ['KAGGLE_USERNAME'] = _c.get_secret('KAGGLE_USERNAME')\n"
+             "    os.environ['KAGGLE_KEY'] = _c.get_secret('KAGGLE_KEY')\n"
+             "    KAGGLE_USER = os.environ['KAGGLE_USERNAME']\n"
+             "    print('Kaggle credentials loaded for', KAGGLE_USER)\n"
+             "except Exception as e:\n"
+             "    print('no Kaggle secrets -> using KAGGLE_USER from the settings cell;', e)"),
         code("!python publish_data.py --user {KAGGLE_USER} --staging /kaggle/working/publish"),
         code(TOKEN + "\n!python push_artifacts.py --message 'Part I data: CSVs, folds, build report (from Kaggle)'"),
         md("""
