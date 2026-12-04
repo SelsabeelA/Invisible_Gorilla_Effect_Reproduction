@@ -67,12 +67,19 @@ else:
 """
 
 TOKEN = """
+# GitHub PAT (repo scope) from the Kaggle secret; the secret must be attached to this notebook (Add-ons -> Secrets)
 try:
     from kaggle_secrets import UserSecretsClient
-    os.environ['GITHUB_TOKEN'] = UserSecretsClient().get_secret('GITHUB_TOKEN')
-    print('GITHUB_TOKEN secret found')
+    _c = UserSecretsClient()
+    for _n in ['GITHUB_TOKEN', 'GITHUB_PAT', 'GH_TOKEN', 'github_token']:
+        try:
+            os.environ['GITHUB_TOKEN'] = _c.get_secret(_n); print('GitHub token loaded from secret', _n); break
+        except Exception:
+            pass
+    else:
+        print('NO GitHub secret found under the usual names -> results stay in /kaggle/working/out only')
 except Exception as e:
-    print('no GITHUB_TOKEN secret -> push_artifacts.py will write artifacts_to_commit.zip instead')
+    print('kaggle_secrets unavailable:', e)
 """
 
 
@@ -125,17 +132,23 @@ def fold_nb(fold=None, bp4=False):
         tag_args = "--epochs {EPOCHS}"
         eval_args = "--epochs {EPOCHS} --max-minutes {EVAL_MINUTES}"
     train_cmd = f"!python run_fold_training.py --fold {{FOLD}} --out-dir /kaggle/working/out {tag_args}"
+    push_cmd = "!python push_results.py --out-dir /kaggle/working/out --message 'Part I results: {TAG}'"
+    push_cmd = "!python push_results.py --out-dir /kaggle/working/out --message 'Part I results: {TAG}'"
     eval_cmd = f"!python run_ood_eval.py --fold {{FOLD}} --out-dir /kaggle/working/out {eval_args}"
     return notebook([
         md(head),
         code(settings),
         code(SETUP.replace('{EXTRA_PIP}', '')),
         code(RESTORE),
+        code(TOKEN),
         code(train_cmd),
+        code(push_cmd),
         code(eval_cmd),
+        code(push_cmd),
         code("!ls -la /kaggle/working/out /kaggle/working/out/models\n!tail -5 /kaggle/working/out/train_*.log"),
-        md("Download `out/` (or let the aggregate notebook read it). Keep the `.pth` in `out/models/` - Harshit/Parnian "
-           "need it together with `model_row_<seed>.csv`."),
+        md("Results are pushed to GitHub automatically: small files -> `outputs/part1_runs/` on the branch, the checkpoint "
+           "-> GitHub Release `part1-models` (assets `ResNet18_ISIC-<seed>.pth` + `model_row_<seed>.csv`). The push runs "
+           "right after training (the model is safe even if evaluation times out) and again after evaluation."),
     ])
 
 
@@ -143,10 +156,10 @@ def aggregate_nb():
     return notebook([
         md("""
 # 03 - Aggregate Part I / Part III results (CPU session, Internet ON for the git clone)
-Attach as inputs the outputs of the five fold notebooks (and the BP4 notebook). Each notebook's `out/` folder is
-searched recursively, so the attach layout does not matter. Produces every table/figure in `outputs/part1/`."""),
+Reads `outputs/part1_runs/` from the cloned repo (pushed there by the fold notebooks), so no inputs need attaching.
+Produces every table/figure in `/kaggle/working/part1` (download it, or run the same command locally after `git pull`)."""),
         code(SETUP.replace('{EXTRA_PIP}', '')),
-        code("!python aggregate_results.py --inputs /kaggle/input --out-dir /kaggle/working/part1 --bootstrap 2000"),
+        code("!ls outputs/part1_runs\n!python aggregate_results.py --inputs outputs/part1_runs --out-dir /kaggle/working/part1 --bootstrap 2000"),
         code("!ls -R /kaggle/working/part1 | head -40"),
     ])
 

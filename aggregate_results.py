@@ -170,7 +170,7 @@ def pp(x):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('--inputs', nargs='+', default=['out'])
+    ap.add_argument('--inputs', nargs='+', default=['outputs/part1_runs'])
     ap.add_argument('--out-dir', default='outputs/part1')
     ap.add_argument('--bp4-prefix', default='bp4')
     ap.add_argument('--bootstrap', type=int, default=2000)
