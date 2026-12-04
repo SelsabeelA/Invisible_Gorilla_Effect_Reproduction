@@ -26,10 +26,10 @@ import sys
 import zipfile
 
 REPO_SLUG = 'SelsabeelA/Invisible_Gorilla_Effect_Reproduction'
-EXPLICIT = ['data/ISIC/train.csv', 'data/ISIC/valid.csv',
+EXPLICIT = ['data/ISIC/train.csv', 'data/ISIC/valid.csv', 'data/ISIC/test.csv',
             'data/ISIC/manifest_full.csv', 'data/ISIC/build_report.txt',
             'data/ISIC/resize_verification_pairs.csv']
-GLOBS = ['data/ISIC/folds/fold_*.csv', 'data/ISIC/metadata/meta_*.csv']
+GLOBS = ['data/ISIC/folds/*.csv', 'data/ISIC/metadata/meta_*.csv']
 MAX_BYTES = 20 * 1024 * 1024
 
 

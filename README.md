@@ -223,7 +223,20 @@ Run from the repository root (annotation paths in `ISIC_dataloader.py` are CWD-r
 1. **Attach our Kaggle Dataset** — created/updated by `publish_data.py --user <kaggle-username>` from a Kaggle session (default slug `isic-part1-224store`; the exact name is recorded here once created: `<KAGGLE_DATASET_NAME>`). It contains `isic_store_224.tar` (the whole image store) plus the key CSVs and report. Restore in any session: `tar -xf /kaggle/input/<slug>/isic_store_224.tar -C data/ISIC/`. The small artifacts (CSVs, metadata, reports, fold CSVs) are *also* pushed to git by `push_artifacts.py` from the same session.
 2. **Rebuild from scratch**: `bash kaggle_setup.sh`, then `python build_full_csv.py --collection-70-chunks 400` (all 25 collections; collection 70 requires the chunked mode after the DSL probe — see above). Budget ~1–2 h for the 24 smaller collections and ~1–2 h for collection 70's ~50 GB needed subset; every completed part is skipped on re-runs.
 
-Fold CSVs for Part II: `data/ISIC/folds/fold_0.csv` … `fold_4.csv` — columns `Path, label, split ∈ {train, val, id_test}`, 5-fold StratifiedKFold with `dataset_seed 0` over the artefact-free pool; note that under this pipeline the eval-time ID test set is the fold's `val` split (those rows carry both markers).
+Fold CSVs for Part II: `data/ISIC/folds/fold_0.csv` … `fold_4.csv` — columns `Path, label, class, split ∈ {train, val}`, written by `export_folds.py` through the repo's own selection code (5-fold StratifiedKFold, `dataset_seed 0`, over the artefact-free pool). Under this pipeline the held-out `val` split is both the validation set during training and the ID test set at OOD evaluation. `folds/ood_sets.csv` lists the red/black/green ink and colour-chart images present in the store.
+
+### 2f. Part I / III pipeline, deviations from the paper, metric conventions
+
+Standalone Kaggle notebooks live in `notebooks/` (regenerate with `python make_notebooks.py`): `00_data_build` → `01_part1_fold{0..4}` → `02_bp4_longer_run` → `03_aggregate`. Scripts: `run_fold_training.py`, `run_ood_eval.py`, `aggregate_results.py` (details in `PROGRESS.md` §8).
+
+**Deviations from the paper (each justified by the grading guide's Note 1, limited compute):**
+- 30 training epochs instead of 600 (`IGE_EPOCHS`, checked by BP4: one 100-epoch run on fold 0); 5 models (one per fold) instead of 25.
+- ResNet-18 trained with AdamW, lr 1e-4, weight decay 0.01 passed explicitly on the CLI (the config's `weight_decay` is not read by the optimiser), batch 256, MultiStepLR (repo default), `--dataset_seed 0`, `--seed 100+fold`.
+- Collection 70 (2020/train) is capped at `--collection-70-max` clean images (all malignant, seeded random benign sample); the authors' exact image list is therefore a subset and our folds are not the authors' folds.
+- Ten OOD methods: confidence-based MCP, ODIN, ReAct, ViM, SHE, GradNorm; feature-based Mahalanobis, KNN, FeatureNorm, GRAM. MC-Dropout and Deep Ensemble need extra dropout/ensemble training and are replaced by SHE and GradNorm.
+- Authors' bug fixed: `evaluate_OOD_detection_method.py` unpacked the evaluation result wrongly (see notebook cell 1 of the pilot); the loader root needs a trailing slash.
+
+**Metric conventions.** Scores: higher = more in-distribution; ID images are the positive class of AUROC. *gap* = AUROC(similar) − AUROC(dissimilar) in percentage points (red ink similar, black/green dissimilar; colour charts: red similar, blue dissimilar — our assumption). *FPR@TPR80*: an image is flagged OOD when its score ≤ t; t is the ceil(0.8·n_OOD)-th smallest OOD score; the value is the fraction of ID images flagged at that t. *AURC*: the authors' `calculate_aurc` (risk–coverage over ID + the OOD group, ID-task correctness), ported without plotting and tested identical on random inputs. *Paper-style setting*: the sweep setting with the highest mean-over-folds test AUROC, chosen separately per method and OOD group (what the paper does; BP1 contrasts it with tuning on colour charts only and with untuned defaults).
 
 ## 3. Usage Instructions
 

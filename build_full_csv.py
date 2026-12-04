@@ -52,13 +52,16 @@ from __future__ import annotations
 import argparse
 import csv
 import os
+import random
 import re
 import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from collections import Counter, defaultdict, deque
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pandas as pd
@@ -189,16 +192,17 @@ def load_needed(isic_root: Path):
     collection id -> {'clean': [...], 'ink': [...]}.
     """
     clean = read_path_list(isic_root / 'annotations' / 'Training data' / 'training_data.txt')
-    red = [strip_ink_prefix(p) for p in
-           read_path_list(isic_root / 'annotations' / 'Ink_annotations' / 'red.txt')]
-    black = [strip_ink_prefix(p) for p in
-             read_path_list(isic_root / 'annotations' / 'Ink_annotations' / 'black.txt')]
-
     ink_colours = defaultdict(set)
-    for p in red:
-        ink_colours[p].add('red')
-    for p in black:
-        ink_colours[p].add('black')
+    for colour in ('red', 'black', 'green'):
+        lst = isic_root / 'annotations' / 'Ink_annotations' / f'{colour}.txt'
+        if not lst.is_file():
+            continue
+        for p in read_path_list(lst):
+            p = strip_ink_prefix(p)
+            # green is a BP2 extra: tolerate paths outside the 25 known collections
+            if colour == 'green' and collection_for_path(p) is None:
+                continue
+            ink_colours[p].add(colour)
     ink_paths = sorted(ink_colours)
 
     ink_set = set(ink_paths)
@@ -461,6 +465,62 @@ def ensure_raw_index(raw_dir: Path):
 # Per-collection processing (one collection at a time)
 # --------------------------------------------------------------------------
 
+def subsample_clean(paths: list, labels: dict, n: int, seed: int) -> list:
+    """Cap one collection's clean list at n images: keep EVERY malignant image (the minority
+    class; collection 70 is ~98% benign) and fill the rest with a seeded random benign sample.
+    Images without a benign/malignant label are dropped (they would be dropped later anyway)."""
+    mal = sorted(p for p in paths if labels.get(stem_of(p)) == 'malignant')
+    ben = sorted(p for p in paths if labels.get(stem_of(p)) == 'benign')
+    if len(mal) + len(ben) <= n:
+        return sorted(mal + ben)
+    k = max(n - len(mal), 0)
+    return sorted(mal + random.Random(seed).sample(ben, min(k, len(ben))))
+
+
+def fetch_ids_individually(cid: int, rels: list, args, isic_root: Path, raw_root: Path,
+                           logs_dir: Path, stats: dict, byte_stats: dict) -> str:
+    """Download + pre-resize images one isic_id at a time (`--search isic_id:X`, the form the
+    pilot notebook used successfully), a few threads in parallel. Used when only a handful of
+    images are missing, and as the fallback when a chunked OR-list search under-delivers."""
+    raw_root.mkdir(parents=True, exist_ok=True)
+    login_hits = []
+
+    def one(rel):
+        tmp = Path(tempfile.mkdtemp(prefix=f'{cid}_id_', dir=str(raw_root)))
+        try:
+            argv = ['isic', 'image', 'download', '--search', f'isic_id:{patient_id_of(rel)}',
+                    tmp.as_posix()] + list(args.download_extra_args)
+            r = subprocess.run(argv, capture_output=True, text=True)
+            found = index_raw_files(tmp).get(stem_of(rel))
+            if not found:
+                if r.returncode != 0 and looks_like_login_problem(r.stdout + r.stderr):
+                    login_hits.append(rel)
+                return rel, 0
+            (isic_root / rel).parent.mkdir(parents=True, exist_ok=True)
+            pre_resize_to_store(found[0], isic_root / rel)
+            return rel, found[0].stat().st_size
+        except Exception as exc:
+            stats['notes'].append(f'per-id fetch failed for {rel}: {type(exc).__name__}: {exc}')
+            return rel, 0
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    done = 0
+    with ThreadPoolExecutor(max(1, args.per_id_workers)) as ex:
+        for i, (rel, size) in enumerate(ex.map(one, rels), 1):
+            if size and png_signature_ok(isic_root / rel):
+                done += 1
+                stats['resized_now'] += 1
+                byte_stats['count'] += 1
+                byte_stats['bytes'] += size
+            if i % 50 == 0:
+                eprint(f'[img ] collection {cid}: per-id {i}/{len(rels)} (fetched {done})')
+    if login_hits:
+        stats['notes'].append(f'per-id: login_required for {len(login_hits)} image(s)')
+        return f'login_required (per-id, {done}/{len(rels)} fetched)'
+    return f'ok (per-id: {done}/{len(rels)} fetched)'
+
+
 def chunked_image_prefetch(cid: int, all_paths: list, args, isic_root: Path,
                            raw_root: Path, logs_dir: Path, stats: dict,
                            resized_this_run: list, byte_stats: dict) -> str:
@@ -525,6 +585,13 @@ def chunked_image_prefetch(cid: int, all_paths: list, args, isic_root: Path,
                 byte_stats['count'] += 1
                 byte_stats['bytes'] += src.stat().st_size
         shutil.rmtree(chunk_dir, ignore_errors=True)
+        short = [info[s][0] for s in chunk if not final_ok(info[s][0])]
+        if len(short) > len(chunk) // 2:      # OR-list search under-delivered: go image by image
+            eprint(f'[img ] collection {cid}: chunk {j} delivered only '
+                   f'{len(chunk) - len(short)}/{len(chunk)} -> per-id fallback for {len(short)}')
+            stats['notes'].append(f'chunk {j}: per-id fallback for {len(short)}')
+            fetch_ids_individually(cid, short, args, isic_root, raw_root, logs_dir,
+                                   stats, byte_stats)
     if had_login:
         return 'login_required (chunked)'
     return f'ok (chunked: {len(chunks)} chunk(s) of <= {per_chunk} names)'
@@ -568,10 +635,18 @@ def process_collection(cid: int, needed: dict, labels: dict, present: set,
     do_download = ((bool(missing) or args.force_download) and not args.skip_images
                    and (meta_ok or args.force_download))
 
+    per_id_mode = (not chunk_mode and do_download and meta_ok and not args.force_download
+                   and 0 < len(missing) <= args.per_id_threshold
+                   and (not meta_info or len(missing) <= 0.25 * meta_info['rows']))
     if chunk_mode:
         stats['download_status'] = chunked_image_prefetch(
             cid, all_paths, args, isic_root, raw_root, logs_dir,
             stats, resized_this_run, byte_stats)
+    elif per_id_mode:
+        eprint(f'[img ] collection {cid}: only {len(missing)} image(s) missing '
+               f'(<= {args.per_id_threshold}) -> per-id fetch instead of the whole collection')
+        stats['download_status'] = fetch_ids_individually(
+            cid, missing, args, isic_root, raw_root, logs_dir, stats, byte_stats)
     elif do_download:
         raw_dir.mkdir(parents=True, exist_ok=True)
         argv, cwd = build_command(args.download_cmd_template, cid, raw_dir)
@@ -799,6 +874,16 @@ def parse_args():
                         'batches of N names via --search "isic_id:(A OR B ...)" '
                         '(enable only after the DSL probe passes); 0 = download '
                         'the whole collection (~100 GB -- not viable on Kaggle)')
+    p.add_argument('--collection-70-max', type=int, default=0,
+                   help='cap collection 70\'s CLEAN images at N (keeps every malignant image, '
+                        'fills with a seeded random benign sample); 0 = all 16.6k. The 4 red + '
+                        '74 black ink images of 70 are always kept')
+    p.add_argument('--collection-70-seed', type=int, default=0)
+    p.add_argument('--per-id-threshold', type=int, default=300,
+                   help='if a collection (other than chunked 70) is missing <= N needed images, '
+                        'fetch them one isic_id at a time instead of downloading the whole '
+                        'collection')
+    p.add_argument('--per-id-workers', type=int, default=4)
     p.add_argument('--verify-sample', type=int, default=20,
                    help='approx. number of raw originals stashed for '
                         'verify_resize.py (0 disables)')
@@ -898,6 +983,22 @@ def main():
         if info['unexpected_top']:
             eprint(f'[meta] collection {cid}: non-benign/malignant diagnosis_1 '
                    f'values (top): {info["unexpected_top"]}')
+
+    if args.collection_70_max and COLLECTION_70 in per_c:
+        status70, labels70 = meta[COLLECTION_70][0], meta[COLLECTION_70][1]
+        if status70 == 'ok':
+            before = len(per_c[COLLECTION_70]['clean'])
+            per_c[COLLECTION_70]['clean'] = subsample_clean(
+                per_c[COLLECTION_70]['clean'], labels70,
+                args.collection_70_max, args.collection_70_seed)
+            kept = per_c[COLLECTION_70]['clean']
+            n_mal = sum(labels70.get(stem_of(p)) == 'malignant' for p in kept)
+            total_needed = sum(len(v['clean']) + len(v['ink']) for v in per_c.values())
+            print(f'collection 70 capped: {before} -> {len(kept)} clean images '
+                  f'({n_mal} malignant kept in full, {len(kept) - n_mal} benign sampled, '
+                  f'seed {args.collection_70_seed}); total needed rows now {total_needed}')
+        else:
+            eprint(f'WARNING: --collection-70-max ignored: collection 70 metadata is {status70}')
 
     # --- image pass: one collection at a time, small -> large, 70 last
     byte_stats = {'count': 0, 'bytes': 0}

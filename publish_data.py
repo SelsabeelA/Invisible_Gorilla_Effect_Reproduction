@@ -25,9 +25,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-SKIP_DIR_NAMES = {'annotations', 'metadata', 'logs', 'folds'}
+SKIP_DIR_NAMES = {'annotations', 'metadata', 'logs', 'folds', '.raw_tmp'}
 TAR_NAME = 'isic_store_224.tar'
-COPY_FILES = ('train.csv', 'valid.csv', 'manifest_full.csv', 'build_report.txt',
+COPY_FILES = ('train.csv', 'valid.csv', 'test.csv', 'manifest_full.csv', 'build_report.txt',
               'resize_verification_pairs.csv')
 
 
@@ -69,9 +69,9 @@ def main() -> int:
     n_img = count_files(root, dirs)
     print(f'store: {n_img} image files in {len(dirs)} top-level dirs {dirs}; '
           f'train.csv rows: {n_train}')
-    if n_train < 30000:
-        print('WARNING: train.csv looks partial (<30k rows); publishing anyway -- '
-              're-publish after the full build to update the dataset.')
+    if n_train < 14000:
+        print('WARNING: train.csv looks partial (<14k rows; the full non-70 build alone is ~14.6k); '
+              'publishing anyway -- re-publish after the full build to update the dataset.')
 
     staging = Path(args.staging) if args.staging else \
         Path(tempfile.gettempdir()) / 'publish_isic'
