@@ -95,8 +95,8 @@ already-built images are reused.
 set `KAGGLE_USER` below. Whole-collection-70 is ~100 GB, so it is capped (`C70_MAX`) and fetched in chunks - a
 documented, justified reduction (grading guide Note 1)."""),
         code("KAGGLE_USER = 'YOUR_KAGGLE_USERNAME'   # dataset owner for publish_data.py\n"
-             "C70_MAX = 4000        # clean images kept from collection 70 (all malignant + random benign); 0 = all\n"
-             "WITH_CHARTS = True    # BP1 only: also fetch ~800 colour-chart images (SONIC)\n"),
+             "C70_MAX = 2000        # clean images kept from collection 70 (all malignant + random benign); 0 = all\n"
+             "WITH_CHARTS = False   # BP1 only: also fetch ~800 colour-chart images (SONIC); skip unless time allows\n"),
         code(SETUP.replace('{EXTRA_PIP}', 'isic-cli')),
         code(RESTORE_OPTIONAL),
         code("!python build_full_csv.py --raw-tmp-root /kaggle/temp/isic_raw --collection-70-max {C70_MAX} --collection-70-chunks 500"),
