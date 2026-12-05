@@ -189,6 +189,22 @@ deterministically by `export_folds.py` (same code `training.py` uses)."""),
     ])
 
 
+def recover_all_nb():
+    return notebook([
+        md("""
+# 06 - Recover EVERYTHING (CPU, Internet ON)
+One notebook that pushes all finished fold outputs (and the data/fold CSVs) to GitHub and prints a status table.
+Add Input: (a) your ISIC store Dataset, (b) every finished fold notebook (Notebooks tab: f0, f1, f2, f3, f4, bp4 -
+extra or already-pushed ones are harmless). Attach the GitHub secrets (Add-ons -> Secrets). Run All.
+The last cell lists what is on GitHub and which of fold0..fold4, bp4_fold0 are still missing."""),
+        code(SETUP.replace('{EXTRA_PIP}', '')),
+        code("# data CSVs + folds (skipped automatically if the dataset is not attached)\n"
+             "!python restore_store.py --optional && test -f data/ISIC/test.csv && python export_folds.py && "
+             "python push_artifacts.py --message 'Part I data: CSVs, folds (from Kaggle)'"),
+        code("!python recover_all.py"),
+    ])
+
+
 def main():
     out = Path('notebooks')
     out.mkdir(exist_ok=True)
@@ -199,6 +215,7 @@ def main():
     nbs['03_aggregate.ipynb'] = aggregate_nb()
     nbs['04_push_only.ipynb'] = push_only_nb()
     nbs['05_push_data.ipynb'] = push_data_nb()
+    nbs['06_recover_all.ipynb'] = recover_all_nb()
     for name, nb in nbs.items():
         (out / name).write_text(json.dumps(nb, indent=1), encoding='utf-8')
         print('wrote', out / name)
