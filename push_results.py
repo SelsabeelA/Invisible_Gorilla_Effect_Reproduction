@@ -101,7 +101,21 @@ def find_valid_token() -> str:
             continue
         seen.add(tok)
         code, resp = gh('GET', f'https://api.github.com/repos/{REPO_SLUG}', tok, timeout=30)
-        can_push = code == 200 and bool((resp.get('permissions') or {}).get('push'))
+        # the API's `permissions.push` reflects the owner's role even for scope-less tokens on a public repo, so
+        # do what a push does: ask git's receive-pack endpoint for the advertisement (403 without write access)
+        can_push = False
+        if code == 200:
+            import base64
+            auth = base64.b64encode(f'x-access-token:{tok}'.encode()).decode()
+            req = urllib.request.Request(f'https://github.com/{REPO_SLUG}.git/info/refs?service=git-receive-pack',
+                                         headers={'Authorization': f'Basic {auth}', 'User-Agent': 'git/2.40'})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    can_push = r.status == 200
+            except urllib.error.HTTPError as e:
+                code = e.code
+            except Exception:
+                pass
         print(f'  token from {label}: HTTP {code}, ' + ('CAN PUSH' if can_push else
               'read-only / no repo scope -> skipped (recreate it with `repo` scope)' if code == 200 else 'rejected'))
         if can_push:
