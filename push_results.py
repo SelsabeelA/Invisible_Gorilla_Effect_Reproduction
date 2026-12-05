@@ -100,9 +100,11 @@ def find_valid_token() -> str:
         if not tok or tok in seen:
             continue
         seen.add(tok)
-        code, resp = gh('GET', 'https://api.github.com/user', tok, timeout=30)
-        print(f'  token from {label}: HTTP {code}' + (f' ({resp.get("login")})' if code == 200 else ''))
-        if code == 200:
+        code, resp = gh('GET', f'https://api.github.com/repos/{REPO_SLUG}', tok, timeout=30)
+        can_push = code == 200 and bool((resp.get('permissions') or {}).get('push'))
+        print(f'  token from {label}: HTTP {code}, ' + ('CAN PUSH' if can_push else
+              'read-only / no repo scope -> skipped (recreate it with `repo` scope)' if code == 200 else 'rejected'))
+        if can_push:
             return tok
     return ''
 
