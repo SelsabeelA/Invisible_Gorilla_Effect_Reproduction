@@ -158,6 +158,23 @@ Produces every table/figure in `/kaggle/working/part1` (download it, or run the 
     ])
 
 
+def push_only_nb():
+    return notebook([
+        md("""
+# 04 - Push-only: rescue results from a finished fold notebook (CPU, Internet ON)
+Use when a fold notebook's own GitHub push failed (bad token). Steps: Add Input -> *Notebooks* tab -> pick the
+finished fold notebook (its output becomes read-only input), attach your GitHub secrets (Add-ons -> Secrets), Run All.
+Tries every attached secret and uses the first one GitHub accepts."""),
+        code(SETUP.replace('{EXTRA_PIP}', '')),
+        code("import glob\n"
+             "hits = glob.glob('/kaggle/input/**/scores_*.npz', recursive=True)\n"
+             "assert hits, 'no scores_*.npz under /kaggle/input - add the fold notebook output as input'\n"
+             "OUT = os.path.dirname(hits[0]); print('results folder:', OUT)\n"
+             "!ls -la {OUT} {OUT}/models"),
+        code("!python push_results.py --out-dir {OUT} --message 'Part I results (rescued from finished notebook)'"),
+    ])
+
+
 def main():
     out = Path('notebooks')
     out.mkdir(exist_ok=True)
@@ -166,6 +183,7 @@ def main():
         nbs[f'01_part1_fold{k}.ipynb'] = fold_nb(k)
     nbs['02_bp4_longer_run.ipynb'] = fold_nb(bp4=True)
     nbs['03_aggregate.ipynb'] = aggregate_nb()
+    nbs['04_push_only.ipynb'] = push_only_nb()
     for name, nb in nbs.items():
         (out / name).write_text(json.dumps(nb, indent=1), encoding='utf-8')
         print('wrote', out / name)
