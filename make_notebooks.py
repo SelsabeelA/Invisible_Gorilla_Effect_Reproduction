@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+﻿#!/usr/bin/env python
 """make_notebooks.py -- (re)generate the standalone Kaggle notebooks in notebooks/.
 
 Every notebook is thin: it clones the repo branch, restores the ISIC store from the attached Kaggle
@@ -153,7 +153,7 @@ def aggregate_nb():
 Reads `outputs/part1_runs/` from the cloned repo (pushed there by the fold notebooks), so no inputs need attaching.
 Produces every table/figure in `/kaggle/working/part1` (download it, or run the same command locally after `git pull`)."""),
         code(SETUP.replace('{EXTRA_PIP}', '')),
-        code("!ls outputs/part1_runs\n!python aggregate_results.py --inputs outputs/part1_runs --out-dir /kaggle/working/part1 --bootstrap 2000"),
+        code("!ls outputs/part1_runs\n!python aggregate_results.py --inputs outputs/part1_runs --out-dir /kaggle/working/part1 --bootstrap 2000 --paper-csv paper_table2.csv"),
         code("!ls -R /kaggle/working/part1 | head -40"),
         code("# attach the GitHub secrets (Add-ons -> Secrets); pushes tables + figures to outputs/part1/ on the branch\n"
              "!python push_results.py --out-dir /kaggle/working/part1 --dest outputs/part1 --all-files --message 'Part I/III aggregated results'"),
