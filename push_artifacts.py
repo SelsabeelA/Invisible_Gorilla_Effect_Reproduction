@@ -91,7 +91,11 @@ def main() -> int:
         print('nothing staged -- artifacts already up to date')
         return 0
 
-    token = os.environ.get('GITHUB_TOKEN', '')
+    try:
+        from push_results import find_valid_token
+        token = find_valid_token()
+    except Exception:
+        token = os.environ.get('GITHUB_TOKEN', '')
     rc, out = run(['git', '-c', f'user.name={args.user}', '-c', f'user.email={args.email}',
                    'commit', '-m', args.message], token=token)
     print(out[-500:] or '(committed)')

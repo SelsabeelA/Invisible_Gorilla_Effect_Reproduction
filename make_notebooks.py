@@ -175,6 +175,20 @@ Tries every attached secret and uses the first one GitHub accepts."""),
     ])
 
 
+def push_data_nb():
+    return notebook([
+        md("""
+# 05 - Push the data CSVs + fold files to GitHub (CPU, Internet ON)
+Rescue for when notebook 00's own push failed. Attach the published ISIC store Dataset as input and the GitHub
+secrets (Add-ons -> Secrets), then Run All. No images are needed (only the CSVs); the folds are re-derived
+deterministically by `export_folds.py` (same code `training.py` uses)."""),
+        code(SETUP.replace('{EXTRA_PIP}', '')),
+        code(RESTORE),
+        code("!python export_folds.py\n!cat data/ISIC/folds/folds_summary.csv"),
+        code("!python push_artifacts.py --message 'Part I data: CSVs, folds, build report (from Kaggle)'"),
+    ])
+
+
 def main():
     out = Path('notebooks')
     out.mkdir(exist_ok=True)
@@ -184,6 +198,7 @@ def main():
     nbs['02_bp4_longer_run.ipynb'] = fold_nb(bp4=True)
     nbs['03_aggregate.ipynb'] = aggregate_nb()
     nbs['04_push_only.ipynb'] = push_only_nb()
+    nbs['05_push_data.ipynb'] = push_data_nb()
     for name, nb in nbs.items():
         (out / name).write_text(json.dumps(nb, indent=1), encoding='utf-8')
         print('wrote', out / name)
