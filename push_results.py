@@ -78,6 +78,35 @@ def upload_asset(token, rel, path: Path):
     return ok
 
 
+SECRET_NAMES = ['GITHUB_PAT', 'GIT_TOKEN', 'GITHUB_TOKEN', 'GH_TOKEN', 'github_token']
+
+
+def find_valid_token() -> str:
+    """Try the env token, then every plausible Kaggle secret; return the first one GitHub accepts."""
+    cands = [('env GITHUB_TOKEN', os.environ.get('GITHUB_TOKEN', ''))]
+    try:
+        from kaggle_secrets import UserSecretsClient
+        client = UserSecretsClient()
+        for n in SECRET_NAMES:
+            try:
+                cands.append((f'secret {n}', client.get_secret(n)))
+            except Exception:
+                pass
+    except Exception:
+        pass
+    seen = set()
+    for label, tok in cands:
+        tok = (tok or '').strip().strip('"').strip("'")
+        if not tok or tok in seen:
+            continue
+        seen.add(tok)
+        code, resp = gh('GET', 'https://api.github.com/user', tok, timeout=30)
+        print(f'  token from {label}: HTTP {code}' + (f' ({resp.get("login")})' if code == 200 else ''))
+        if code == 200:
+            return tok
+    return ''
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--out-dir', default='out')
@@ -89,7 +118,7 @@ def main() -> int:
     ap.add_argument('--message', default='Part I results from Kaggle')
     args = ap.parse_args()
 
-    token = os.environ.get('GITHUB_TOKEN', '')
+    token = find_valid_token()
     out = Path(args.out_dir)
     small = sorted({Path(p) for pat in SMALL for p in glob.glob(str(out / pat))})
     small += sorted(Path(p) for p in glob.glob(str(out / 'models' / 'model_row_*.csv')))
