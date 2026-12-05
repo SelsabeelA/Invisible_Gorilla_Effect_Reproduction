@@ -118,12 +118,15 @@ def main() -> int:
     ap.add_argument('--user', default='SelsabeelA')
     ap.add_argument('--email', default='selsabeel.albaqir@gmail.com')
     ap.add_argument('--message', default='Part I results from Kaggle')
+    ap.add_argument('--all-files', action='store_true', help='push every file in --out-dir (no name filter)')
     args = ap.parse_args()
 
     token = find_valid_token()
     out = Path(args.out_dir)
     small = sorted({Path(p) for pat in SMALL for p in glob.glob(str(out / pat))})
     small += sorted(Path(p) for p in glob.glob(str(out / 'models' / 'model_row_*.csv')))
+    if args.all_files:      # e.g. the aggregated tables/figures: push every file in the folder (flat)
+        small = sorted(p for p in out.rglob('*') if p.is_file())
     ckpts = sorted(Path(p) for p in glob.glob(str(out / 'models' / '*.pth')))
     if not (small or ckpts):
         print(f'nothing to push in {out}')

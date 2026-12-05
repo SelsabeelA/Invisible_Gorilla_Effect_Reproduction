@@ -155,6 +155,8 @@ Produces every table/figure in `/kaggle/working/part1` (download it, or run the 
         code(SETUP.replace('{EXTRA_PIP}', '')),
         code("!ls outputs/part1_runs\n!python aggregate_results.py --inputs outputs/part1_runs --out-dir /kaggle/working/part1 --bootstrap 2000"),
         code("!ls -R /kaggle/working/part1 | head -40"),
+        code("# attach the GitHub secrets (Add-ons -> Secrets); pushes tables + figures to outputs/part1/ on the branch\n"
+             "!python push_results.py --out-dir /kaggle/working/part1 --dest outputs/part1 --all-files --message 'Part I/III aggregated results'"),
     ])
 
 
