@@ -40,30 +40,14 @@ os.makedirs('/kaggle/temp', exist_ok=True)
 """
 
 RESTORE = """
-# restore the 224px ISIC image store + CSVs from the attached Kaggle Dataset (Add Input -> your dataset)
-import glob, shutil
-tars = glob.glob('/kaggle/input/*/isic_store_224.tar')
-assert tars, 'Attach the ISIC store Kaggle Dataset (right panel -> Add Input) before running'
-src = os.path.dirname(tars[0]); print('using', src)
-!tar -xf {tars[0]} -C data/ISIC/
-for f in ['train.csv', 'valid.csv', 'test.csv']:
-    if os.path.exists(f'{src}/{f}'):
-        shutil.copy(f'{src}/{f}', 'data/ISIC/')
-!ls data/ISIC | head -30
+# restore the 224px ISIC image store + CSVs from the attached Kaggle Dataset (Add Input -> your dataset);
+# works whether Kaggle shows the dataset as a .tar or as an already-unpacked folder
+!python restore_store.py
 """
 
 RESTORE_OPTIONAL = """
 # resume from a previous dataset version if one is attached (otherwise build from scratch)
-import glob, shutil
-tars = glob.glob('/kaggle/input/*/isic_store_224.tar')
-if tars:
-    src = os.path.dirname(tars[0]); print('resuming from', src)
-    !tar -xf {tars[0]} -C data/ISIC/
-    for f in ['train.csv', 'valid.csv', 'test.csv']:
-        if os.path.exists(f'{src}/{f}'):
-            shutil.copy(f'{src}/{f}', 'data/ISIC/')
-else:
-    print('no previous store attached -> building from scratch')
+!python restore_store.py --optional
 """
 
 TOKEN = """
