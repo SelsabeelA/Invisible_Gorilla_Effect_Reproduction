@@ -1,0 +1,6 @@
+method,fold,delta_AUROC
+MCP,0,-0.076780
+ODIN,0,-0.068795
+ReAct,0,-0.167333
+Mahalanobis,0,0.308035
+KNN,0,0.236368

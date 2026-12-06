@@ -1,0 +1,41 @@
+device=cuda seed=104 fold=4
+dissimilar colours=['black']
+train=14816 val=3719 id_test=3719 ink_similar=22 ink_dissimilar=863
+batch_size=128 accum_steps=2 effective_batch=256 checkpoint=last
+epoch 1/30 train_loss=0.5590 val_acc=0.7542
+epoch 2/30 train_loss=0.4953 val_acc=0.7776
+epoch 3/30 train_loss=0.4770 val_acc=0.7835
+epoch 4/30 train_loss=0.4629 val_acc=0.7658
+epoch 5/30 train_loss=0.4540 val_acc=0.7835
+epoch 6/30 train_loss=0.4478 val_acc=0.7868
+epoch 7/30 train_loss=0.4417 val_acc=0.7983
+epoch 8/30 train_loss=0.4367 val_acc=0.7550
+epoch 9/30 train_loss=0.4148 val_acc=0.8077
+epoch 10/30 train_loss=0.4105 val_acc=0.8142
+epoch 11/30 train_loss=0.4049 val_acc=0.8112
+epoch 12/30 train_loss=0.4016 val_acc=0.8104
+epoch 13/30 train_loss=0.4024 val_acc=0.8115
+epoch 14/30 train_loss=0.4026 val_acc=0.8204
+epoch 15/30 train_loss=0.3983 val_acc=0.8110
+epoch 16/30 train_loss=0.3960 val_acc=0.8177
+epoch 17/30 train_loss=0.3938 val_acc=0.8155
+epoch 18/30 train_loss=0.3940 val_acc=0.8153
+epoch 19/30 train_loss=0.3940 val_acc=0.8137
+epoch 20/30 train_loss=0.3918 val_acc=0.8137
+epoch 21/30 train_loss=0.3918 val_acc=0.8153
+epoch 22/30 train_loss=0.3926 val_acc=0.8169
+epoch 23/30 train_loss=0.3910 val_acc=0.8174
+epoch 24/30 train_loss=0.3937 val_acc=0.8172
+epoch 25/30 train_loss=0.3920 val_acc=0.8161
+epoch 26/30 train_loss=0.3934 val_acc=0.8172
+epoch 27/30 train_loss=0.3922 val_acc=0.8158
+epoch 28/30 train_loss=0.3907 val_acc=0.8158
+epoch 29/30 train_loss=0.3936 val_acc=0.8158
+epoch 30/30 train_loss=0.3924 val_acc=0.8169
+using final-epoch model, val_acc=0.8169 (checkpoint /runs/fold4/last_seed104_fold4.pt)
+MCP: similar=- AUROC=0.6384 | dissimilar=- AUROC=0.6801
+ODIN: similar=T=10,eps=0.01 AUROC=0.6618 | dissimilar=T=100,eps=0.0001 AUROC=0.6783
+ReAct: similar=p=0.9 AUROC=0.6161 | dissimilar=p=0.9 AUROC=0.6904
+Mahalanobis: similar=block=6 AUROC=0.6736 | dissimilar=block=6 AUROC=0.3659
+KNN: similar=k=1 AUROC=0.7925 | dissimilar=k=1 AUROC=0.5570
+wrote /runs/fold4/results.csv
