@@ -37,17 +37,44 @@ ANNOT_DIR = {'pill': 'Pill', 'metal_nut': 'Metal nut'}
 ANNOT_COLOURS = {'pill': ['red', 'yellow'], 'metal_nut': ['black', 'blue']}
 
 
-def find_src(given: str | None) -> Path:
-    cands = [Path(given)] if given else []
-    if not cands:
-        root = Path('/kaggle/input')
-        if root.exists():
-            cands = [p.parent for p in root.glob('**/metal_nut') if (p / 'test').is_dir()]
-    for c in cands:
-        if (c / 'pill' / 'test').is_dir() and (c / 'metal_nut' / 'test').is_dir():
+def _norm(name: str) -> str:
+    return name.lower().replace(' ', '_').replace('-', '_')
+
+
+def _child(d: Path, name: str):
+    """child directory of d whose normalised name equals `name` (case/space/dash-insensitive)."""
+    for c in d.iterdir():
+        if c.is_dir() and _norm(c.name) == name:
             return c
-    raise SystemExit('MVTec AD not found: pass --src <folder containing pill/ and metal_nut/> '
-                     '(on Kaggle: attach an MVTec AD dataset as input)')
+    return None
+
+
+def find_src(given: str | None) -> dict:
+    """{'pill': Path, 'metal_nut': Path}: the two category folders, each with train/ and test/ below it.
+    Searches --src (default /kaggle/input) up to 5 levels deep; tolerates case, spaces and extra nesting."""
+    root = Path(given or '/kaggle/input')
+    if root.exists():
+        stack = [(root, 0)]
+        while stack:
+            d, depth = stack.pop()
+            try:
+                pill, nut = _child(d, 'pill'), _child(d, 'metal_nut')
+            except OSError:
+                continue
+            if pill and nut and all(_child(x, s) for x in (pill, nut) for s in ('train', 'test')):
+                return {'pill': pill, 'metal_nut': nut}
+            if depth < 5:
+                try:
+                    stack += [(c, depth + 1) for c in sorted(d.iterdir()) if c.is_dir()]
+                except OSError:
+                    pass
+    shown = []
+    if root.exists():
+        for p in sorted(root.rglob('*'))[:60]:
+            if p.is_dir() and len(p.relative_to(root).parts) <= 3:
+                shown.append(str(p.relative_to(root)))
+    raise SystemExit(f'MVTec AD pill/ and metal_nut/ (each with train/ and test/) not found under {root}. '
+                     f'Pass --src <folder>. First folders seen:\n  ' + '\n  '.join(shown))
 
 
 def resize_one(job):
@@ -65,20 +92,21 @@ def main() -> int:
     ap.add_argument('--dest', default='data/MVTec')
     ap.add_argument('--workers', type=int, default=8)
     args = ap.parse_args()
-    src, dest = find_src(args.src), Path(args.dest)
-    print('MVTec AD source:', src)
+    srcs, dest = find_src(args.src), Path(args.dest)
+    print('MVTec AD source folders:', {k: str(v) for k, v in srcs.items()})
 
     rows, jobs = [], []
     for folder, obj in OBJECTS.items():
-        base = src / folder
+        base = srcs[folder]
         for split in ('train', 'test'):
-            for d in sorted(p for p in (base / split).iterdir() if p.is_dir()):
-                for img in sorted(d.glob('*.png')):
-                    rel = f'{folder}/{split}/{d.name}/{img.name}'
-                    row = {'Path': rel, 'Object': obj, 'split': split, 'defect': d.name, 'index': img.stem,
+            for d in sorted(p for p in _child(base, split).iterdir() if p.is_dir()):
+                dname = _norm(d.name)                       # e.g. 'Faulty_Imprint' -> 'faulty_imprint'
+                for img in sorted(p for p in d.iterdir() if p.suffix.lower() in ('.png', '.jpg', '.jpeg')):
+                    rel = f'{folder}/{split}/{dname}/{img.stem}.png'
+                    row = {'Path': rel, 'Object': obj, 'split': split, 'defect': dname, 'index': img.stem,
                            **{c: 0 for c in CLASS_COLS}}
-                    if d.name in DEFECT_TO_COL:
-                        row[DEFECT_TO_COL[d.name]] = 1
+                    if dname in DEFECT_TO_COL:
+                        row[DEFECT_TO_COL[dname]] = 1
                     rows.append(row)
                     jobs.append((img, dest / rel))
     df = pd.DataFrame(rows)
