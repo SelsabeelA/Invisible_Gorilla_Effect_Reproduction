@@ -1,3 +1,4 @@
+import os
 import torchvision.transforms as T
 import torch
 import numpy as np
@@ -7,7 +8,7 @@ from source.util.general_utils import DefaultDict
 Database_class = Dataset_class
 
 #Training parameters
-num_epochs = 600
+num_epochs = int(os.environ.get('IGE_EPOCHS', 600))  # 600 = the paper's / repo default; IGE_EPOCHS overrides
 momentum = 0.9 
 weight_decay = 1e-2
 lr_milestones = [int(num_epochs*0.25),int(num_epochs*0.5),int(num_epochs*0.75)]
@@ -25,7 +26,7 @@ image_size = 224
 
 # location of data
 root = 'data/MVTec/'
-loader_root = 'data/MVTec'
+loader_root = 'data/MVTec/'  # trailing slash: Dataset_class concatenates loader_root + Path (Path has no leading '/')
 df_name = 'MVTec'
 
 def database_specific_selections(dataset,selections={},**kwargs):

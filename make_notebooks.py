@@ -207,6 +207,46 @@ The last cell lists what is on GitHub and which of fold0..fold4, bp4_fold0 are s
     ])
 
 
+MV_BRANCH = 'mvtec'          # change to 'main' (here and in run_mvtec_all.py --branch) once the branch is merged
+SETUP_MV = SETUP.replace(f'-b {BRANCH} ', f'-b {MV_BRANCH} ')
+
+
+def mvtec_nb(obj):
+    label = {'pill': 'Pill', 'metal_nut': 'Metal nut'}[obj]
+    return notebook([
+        md(f"""
+# 10 - MVTec {label}: train + evaluate all models (GPU), results pushed to GitHub
+Part I / H3. Per model (repeat x fold): train ResNet-18 (600 epochs, the repo default) -> evaluate 41 sweep settings on
+the hand-annotated ink images -> push scores to `outputs/mvtec_runs/` on branch `{MV_BRANCH}` and the checkpoint to the
+GitHub Release `mvtec-models`. Resumable: models already on the branch are skipped, so a restart (or a second session
+with the same settings) never repeats work.
+
+**Setup:** Internet ON, GPU (P100 or T4 x2), **Add Input -> an MVTec AD dataset** (search "mvtec ad", folder layout
+`pill/`, `metal_nut/`, ...), attach the GitHub secrets (Add-ons -> Secrets). Order of work is repeat-major, so a
+partial run still gives complete 5-fold repeats. Run one notebook per object in parallel."""),
+        code(f"OBJECT = '{obj}'\nREPEATS = '0 1'      # dataset_seed repeats of the 5-fold split (paper: 5); '0' = 5 models, '0 1' = 10\n"
+             "EPOCHS = 600\nMAX_HOURS = 9.5      # stops cleanly between models; everything finished is already pushed\n"),
+        code(SETUP_MV.replace('{EXTRA_PIP}', '')),
+        code("!python mvtec_build_csv.py"),
+        code("!python run_mvtec_all.py --objects {OBJECT} --repeats {REPEATS} --epochs {EPOCHS} "
+             "--out-dir /kaggle/working/out --max-hours {MAX_HOURS} --branch " + MV_BRANCH),
+        code("!ls -la /kaggle/working/out | head -40"),
+    ])
+
+
+def mvtec_aggregate_nb():
+    return notebook([
+        md(f"""
+# 12 - MVTec aggregate (CPU, Internet ON, attach the GitHub secrets)
+Reads `outputs/mvtec_runs/` from branch `{MV_BRANCH}`, writes tables + figure to `/kaggle/working/mvtec` and pushes them
+to `outputs/mvtec/`. Run after both object notebooks have pushed (the summary says how many models each object has)."""),
+        code(SETUP_MV.replace('{EXTRA_PIP}', '')),
+        code("!ls outputs/mvtec_runs | head -5\n!python aggregate_mvtec.py --inputs outputs/mvtec_runs --out-dir /kaggle/working/mvtec --bootstrap 1000"),
+        code("!python push_results.py --out-dir /kaggle/working/mvtec --dest outputs/mvtec --all-files --branch " + MV_BRANCH
+             + " --message 'MVTec aggregated results (H3)'"),
+    ])
+
+
 def main():
     out = Path('notebooks')
     out.mkdir(exist_ok=True)
@@ -218,6 +258,9 @@ def main():
     nbs['04_push_only.ipynb'] = push_only_nb()
     nbs['05_push_data.ipynb'] = push_data_nb()
     nbs['06_recover_all.ipynb'] = recover_all_nb()
+    nbs['10_mvtec_pill.ipynb'] = mvtec_nb('pill')
+    nbs['11_mvtec_metal_nut.ipynb'] = mvtec_nb('metal_nut')
+    nbs['12_mvtec_aggregate.ipynb'] = mvtec_aggregate_nb()
     for name, nb in nbs.items():
         (out / name).write_text(json.dumps(nb, indent=1), encoding='utf-8')
         print('wrote', out / name)
