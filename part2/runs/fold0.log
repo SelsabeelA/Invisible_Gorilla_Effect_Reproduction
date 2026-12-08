@@ -1,0 +1,41 @@
+device=cuda seed=100 fold=0
+dissimilar colours=['black']
+train=14800 val=3727 id_test=3727 ink_similar=22 ink_dissimilar=863
+batch_size=128 accum_steps=2 effective_batch=256 checkpoint=last
+epoch 1/30 train_loss=0.5377 val_acc=0.7687
+epoch 2/30 train_loss=0.4983 val_acc=0.7843
+epoch 3/30 train_loss=0.4703 val_acc=0.7950
+epoch 4/30 train_loss=0.4624 val_acc=0.7955
+epoch 5/30 train_loss=0.4492 val_acc=0.7910
+epoch 6/30 train_loss=0.4441 val_acc=0.7921
+epoch 7/30 train_loss=0.4399 val_acc=0.7896
+epoch 8/30 train_loss=0.4380 val_acc=0.8031
+epoch 9/30 train_loss=0.4178 val_acc=0.8170
+epoch 10/30 train_loss=0.4071 val_acc=0.8049
+epoch 11/30 train_loss=0.4033 val_acc=0.8090
+epoch 12/30 train_loss=0.4056 val_acc=0.8146
+epoch 13/30 train_loss=0.4012 val_acc=0.8119
+epoch 14/30 train_loss=0.4008 val_acc=0.8087
+epoch 15/30 train_loss=0.3994 val_acc=0.8143
+epoch 16/30 train_loss=0.3949 val_acc=0.8127
+epoch 17/30 train_loss=0.3931 val_acc=0.8108
+epoch 18/30 train_loss=0.3949 val_acc=0.8087
+epoch 19/30 train_loss=0.3934 val_acc=0.8127
+epoch 20/30 train_loss=0.3942 val_acc=0.8106
+epoch 21/30 train_loss=0.3926 val_acc=0.8127
+epoch 22/30 train_loss=0.3925 val_acc=0.8103
+epoch 23/30 train_loss=0.3929 val_acc=0.8116
+epoch 24/30 train_loss=0.3924 val_acc=0.8087
+epoch 25/30 train_loss=0.3924 val_acc=0.8111
+epoch 26/30 train_loss=0.3929 val_acc=0.8098
+epoch 27/30 train_loss=0.3918 val_acc=0.8111
+epoch 28/30 train_loss=0.3921 val_acc=0.8108
+epoch 29/30 train_loss=0.3913 val_acc=0.8095
+epoch 30/30 train_loss=0.3928 val_acc=0.8098
+using final-epoch model, val_acc=0.8098 (checkpoint /runs/fold0/last_seed100_fold0.pt)
+MCP: similar=- AUROC=0.6188 | dissimilar=- AUROC=0.6956
+ODIN: similar=T=100,eps=0.01 AUROC=0.6261 | dissimilar=T=100,eps=0.0001 AUROC=0.6949
+ReAct: similar=p=0.9 AUROC=0.4896 | dissimilar=p=0.9 AUROC=0.6570
+Mahalanobis: similar=block=6 AUROC=0.7445 | dissimilar=block=6 AUROC=0.4365
+KNN: similar=k=1 AUROC=0.8207 | dissimilar=k=1 AUROC=0.5844
+wrote /runs/fold0/results.csv

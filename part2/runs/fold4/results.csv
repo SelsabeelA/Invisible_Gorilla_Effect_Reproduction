@@ -1,0 +1,11 @@
+method,artefact,similar/dissimilar,fold,AUROC,AURC,FPR@TPR80
+MCP,ink,similar,4,0.638429,0.003200,0.636364
+MCP,ink,dissimilar,4,0.680058,0.102059,0.641947
+ODIN,ink,similar,4,0.661823,0.002821,0.681818
+ODIN,ink,dissimilar,4,0.678280,0.102521,0.641947
+ReAct,ink,similar,4,0.616124,0.003728,0.681818
+ReAct,ink,dissimilar,4,0.690392,0.102244,0.566628
+Mahalanobis,ink,similar,4,0.673629,0.002653,0.681818
+Mahalanobis,ink,dissimilar,4,0.365897,0.232380,0.940904
+KNN,ink,similar,4,0.792454,0.001597,0.363636
+KNN,ink,dissimilar,4,0.556974,0.137322,0.815759

@@ -1,0 +1,10 @@
+# Large or third-party files. Recreate them as described in README.md ("Not in git").
+data_full/
+data_sample/
+inputs/paper.pdf
+inputs/paper.txt
+inputs/pages/
+jplag.jar
+jplag_run/
+*.pt
+__pycache__/
