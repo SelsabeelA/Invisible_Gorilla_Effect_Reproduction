@@ -1,0 +1,35 @@
+{
+  "tag": "mvtec_pill_r1_f1",
+  "dataset": "MVTec",
+  "object": "pill",
+  "fold": 1,
+  "repeat": 1,
+  "seed": 311,
+  "epochs": 600,
+  "n_id": 77,
+  "n_ood": 18,
+  "ood_counts": {
+    "red": 12,
+    "yellow": 6
+  },
+  "id_metrics": {
+    "accuracy": 0.8051948051948052,
+    "balanced_accuracy": 0.4032203389830508,
+    "majority_class_baseline": 0.7662337662337663,
+    "n": 77
+  },
+  "n_series": 432,
+  "n_failed_configs": 0,
+  "minutes": 1.0,
+  "git": "4e0591c",
+  "cuda": true,
+  "gpus": 2,
+  "grid_size": 41,
+  "class_names": [
+    "good",
+    "contamination",
+    "crack",
+    "faulty_imprint",
+    "scratch"
+  ]
+}
