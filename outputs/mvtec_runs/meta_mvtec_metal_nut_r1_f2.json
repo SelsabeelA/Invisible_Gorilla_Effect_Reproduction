@@ -1,0 +1,34 @@
+{
+  "tag": "mvtec_metal_nut_r1_f2",
+  "dataset": "MVTec",
+  "object": "metal_nut",
+  "fold": 2,
+  "repeat": 1,
+  "seed": 412,
+  "epochs": 600,
+  "n_id": 63,
+  "n_ood": 16,
+  "ood_counts": {
+    "black": 8,
+    "blue": 8
+  },
+  "id_metrics": {
+    "accuracy": 0.9365079365079365,
+    "balanced_accuracy": 0.8447916666666666,
+    "majority_class_baseline": 0.7619047619047619,
+    "n": 63
+  },
+  "n_series": 431,
+  "n_failed_configs": 1,
+  "minutes": 0.9,
+  "git": "4e0591c",
+  "cuda": true,
+  "gpus": 2,
+  "grid_size": 41,
+  "class_names": [
+    "good",
+    "bent",
+    "flip",
+    "scratch"
+  ]
+}
