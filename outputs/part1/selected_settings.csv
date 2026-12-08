@@ -1,0 +1,31 @@
+protocol,method,ood_set,skey
+paper_style,MCP,ink_red,MCP|default|MCP
+paper_style,MCP,ink_black,MCP|default|MCP
+paper_style,ODIN,ink_red,"ODIN|temperature=1 noiseMagnitude=0.01|ODIN (T=1.0, noiseMagnitude=0.01)"
+paper_style,ODIN,ink_black,"ODIN|temperature=1 noiseMagnitude=0|ODIN (T=1.0, noiseMagnitude=0.0)"
+paper_style,ReAct,ink_red,ReAct|ReAct_percentile=0.7|ReAct (percentile: 0.7)
+paper_style,ReAct,ink_black,ReAct|ReAct_percentile=0.9|ReAct (percentile: 0.9)
+paper_style,ViM,ink_red,"ViM|ViM_alpha=0.75 Feature_based_Dim=5|ViM (alpha=0.75, D=5)"
+paper_style,ViM,ink_black,"ViM|ViM_alpha=0.75 Feature_based_Dim=5|ViM (alpha=0.75, D=5)"
+paper_style,SHE,ink_red,SHE|default|SHE
+paper_style,SHE,ink_black,SHE|default|SHE
+paper_style,gradnorm,ink_red,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=layer2.0.bn2.bias, summation_method=l1)"
+paper_style,gradnorm,ink_black,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=layer2.1.conv2.weight, summation_method=l1)"
+paper_style,mahalanobis,ink_red,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer4.0.conv1)
+paper_style,mahalanobis,ink_black,mahalanobis|mahalanobis_module=all|Mahalanobis (module fc)
+paper_style,KNN,ink_red,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer2.0.bn1)"
+paper_style,KNN,ink_black,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer4.0.bn1)"
+paper_style,FeatureNorm,ink_red,FeatureNorm|default|FeatureNorm (module=layer4.1.conv2)
+paper_style,FeatureNorm,ink_black,FeatureNorm|default|FeatureNorm (module=layer4.1.conv2)
+paper_style,GRAM,ink_red,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"
+paper_style,GRAM,ink_black,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"
+bp1_chart_tuned,MCP,both_ink,MCP|default|MCP
+bp1_chart_tuned,ODIN,both_ink,"ODIN|temperature=100 noiseMagnitude=0.1|ODIN (T=100.0, noiseMagnitude=0.1)"
+bp1_chart_tuned,ReAct,both_ink,ReAct|ReAct_percentile=0.8|ReAct (percentile: 0.8)
+bp1_chart_tuned,ViM,both_ink,"ViM|ViM_alpha=0.25 Feature_based_Dim=20|ViM (alpha=0.25, D=20)"
+bp1_chart_tuned,SHE,both_ink,SHE|default|SHE
+bp1_chart_tuned,gradnorm,both_ink,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=conv1.weight, summation_method=l1)"
+bp1_chart_tuned,mahalanobis,both_ink,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer3)
+bp1_chart_tuned,KNN,both_ink,"KNN|mahalanobis_module=all n_neighbours=20|KNN (n_neighbours 20,module layer3.1.bn1)"
+bp1_chart_tuned,FeatureNorm,both_ink,FeatureNorm|default|FeatureNorm (module=layer4.0.bn1)
+bp1_chart_tuned,GRAM,both_ink,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"

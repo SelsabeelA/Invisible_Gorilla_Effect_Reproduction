@@ -1,0 +1,35 @@
+{
+  "tag": "fold1",
+  "fold": 1,
+  "seed": 101,
+  "epochs": 30,
+  "n_id": 3730,
+  "n_ood": 1593,
+  "ood_counts": {
+    "ink_red": 23,
+    "ink_black": 824,
+    "ink_green": 25,
+    "chart_red": 321,
+    "chart_blue": 400
+  },
+  "id_metrics": {
+    "accuracy": 0.7627345844504021,
+    "balanced_accuracy": 0.773148367088387,
+    "auc_malignant": 0.8559122220448312,
+    "always_benign_baseline": 0.7187667560321715,
+    "n": 3730
+  },
+  "n_series": 432,
+  "n_failed_configs": 0,
+  "minutes": 32.2,
+  "git": "06efd4d",
+  "cuda": true,
+  "gpus": 2,
+  "grid_size": 41,
+  "mal_idx": 0,
+  "class_names": [
+    "malignant",
+    "benign"
+  ],
+  "fpr_convention": "FPR at the threshold where 80% of OOD images are flagged (score <= t)"
+}

@@ -1,0 +1,3 @@
+family,n_methods,mean_gap_pp,std_gap_pp_over_methods,methods,feature_minus_confidence_pp,boot_ci_low_pp,boot_ci_high_pp
+confidence,6,-3.8954410842622362,5.148348658607443,"MCP, ODIN, ReAct, ViM, SHE, GradNorm",22.75071539070823,6.808844757820095,37.1518292580021
+feature,4,18.855274306445995,17.463952484505707,"Mahalanobis, KNN, FeatureNorm, GRAM",22.75071539070823,6.808844757820095,37.1518292580021

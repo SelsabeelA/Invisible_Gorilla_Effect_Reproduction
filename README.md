@@ -54,6 +54,7 @@ This repository contains code and data which corresponds to the paper [[1]](#ref
   - [2b. Tech stack](#2b-tech-stack)
   - [2c. Environment setup](#2c-environment-setup)
   - [2d. Dataset Installation](#2d-dataset-installation)
+  - [2e. ISIC full-data build (Kaggle)](#2e-isic-full-data-build-kaggle)
 - [3. Usage Instructions](#3-usage-instructions)
   - [3a. Train a classifier](#3a-train-a-classifier)
   - [3b. Evaluate an OOD detection method](#3b-evaluate-an-ood-detection-method)
@@ -187,6 +188,55 @@ Download instructions:
 
 Each dataset defines **preset experiment settings** (`setting1`, `setting2`, …) in its config file under `dataset_selection_settings` and `OOD_selection_settings`. These control which classes are in-distribution vs OOD, demographic filters, and train/val/test splitting (including k-fold).
 
+### 2e. ISIC full-data build (Kaggle) — `build_full_csv.py`
+
+Builds the full-scale ISIC dataset for the Part I retrain: per-collection metadata (`isic metadata download`), the artefact-free clean list plus red/black ink images, 224×224 pre-resized images, and pilot-compatible `train.csv`/`valid.csv`. **One collection at a time**: download to a temp dir, keep only needed images, pre-resize, delete the raw download — the disk never holds more than one collection's raw files. Small collections first; collection 70 (2020/train) last. Resumable: existing metadata CSVs and existing final images are reused, so a re-run only fetches what is missing.
+
+**isic-cli patch (required).** The installed `isic-cli` package has a bug in `isic_cli/session.py`: `IsicCliSession(base_url)` must be `IsicCliSession(base_url=base_url)`, or every CLI call fails. The setup step applies it (idempotent, keeps a `.py.orig` backup):
+
+```bash
+pip install isic-cli
+python patch_isic_cli.py     # prints the real session.py lines and exits non-zero if the pattern moved
+```
+
+`kaggle_setup.sh` runs both steps plus a smoke test, and `build_full_csv.py` re-runs the patch at startup (disable with `--skip-patch`).
+
+**Login-gated collections** (some collections need `isic user login`, which is interactive): the script never crashes on them — it detects login/auth output, marks the affected rows `login_required` in the manifest, reports them per collection, and continues. Log in and re-run to fill the gaps.
+
+**Pre-resize (lossless for this pipeline).** Each kept image is stored as `img.convert("RGB").resize((224, 224), Image.BILINEAR)`, saved as **PNG bytes under the original `.jpg` filename** (PIL reads by content). Since the pipeline's first transform is also `T.Resize((224,224))` on a bare `Image.open`, the pre-resized file should feed the model bit-identically; `verify_resize.py` checks this for ~20 sampled images (raw originals are stashed under `data/ISIC/verify_originals/`). **Validated on Kaggle**: 32/32 sampled pairs across the 24 smaller collections were bit-identical through the loader's `Resize((224,224)) → CenterCrop(224) → ToTensor` prefix.
+
+**Outputs** (under `data/ISIC/`): `manifest_full.csv` (`path, collection, label, status`; compound statuses joined with `+`, e.g. `no_label+image_missing`), `train.csv` (clean rows) and `valid.csv` (red/black ink rows — the split carries no meaning, `training.py` concatenates them; existing files are backed up to `*.prev_build.csv`), `build_report.txt` (per-collection label coverage and failures), `resize_verification_pairs.csv`, `metadata/meta_<id>.csv`, `logs/`. Rows whose `diagnosis_1` is neither benign nor malignant (or missing) are dropped from the CSVs, and the count is printed and written to the report; rows whose image could not be produced are dropped separately.
+
+**Collection 70 (2020/train)**: 16,656 clean + 78 red/black ink needed images out of 33,126 total, at ~18 MP median — the whole collection is ~100 GB, which no Kaggle session can hold, so 70 **must** be chunked. `build_full_csv.py --collection-70-chunks 400` (gated: run it only after the DSL probe passes) downloads only the needed subset in batches of 400 `isic_id` OR-list searches — ~50 GB transfer total, one ~1.2 GB chunk on disk at a time, resumable per chunk. The probe (a metadata-only `isic_id` search, then a 3-name image download) decides whether the CLI's search DSL accepts name filters.
+
+```bash
+bash kaggle_setup.sh                     # install isic-cli, apply the patch, print --help outputs (paste back)
+python build_full_csv.py --dry-run       # plan only: order, counts, commands; nothing downloaded or written
+python build_full_csv.py                 # full build (resumable; rerun after login-gated failures)
+python verify_resize.py                  # UNTESTED until this run — paste the output back
+```
+
+Run from the repository root (annotation paths in `ISIC_dataloader.py` are CWD-relative). If the working disk is tight, add `--raw-tmp-root /kaggle/tmp/isic_raw` so raw downloads never share the repo disk.
+
+**Getting the data (for teammates).** Images are never committed to git. Two ways to get the built ISIC dataset (224×224 pre-resized store + `data/ISIC/train.csv`, `valid.csv`, `manifest_full.csv` + the fold CSVs under `data/ISIC/folds/`):
+
+1. **Attach our Kaggle Dataset** — created/updated by `publish_data.py --user <kaggle-username>` from a Kaggle session (default slug `isic-part1-224store`; the exact name is recorded here once created: `<KAGGLE_DATASET_NAME>`). It contains `isic_store_224.tar` (the whole image store) plus the key CSVs and report. Restore in any session: `tar -xf /kaggle/input/<slug>/isic_store_224.tar -C data/ISIC/`. The small artifacts (CSVs, metadata, reports, fold CSVs) are *also* pushed to git by `push_artifacts.py` from the same session.
+2. **Rebuild from scratch**: `bash kaggle_setup.sh`, then `python build_full_csv.py --collection-70-chunks 400` (all 25 collections; collection 70 requires the chunked mode after the DSL probe — see above). Budget ~1–2 h for the 24 smaller collections and ~1–2 h for collection 70's ~50 GB needed subset; every completed part is skipped on re-runs.
+
+Fold CSVs for Part II: `data/ISIC/folds/fold_0.csv` … `fold_4.csv` — columns `Path, label, class, split ∈ {train, val}`, written by `export_folds.py` through the repo's own selection code (5-fold StratifiedKFold, `dataset_seed 0`, over the artefact-free pool). Under this pipeline the held-out `val` split is both the validation set during training and the ID test set at OOD evaluation. `folds/ood_sets.csv` lists the red/black/green ink and colour-chart images present in the store.
+
+### 2f. Part I / III pipeline, deviations from the paper, metric conventions
+
+Standalone Kaggle notebooks live in `notebooks/` (regenerate with `python make_notebooks.py`): `00_data_build` → `01_part1_fold{0..4}` → `02_bp4_longer_run` → `03_aggregate`. Scripts: `run_fold_training.py`, `run_ood_eval.py`, `aggregate_results.py` (details in `PROGRESS.md` §8).
+
+**Deviations from the paper (each justified by the grading guide's Note 1, limited compute):**
+- 30 training epochs instead of 600 (`IGE_EPOCHS`, checked by BP4: one 100-epoch run on fold 0); 5 models (one per fold) instead of 25.
+- ResNet-18 trained with AdamW, lr 1e-4, weight decay 0.01 passed explicitly on the CLI (the config's `weight_decay` is not read by the optimiser), batch 256, MultiStepLR (repo default), `--dataset_seed 0`, `--seed 100+fold`.
+- Collection 70 (2020/train) is capped at `--collection-70-max` clean images (all malignant, seeded random benign sample); the authors' exact image list is therefore a subset and our folds are not the authors' folds.
+- Ten OOD methods: confidence-based MCP, ODIN, ReAct, ViM, SHE, GradNorm; feature-based Mahalanobis, KNN, FeatureNorm, GRAM. MC-Dropout and Deep Ensemble need extra dropout/ensemble training and are replaced by SHE and GradNorm.
+- Authors' bug fixed: `evaluate_OOD_detection_method.py` unpacked the evaluation result wrongly (see notebook cell 1 of the pilot); the loader root needs a trailing slash.
+
+**Metric conventions.** Scores: higher = more in-distribution; ID images are the positive class of AUROC. *gap* = AUROC(similar) − AUROC(dissimilar) in percentage points (red ink similar, black/green dissimilar; colour charts: red similar, blue dissimilar — our assumption). *FPR@TPR80*: an image is flagged OOD when its score ≤ t; t is the ceil(0.8·n_OOD)-th smallest OOD score; the value is the fraction of ID images flagged at that t. *AURC*: the authors' `calculate_aurc` (risk–coverage over ID + the OOD group, ID-task correctness), ported without plotting and tested identical on random inputs. *Paper-style setting*: the sweep setting with the highest mean-over-folds test AUROC, chosen separately per method and OOD group (what the paper does; BP1 contrasts it with tuning on colour charts only and with untuned defaults).
 
 ## 3. Usage Instructions
 

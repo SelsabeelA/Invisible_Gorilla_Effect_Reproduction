@@ -166,7 +166,7 @@ def get_dataloader(args, dataset, drop_last_batch=False):
         The dataloader for the dataset.
     """
     if args.pin_memory:
-        return DataLoader(dataset, args.batch_size, shuffle=args.shuffle,pin_memory=True, num_workers=args.device_count*1, prefetch_factor = args.device_count, drop_last=drop_last_batch, persistent_workers=True, worker_init_fn=worker_init_fn)
+        return DataLoader(dataset, args.batch_size, shuffle=args.shuffle,pin_memory=True, num_workers=int(os.environ.get('IGE_NUM_WORKERS', args.device_count*1)), prefetch_factor = args.device_count, drop_last=drop_last_batch, persistent_workers=True, worker_init_fn=worker_init_fn)
     return  DataLoader(dataset, args.batch_size, shuffle=args.shuffle,pin_memory=False, drop_last=drop_last_batch, persistent_workers=False, worker_init_fn=worker_init_fn)
 
 
