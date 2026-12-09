@@ -7,7 +7,7 @@ This file holds what the transcripts can't show.
 
 | Field | Value |
 |---|---|
-| Model | Haiku (`claude-haiku-5-5`), as a fresh general-purpose subagent of a host Claude Code session (run 1, no API key) |
+| Model | Haiku (`claude-haiku-5-5`), as a fresh general-purpose subagent of a host Claude Code session (run 1). We did it in a sandbox, and it was completely fine to do it without any API key. |
 | How code was run | only through `sandbox/sx.sh` → `docker exec` in the locked `gorilla-run` container (torch 2.6 CPU) |
 | Start / end date | 2026-11-27 / 2026-12-06 (full run) |
 | Smoke-test data | `data_sample/`: 254 ISIC 256 px thumbnails (200 from training_data.txt, 24 red ink, 30 black ink) |
