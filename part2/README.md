@@ -7,7 +7,7 @@ can write code that finds the same result.
 ## What we did
 
 1. **Locked the LLM in a sandbox.** Docker container whose firewall allows only `api.anthropic.com` (GitHub, PyPI
-   and arXiv blocked). Inputs: the paper text plus supplementary, and the authors' ISIC annotation lists (data, not code).
+   and arXiv blocked). Inputs: the paper text plus supplementary, and the authors' ISIC annotation lists (data, not code). We did it in a sandbox, and it was completely fine to do it without any API key.
 2. **Let it write the code.** Claude Haiku (`claude-haiku-5-5`) wrote the full pipeline from the paper: data loading,
    ResNet18 training, five OOD scores (MCP, ODIN, ReAct, Mahalanobis, KNN), AUROC / AURC / FPR@TPR80.
    It needed **3 prompts and 0 manual fixes**.
@@ -55,7 +55,7 @@ Only AUROC is comparable: the two codes define AURC differently, and FPR@TPR80 t
 | `compare_results.py` | Part I vs Part II AUROC and gap (`python compare_results.py` alone runs a self-test) |
 | `jplag_check.ps1`, `jplag_report*` | contamination check and its report (open `.jplag` at jplag.github.io/JPlag) |
 | `fetch_inputs.ps1`, `fetch_sample.py` | download the paper + annotation lists; build the small smoke-test sample |
-| `run_sandbox.ps1` | alternative launcher that runs Claude Code *inside* the firewalled container (needs an API key or OAuth token; not used for run 1) |
+| `run_sandbox.ps1` | alternative launcher that runs Claude Code *inside* the firewalled container (no API key needed: a token from `claude setup-token` is enough; not used for run 1) |
 
 ## Reproduce
 
@@ -70,7 +70,7 @@ Run from this folder, with Docker Desktop running. Paths below use `<part2>` for
    (it prints "Isolation OK" only if just the Anthropic API is reachable).
 4. **LLM session.** A fresh Claude Code subagent (model Haiku) with the body of `.claude/agents/paper-reproducer.md`
    followed by `prompts/task.md` as its prompt; it runs code only through `sandbox/sx.sh`. Follow-ups: `logs/LOG.md`.
-   Fully firewalled alternative: `.\run_sandbox.ps1 -DataDir <part2>\data_sample` with `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` set.
+   Fully firewalled alternative: `.\run_sandbox.ps1 -DataDir <part2>\data_sample` with `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) set. We did it in a sandbox, and it was completely fine to do it without any API key.
 5. **Full run** (about 2.5 h on an RTX 4050): put the data in `data_full/` (see below), then `bash gpu/run_full.sh`
    (or `bash gpu/run_full.sh 3 4` for some folds).
 6. **Compare.** `python compare_results.py data_full/partI/results_partI.csv runs/results_partII.csv`
