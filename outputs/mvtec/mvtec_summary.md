@@ -41,7 +41,7 @@ mvtec_metal_nut_r1_f4 metal_nut     4       1     0.903              0.732      
      pill        ODIN confidence        10          0.730             0.736  -0.655                    5                       0.615             -13.455               14.875
      pill       ReAct confidence        10          0.737             0.734   0.275                    4                       0.539             -13.994               15.517
      pill         SHE confidence        10          0.732             0.748  -1.629                    2                       0.920             -14.519               12.502
-     pill         ViM confidence        10          0.269             0.263   0.524                    5                       0.433             -16.425               13.931
+     pill         ViM confidence        10          0.734             0.740  -0.591                    5                       0.652             -13.871               16.212
      pill    GradNorm confidence        10          0.724             0.733  -0.927                    5                       0.754             -12.853               15.232
      pill Mahalanobis    feature        10          0.677             0.707  -3.012                    4                       0.784             -15.650                9.615
 metal_nut FeatureNorm    feature        10          0.868             0.839   2.954                   10                       0.001             -11.086               23.208
@@ -50,7 +50,7 @@ metal_nut         MCP confidence        10          0.816             0.647  16.
 metal_nut        ODIN confidence        10          0.867             0.661  20.592                   10                       0.001               2.183               40.104
 metal_nut       ReAct confidence        10          0.858             0.643  21.518                   10                       0.001               0.949               42.628
 metal_nut         SHE confidence        10          0.851             0.679  17.170                   10                       0.001              -2.034               36.425
-metal_nut         ViM confidence        10          0.139             0.342 -20.314                    0                       1.000             -41.809               -0.930
+metal_nut         ViM confidence        10          0.862             0.660  20.216                   10                       0.001               1.013               41.600
 metal_nut    GradNorm confidence        10          0.794             0.636  15.863                   10                       0.001              -4.795               35.315
 metal_nut Mahalanobis    feature        10          0.745             0.679   6.538                    8                       0.033             -12.330               23.561
 ```
@@ -68,15 +68,15 @@ Mahalanobis    feature          2     1.763       -3.012             6.538      
        ODIN confidence          2     9.969       -0.655            20.592           -2.584            22.717
       ReAct confidence          2    10.897        0.275            21.518           -2.392            22.666
         SHE confidence          2     7.770       -1.629            17.170           -3.938            19.610
-        ViM confidence          2    -9.895        0.524           -20.314          -23.397             2.180
+        ViM confidence          2     9.813       -0.591            20.216           -2.199            23.236
 ```
 
 
 ### H3: feature-based vs confidence-based
 ```
     family  n_methods  mean_delta_pp                              methods  feature_minus_confidence_pp  boot_ci_low_pp  boot_ci_high_pp
-confidence          6          5.715 GradNorm, MCP, ODIN, ReAct, SHE, ViM                        2.106          -5.742           10.492
-   feature          4          7.822  FeatureNorm, GRAM, KNN, Mahalanobis                        2.106          -5.742           10.492
+confidence          6          9.000 GradNorm, MCP, ODIN, ReAct, SHE, ViM                       -1.178          -9.397            7.000
+   feature          4          7.822  FeatureNorm, GRAM, KNN, Mahalanobis                       -1.178          -9.397            7.000
 ```
 
 
@@ -128,5 +128,5 @@ Mahalanobis    feature          2    -4.775       -3.012            -6.538
        ODIN confidence          2   -10.623       -0.655           -20.592
       ReAct confidence          2   -10.622        0.275           -21.518
         SHE confidence          2    -9.399       -1.629           -17.170
-        ViM confidence          2    10.419        0.524            20.314
+        ViM confidence          2   -10.403       -0.591           -20.216
 ```
