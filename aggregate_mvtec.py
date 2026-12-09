@@ -28,7 +28,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from ige_lib import FAMILY
+import ige_lib
+from ige_lib import FAMILY, orient_scores
 from ige_metrics import auroc, percentile_ci, wilcoxon_signed_rank_exact
 
 DISPLAY = {'MCP': 'MCP', 'ODIN': 'ODIN', 'ReAct': 'ReAct', 'ViM': 'ViM', 'SHE': 'SHE', 'gradnorm': 'GradNorm',
@@ -48,9 +49,10 @@ def load_runs(inputs: Path):
             continue
         meta, z = json.loads(mp.read_text()), np.load(sp, allow_pickle=False)
         keys = [f'{m}|{c}|{n}' for m, c, n in zip(z['series_method'], z['series_config'], z['series_name'])]
+        oid, ood = orient_scores(z['id_scores'], z['ood_scores'], z['series_method'])
         runs.append({'meta': meta, 'obj': meta['object'], 'idx': {k: i for i, k in enumerate(keys)},
                      'method': dict(zip(keys, map(str, z['series_method']))),
-                     'id': z['id_scores'], 'ood': z['ood_scores'], 'sets': z['ood_sets'].astype(str)})
+                     'id': oid, 'ood': ood, 'sets': z['ood_sets'].astype(str)})
     return runs
 
 
@@ -183,7 +185,10 @@ def main() -> int:
     ap.add_argument('--bootstrap', type=int, default=1000)
     ap.add_argument('--nut-similar', choices=['black', 'blue'], default='black')
     ap.add_argument('--seed', type=int, default=0)
+    ap.add_argument('--keep-raw-sign', action='store_true', help='do NOT negate the ViM scores (see ige_lib.FLIP_SCORE_METHODS)')
     args = ap.parse_args()
+    if args.keep_raw_sign:
+        ige_lib.FLIP_SCORE_METHODS.clear()
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     runs = load_runs(Path(args.inputs))

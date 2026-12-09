@@ -25,6 +25,25 @@ FEATURE_METHODS = ['mahalanobis', 'KNN', 'FeatureNorm', 'GRAM']
 FAMILY = {**{m: 'confidence' for m in CONFIDENCE_METHODS}, **{m: 'feature' for m in FEATURE_METHODS}}
 
 
+# Methods whose released-code score has the OPPOSITE sign to the evaluator's convention (higher = more in-distribution;
+# source/util/evaluate_network_utils.get_AUROC_AUCPR treats ID as the positive class of the AUROC). Verified in code:
+# source/post_hoc_methods/ViM.py returns vim_score = exp(virtual logit) / (sum exp(logits) + exp(virtual logit)), the
+# probability of the virtual OOD class (HIGH = OOD) and does not negate it, whereas GRAM (-1*deviation) and KNN
+# (-distance) do. As released, every ViM AUROC is therefore inverted (below 0.5 in all our datasets). The aggregators
+# negate these scores offline (the saved raw scores are untouched); `--keep-raw-sign` switches this off.
+FLIP_SCORE_METHODS = {'ViM'}
+
+
+def orient_scores(id_scores, ood_scores, series_method):
+    """Return (id_scores, ood_scores) with the sign of the series in FLIP_SCORE_METHODS reversed."""
+    import numpy as np
+    flip = np.asarray([str(m) in FLIP_SCORE_METHODS for m in series_method])
+    if not flip.any():
+        return id_scores, ood_scores
+    sign = np.where(flip, -1.0, 1.0).astype(np.float32)[:, None]
+    return id_scores * sign, ood_scores * sign
+
+
 def read_list(path) -> list:
     with open(path, 'r', encoding='utf-8') as fh:
         return [ln.strip().strip(',') for ln in fh if ln.strip()]

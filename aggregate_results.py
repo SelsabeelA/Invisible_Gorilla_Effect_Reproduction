@@ -34,7 +34,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from ige_lib import OOD_SETS, FAMILY
+import ige_lib
+from ige_lib import OOD_SETS, FAMILY, orient_scores
 from ige_metrics import auroc, fpr_at_tpr, aurc, wilcoxon_signed_rank_exact, percentile_ci
 
 SIM, DIS = 'ink_red', 'ink_black'
@@ -52,6 +53,8 @@ DEFAULT_CONFIG = {'ODIN': 'temperature=1 noiseMagnitude=0', 'ReAct': 'ReAct_perc
 class Run:
     def __init__(self, npz_path: Path):
         self.z = {k: v for k, v in np.load(npz_path, allow_pickle=False).items()}
+        self.z['id_scores'], self.z['ood_scores'] = orient_scores(self.z['id_scores'], self.z['ood_scores'],
+                                                                  self.z['series_method'])
         self.meta = json.loads(npz_path.with_name(npz_path.name.replace('scores_', 'meta_')
                                                   .replace('.npz', '.json')).read_text())
         self.tag, self.fold = self.meta['tag'], int(self.meta['fold'])
@@ -174,9 +177,12 @@ def main() -> int:
     ap.add_argument('--out-dir', default='outputs/part1')
     ap.add_argument('--bp4-prefix', default='bp4')
     ap.add_argument('--bootstrap', type=int, default=2000)
+    ap.add_argument('--keep-raw-sign', action='store_true', help='do NOT negate the ViM scores (see ige_lib.FLIP_SCORE_METHODS)')
     ap.add_argument('--paper-csv', default=None)
     ap.add_argument('--seed', type=int, default=0)
     args = ap.parse_args()
+    if args.keep_raw_sign:
+        ige_lib.FLIP_SCORE_METHODS.clear()
     out = Path(args.out_dir)
     (out / 'figures').mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(args.seed)
