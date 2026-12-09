@@ -1,0 +1,3 @@
+family,n_methods,mean_delta_pp,methods,feature_minus_confidence_pp,boot_ci_low_pp,boot_ci_high_pp
+confidence,6,5.715282141693432,"GradNorm, MCP, ODIN, ReAct, SHE, ViM",2.1063862919762784,-5.741690697869739,10.491656091189194
+feature,4,7.821668433669711,"FeatureNorm, GRAM, KNN, Mahalanobis",2.1063862919762784,-5.741690697869739,10.491656091189194
