@@ -27,7 +27,7 @@ Success criterion from the proposal: AUROC within the paper's 95% CI or within 3
 
 - **Absolute AUROC: criterion met in 2 of 20 cells** (Mahalanobis on red ink, 0.765 vs 0.770; ReAct on black ink).
   Our AUROCs are mostly lower than the paper's, most clearly on black ink (Mahalanobis 0.44 vs 0.64, KNN 0.48 vs 0.70).
-- **Gap sign matches in 5 of 10 methods** (ViM, SHE, Mahalanobis, KNN, GRAM). It does not match for MCP, ODIN, ReAct,
+- **Gap sign matches in 4 of 10 methods** (SHE, Mahalanobis, KNN, GRAM). It does not match for MCP, ODIN, ReAct, ViM,
   GradNorm and FeatureNorm (the paper has FeatureNorm at +22.2 pp, we have -3.4 pp).
 - **Direction of the main effect is reproduced.** Feature-based methods have a large positive gap, confidence-based
   methods have a gap near zero or negative.
@@ -38,15 +38,24 @@ Success criterion from the proposal: AUROC within the paper's 95% CI or within 3
 | KNN | +15.6 | +33.4 |
 | GRAM | +7.6 | +13.3 |
 | FeatureNorm | +22.2 | -3.4 |
-| MCP / ODIN / SHE / GradNorm | +1.1 / +0.4 / -0.2 / +3.2 | -8.9 / -5.6 / -4.3 / -6.6 |
+| MCP / ODIN / SHE / GradNorm | +1.1 / +0.4 / -0.2 / +3.2 | -8.9 / -5.6 / -4.3 / -6.6
+| ViM (sign-corrected, see below) | see paper_table2.csv | -6.5 | |
 
 ### Verdicts
 - **H1 (Mahalanobis detects red ink better than black): supported in direction, not in size.** Gap +32.1 pp,
-  positive on 5 of 5 folds, bootstrap 95% CI [23.8, 39.4], exact Wilcoxon p = 0.031 (the smallest possible with 5
+  positive on 5 of 5 folds, bootstrap 95% CI [24.1, 39.3], exact Wilcoxon p = 0.031 (the smallest possible with 5
   folds). The paper's gap is +13.3 pp; ours is larger because our black-ink AUROC is much lower.
 - **H2 (feature-based methods drop more than confidence-based): supported.** Mean gap feature-based +18.9 pp,
-  confidence-based -3.9 pp; difference 22.8 pp, bootstrap CI [7.5, 37.6]. The paper's difference is about 13 pp.
-- **H3 (MVTec): pending Harshit's results.**
+  confidence-based -6.0 pp; difference 24.8 pp, bootstrap CI [10.0, 38.7]. The paper's difference is about 13 pp.
+- **H3 (MVTec): not supported.** Family mean gap feature-based +7.8 pp vs confidence-based +9.0 pp (difference -1.2 pp,
+  CI [-9.4, 7.0]). Gap sign matches the paper's Table 3 in 5/5 methods on metal nut and 1/5 on pill; pill classifiers
+  are weak (balanced accuracy 0.29-0.47) and GRAM fails on metal nut (ValueError in the released code). Details in
+  outputs/mvtec/mvtec_summary.md.
+
+### ViM sign correction
+The released ViM (source/post_hoc_methods/ViM.py) returns the probability of the virtual OOD class (high = OOD) without
+negating it, unlike GRAM and KNN. Raw ViM AUROCs were therefore inverted. We flip it offline
+(ige_lib.FLIP_SCORE_METHODS, `--keep-raw-sign` to disable). All ViM numbers here are corrected.
 
 ### Likely reasons for the differences (not tested)
 Our models are weaker (30 vs 600 epochs, fewer images); our dissimilar group is black ink only, while the paper's

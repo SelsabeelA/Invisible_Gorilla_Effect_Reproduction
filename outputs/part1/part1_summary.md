@@ -21,7 +21,7 @@ bp4_fold0     0   200     0.794              0.785          0.869               
         MCP confidence               0.543                  0.632  -8.866           -14.040             -18.755                0.848                       1.000                        0
        ODIN confidence               0.575                  0.632  -5.615            -8.892             -13.467                2.331                       0.906                        1
       ReAct confidence               0.583                  0.622  -3.942            -6.333             -13.900                4.713                       0.781                        1
-        ViM confidence               0.434                  0.374   5.971            15.951              -2.938               15.922                       0.312                        4
+        ViM confidence               0.575                  0.640  -6.525           -10.194             -16.475                2.580                       0.781                        1
         SHE confidence               0.541                  0.584  -4.315            -7.392             -13.609                4.935                       0.781                        1
    GradNorm confidence               0.595                  0.661  -6.606            -9.994             -13.281                0.239                       0.969                        1
 Mahalanobis    feature               0.765                  0.444  32.111            72.267              24.128               39.325                       0.031                        5
@@ -34,8 +34,8 @@ FeatureNorm    feature               0.674                  0.708  -3.430       
 ### H2: family means
 ```
     family  n_methods  mean_gap_pp  std_gap_pp_over_methods                              methods  feature_minus_confidence_pp  boot_ci_low_pp  boot_ci_high_pp
-confidence          6       -3.895                    5.148 MCP, ODIN, ReAct, ViM, SHE, GradNorm                       22.751           6.809           37.152
-   feature          4       18.855                   17.464  Mahalanobis, KNN, FeatureNorm, GRAM                       22.751           6.809           37.152
+confidence          6       -5.978                    1.793 MCP, ODIN, ReAct, ViM, SHE, GradNorm                       24.833          10.000           38.742
+   feature          4       18.855                   17.464  Mahalanobis, KNN, FeatureNorm, GRAM                       24.833          10.000           38.742
 ```
 
 
@@ -51,9 +51,9 @@ confidence          6       -3.895                    5.148 MCP, ODIN, ReAct, Vi
       ReAct                    paper_style (tuned on each ink test set)          0.583             0.622  -3.942                 15.059
       ReAct BP1 chart-tuned (one setting, chosen on colour charts only)          0.579             0.613  -3.346                 15.528
       ReAct                                        defaults (no tuning)          0.583             0.607  -2.366                 14.868
-        ViM                    paper_style (tuned on each ink test set)          0.434             0.374   5.971                 13.592
-        ViM BP1 chart-tuned (one setting, chosen on colour charts only)          0.425             0.360   6.525                 13.711
-        ViM                                        defaults (no tuning)          0.425             0.360   6.525                 13.711
+        ViM                    paper_style (tuned on each ink test set)          0.575             0.640  -6.525                 13.711
+        ViM BP1 chart-tuned (one setting, chosen on colour charts only)          0.566             0.626  -5.971                 13.592
+        ViM                                        defaults (no tuning)          0.575             0.640  -6.525                 13.711
         SHE                    paper_style (tuned on each ink test set)          0.541             0.584  -4.315                 15.043
         SHE BP1 chart-tuned (one setting, chosen on colour charts only)          0.541             0.584  -4.315                 15.043
         SHE                                        defaults (no tuning)          0.541             0.584  -4.315                 15.043
@@ -81,7 +81,7 @@ FeatureNorm                                        defaults (no tuning)         
 30 epochs (main fold 0)         MCP          0.623             0.624  -0.109                 0.763
 30 epochs (main fold 0)        ODIN          0.690             0.641   4.868                 0.763
 30 epochs (main fold 0)       ReAct          0.660             0.442  21.763                 0.763
-30 epochs (main fold 0)         ViM          0.339             0.511 -17.247                 0.763
+30 epochs (main fold 0)         ViM          0.674             0.503  17.044                 0.763
 30 epochs (main fold 0)         SHE          0.655             0.446  20.905                 0.763
 30 epochs (main fold 0)    GradNorm          0.721             0.682   3.937                 0.763
 30 epochs (main fold 0) Mahalanobis          0.790             0.463  32.727                 0.763
@@ -91,7 +91,7 @@ FeatureNorm                                        defaults (no tuning)         
  100 epochs (bp4_fold0)         MCP          0.536             0.666 -12.904                 0.785
  100 epochs (bp4_fold0)        ODIN          0.541             0.676 -13.460                 0.785
  100 epochs (bp4_fold0)       ReAct          0.475             0.646 -17.034                 0.785
- 100 epochs (bp4_fold0)         ViM          0.489             0.323  16.632                 0.785
+ 100 epochs (bp4_fold0)         ViM          0.516             0.690 -17.383                 0.785
  100 epochs (bp4_fold0)         SHE          0.531             0.671 -14.027                 0.785
  100 epochs (bp4_fold0)    GradNorm          0.672             0.740  -6.815                 0.785
  100 epochs (bp4_fold0) Mahalanobis          0.734             0.436  29.886                 0.785

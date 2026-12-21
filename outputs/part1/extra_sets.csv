@@ -8,9 +8,9 @@ ODIN,chart_blue,dissimilar,0.7672095803344126,0.07832644222872678,400,"ODIN|temp
 ReAct,ink_green,dissimilar,0.6667248820742,0.049730921914089725,25,ReAct|ReAct_percentile=0.6|ReAct (percentile: 0.6)
 ReAct,chart_red,similar,0.6636523719239731,0.13695677995381494,321,ReAct|ReAct_percentile=0.8|ReAct (percentile: 0.8)
 ReAct,chart_blue,dissimilar,0.6527308342625764,0.10364988937965819,400,ReAct|ReAct_percentile=0.8|ReAct (percentile: 0.8)
-ViM,ink_green,dissimilar,0.36844669753838655,0.014241648614119801,25,"ViM|ViM_alpha=0.75 Feature_based_Dim=10|ViM (alpha=0.75, D=10)"
-ViM,chart_red,similar,0.3784068628187124,0.12284391244914059,321,"ViM|ViM_alpha=0.25 Feature_based_Dim=20|ViM (alpha=0.25, D=20)"
-ViM,chart_blue,dissimilar,0.3830680719985448,0.100061704118188,400,"ViM|ViM_alpha=0.25 Feature_based_Dim=20|ViM (alpha=0.25, D=20)"
+ViM,ink_green,dissimilar,0.6517358510967945,0.02696601030087605,25,"ViM|ViM_alpha=0.75 Feature_based_Dim=2|ViM (alpha=0.75, D=2)"
+ViM,chart_red,similar,0.6436464353442062,0.1305587473142122,321,"ViM|ViM_alpha=0.75 Feature_based_Dim=5|ViM (alpha=0.75, D=5)"
+ViM,chart_blue,dissimilar,0.6396392172214445,0.10761096358124508,400,"ViM|ViM_alpha=0.75 Feature_based_Dim=5|ViM (alpha=0.75, D=5)"
 SHE,ink_green,dissimilar,0.6034628205708895,0.04092089247948099,25,SHE|default|SHE
 SHE,chart_red,similar,0.5982482132067172,0.0903359683513273,321,SHE|default|SHE
 SHE,chart_blue,dissimilar,0.6007388880321399,0.0828759073941569,400,SHE|default|SHE
