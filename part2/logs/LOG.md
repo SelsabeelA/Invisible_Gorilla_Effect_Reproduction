@@ -3,6 +3,8 @@
 Prompts and replies are saved automatically in `transcripts/` (one JSONL file per Claude Code session).
 This file holds what the transcripts can't show.
 
+Section and table numbers refer to arXiv 2602.20068v1 (the version the LLM was given), not the CVPR supplementary.
+
 ## Run info
 
 | Field | Value |
