@@ -3,10 +3,10 @@ pill,FeatureNorm,similar,FeatureNorm|default|FeatureNorm (module=fc),0.732983025
 pill,FeatureNorm,dissimilar,FeatureNorm|default|FeatureNorm (module=fc),0.7333447254499886,10
 pill,FeatureNorm,red,FeatureNorm|default|FeatureNorm (module=fc),0.7329830257461836,10
 pill,FeatureNorm,yellow,FeatureNorm|default|FeatureNorm (module=fc),0.7333447254499886,10
-pill,GRAM,similar,"GRAM|default|GRAM (powers=[1, 3, 5, 7])",0.4019779562542721,10
-pill,GRAM,dissimilar,"GRAM|default|GRAM (powers=[1, 3, 5, 7])",0.23630667578036002,10
-pill,GRAM,red,"GRAM|default|GRAM (powers=[1, 3, 5, 7])",0.4019779562542721,10
-pill,GRAM,yellow,"GRAM|default|GRAM (powers=[1, 3, 5, 7])",0.23630667578036002,10
+pill,GRAM,similar,"GRAM|default|GRAM (powers=[1, 3, 5, 7])",0.3896146616541354,10
+pill,GRAM,dissimilar,"GRAM|default|GRAM (powers=[1, 3, 5, 7])",0.23508487126908176,10
+pill,GRAM,red,"GRAM|default|GRAM (powers=[1, 3, 5, 7])",0.3896146616541354,10
+pill,GRAM,yellow,"GRAM|default|GRAM (powers=[1, 3, 5, 7])",0.23508487126908176,10
 pill,KNN,similar,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module maxpool)",0.8587519936204148,10
 pill,KNN,dissimilar,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module bn1)",0.8599794941900203,10
 pill,KNN,red,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module maxpool)",0.8587519936204148,10
@@ -43,6 +43,10 @@ metal_nut,FeatureNorm,similar,FeatureNorm|default|FeatureNorm (module=fc),0.8682
 metal_nut,FeatureNorm,dissimilar,FeatureNorm|default|FeatureNorm (module=conv1),0.8386968766001024,10
 metal_nut,FeatureNorm,black,FeatureNorm|default|FeatureNorm (module=fc),0.8682379672299027,10
 metal_nut,FeatureNorm,blue,FeatureNorm|default|FeatureNorm (module=conv1),0.8386968766001024,10
+metal_nut,GRAM,similar,"GRAM|default|GRAM (powers=[1, 3, 5, 7])",0.3512256784434204,10
+metal_nut,GRAM,dissimilar,"GRAM|default|GRAM (powers=[1, 3, 5, 7])",0.3784562211981567,10
+metal_nut,GRAM,black,"GRAM|default|GRAM (powers=[1, 3, 5, 7])",0.3512256784434204,10
+metal_nut,GRAM,blue,"GRAM|default|GRAM (powers=[1, 3, 5, 7])",0.3784562211981567,10
 metal_nut,KNN,similar,"KNN|mahalanobis_module=all n_neighbours=5|KNN (n_neighbours 5,module layer4.0.conv1)",0.8199116743471582,10
 metal_nut,KNN,dissimilar,"KNN|mahalanobis_module=all n_neighbours=5|KNN (n_neighbours 5,module fc)",0.5887320788530466,10
 metal_nut,KNN,black,"KNN|mahalanobis_module=all n_neighbours=5|KNN (n_neighbours 5,module layer4.0.conv1)",0.8199116743471582,10

@@ -31,5 +31,7 @@
     "crack",
     "faulty_imprint",
     "scratch"
-  ]
+  ],
+  "gram_fix": "num_classes passed (mvtec_gram_merge.py)",
+  "n_gram_series": 1
 }

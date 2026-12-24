@@ -18,7 +18,7 @@
     "majority_class_baseline": 0.7777777777777778,
     "n": 63
   },
-  "n_series": 431,
+  "n_series": 432,
   "n_failed_configs": 1,
   "minutes": 0.9,
   "git": "4e0591c",
@@ -30,5 +30,7 @@
     "bent",
     "flip",
     "scratch"
-  ]
+  ],
+  "gram_fix": "num_classes passed (mvtec_gram_merge.py)",
+  "n_gram_series": 1
 }

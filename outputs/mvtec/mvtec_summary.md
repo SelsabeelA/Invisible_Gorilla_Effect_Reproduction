@@ -35,7 +35,7 @@ mvtec_metal_nut_r1_f4 metal_nut     4       1     0.903              0.732      
 ```
    object      method     family  n_models  auroc_similar  auroc_dissimilar  gap_pp  gap_positive_models  wilcoxon_p_one_sided_exact  boot_gap_ci_low_pp  boot_gap_ci_high_pp
      pill FeatureNorm    feature        10          0.733             0.733  -0.036                    6                       0.577             -14.206               16.874
-     pill        GRAM    feature        10          0.402             0.236  16.567                    8                       0.005               1.103               30.004
+     pill        GRAM    feature        10          0.390             0.235  15.453                    8                       0.010               0.497               29.424
      pill         KNN    feature        10          0.859             0.860  -0.123                    5                       0.461             -14.489               18.385
      pill         MCP confidence        10          0.722             0.729  -0.765                    5                       0.652             -13.791               13.123
      pill        ODIN confidence        10          0.730             0.736  -0.655                    5                       0.615             -13.455               14.875
@@ -45,14 +45,15 @@ mvtec_metal_nut_r1_f4 metal_nut     4       1     0.903              0.732      
      pill    GradNorm confidence        10          0.724             0.733  -0.927                    5                       0.754             -12.853               15.232
      pill Mahalanobis    feature        10          0.677             0.707  -3.012                    4                       0.784             -15.650                9.615
 metal_nut FeatureNorm    feature        10          0.868             0.839   2.954                   10                       0.001             -11.086               23.208
-metal_nut         KNN    feature        10          0.820             0.589  23.118                   10                       0.001               2.131               42.511
-metal_nut         MCP confidence        10          0.816             0.647  16.931                   10                       0.001              -3.399               39.547
-metal_nut        ODIN confidence        10          0.867             0.661  20.592                   10                       0.001               2.183               40.104
-metal_nut       ReAct confidence        10          0.858             0.643  21.518                   10                       0.001               0.949               42.628
-metal_nut         SHE confidence        10          0.851             0.679  17.170                   10                       0.001              -2.034               36.425
-metal_nut         ViM confidence        10          0.862             0.660  20.216                   10                       0.001               1.013               41.600
-metal_nut    GradNorm confidence        10          0.794             0.636  15.863                   10                       0.001              -4.795               35.315
-metal_nut Mahalanobis    feature        10          0.745             0.679   6.538                    8                       0.033             -12.330               23.561
+metal_nut        GRAM    feature        10          0.351             0.378  -2.723                    5                       0.839             -31.991               28.159
+metal_nut         KNN    feature        10          0.820             0.589  23.118                   10                       0.001               3.297               42.189
+metal_nut         MCP confidence        10          0.816             0.647  16.931                   10                       0.001              -2.963               38.202
+metal_nut        ODIN confidence        10          0.867             0.661  20.592                   10                       0.001               1.131               40.783
+metal_nut       ReAct confidence        10          0.858             0.643  21.518                   10                       0.001               0.755               43.122
+metal_nut         SHE confidence        10          0.851             0.679  17.170                   10                       0.001              -0.927               37.420
+metal_nut         ViM confidence        10          0.862             0.660  20.216                   10                       0.001               0.584               39.137
+metal_nut    GradNorm confidence        10          0.794             0.636  15.863                   10                       0.001              -4.051               35.485
+metal_nut Mahalanobis    feature        10          0.745             0.679   6.538                    8                       0.033             -11.994               24.622
 ```
 
 
@@ -60,23 +61,23 @@ metal_nut Mahalanobis    feature        10          0.745             0.679   6.
 ```
      method     family  n_objects  delta_pp  gap_pill_pp  gap_metal_nut_pp  delta_ci_low_pp  delta_ci_high_pp
 FeatureNorm    feature          2     1.459       -0.036             2.954           -8.743            13.042
-       GRAM    feature          1    16.567       16.567               NaN            1.103            30.004
-   GradNorm confidence          2     7.468       -0.927            15.863           -4.784            19.287
-        KNN    feature          2    11.498       -0.123            23.118           -1.490            24.575
-        MCP confidence          2     8.083       -0.765            16.931           -5.089            20.736
-Mahalanobis    feature          2     1.763       -3.012             6.538           -9.044            11.767
-       ODIN confidence          2     9.969       -0.655            20.592           -2.584            22.717
-      ReAct confidence          2    10.897        0.275            21.518           -2.392            22.666
-        SHE confidence          2     7.770       -1.629            17.170           -3.938            19.610
-        ViM confidence          2     9.813       -0.591            20.216           -2.199            23.236
+       GRAM    feature          2     6.365       15.453            -2.723           -9.862            23.630
+   GradNorm confidence          2     7.468       -0.927            15.863           -5.078            19.714
+        KNN    feature          2    11.498       -0.123            23.118           -1.422            24.537
+        MCP confidence          2     8.083       -0.765            16.931           -4.523            20.881
+Mahalanobis    feature          2     1.763       -3.012             6.538           -9.988            12.565
+       ODIN confidence          2     9.969       -0.655            20.592           -1.940            22.843
+      ReAct confidence          2    10.897        0.275            21.518           -2.107            23.886
+        SHE confidence          2     7.770       -1.629            17.170           -2.934            20.107
+        ViM confidence          2     9.813       -0.591            20.216           -2.242            23.077
 ```
 
 
 ### H3: feature-based vs confidence-based
 ```
     family  n_methods  mean_delta_pp                              methods  feature_minus_confidence_pp  boot_ci_low_pp  boot_ci_high_pp
-confidence          6          9.000 GradNorm, MCP, ODIN, ReAct, SHE, ViM                       -1.178          -9.397            7.000
-   feature          4          7.822  FeatureNorm, GRAM, KNN, Mahalanobis                       -1.178          -9.397            7.000
+confidence          6          9.000 GradNorm, MCP, ODIN, ReAct, SHE, ViM                       -3.729         -11.924            4.290
+   feature          4          5.271  FeatureNorm, GRAM, KNN, Mahalanobis                       -3.729         -11.924            4.290
 ```
 
 
@@ -120,7 +121,7 @@ metal_nut Mahalanobis     gap_pp  6.538 11.470   -4.932       False             
 ```
      method     family  n_objects  delta_pp  gap_pill_pp  gap_metal_nut_pp
 FeatureNorm    feature          2    -1.495       -0.036            -2.954
-       GRAM    feature          1    16.567       16.567               NaN
+       GRAM    feature          2     9.088       15.453             2.723
    GradNorm confidence          2    -8.395       -0.927           -15.863
         KNN    feature          2   -11.620       -0.123           -23.118
         MCP confidence          2    -8.848       -0.765           -16.931
