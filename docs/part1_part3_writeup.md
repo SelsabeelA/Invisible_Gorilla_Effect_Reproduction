@@ -82,6 +82,10 @@ becomes 0.390 / 0.235, gap +16.6 -> +15.5 pp, so the class count changes little 
 caused by the class-count bug. All other methods' AUROCs and gaps are unchanged; their bootstrap CIs move by up to
 2.5 pp because the bootstrap draws one random stream for all methods and GRAM metal nut is now part of it.
 
+We also checked the other MVTec methods for the same problem. KNN has the same default of 2 classes, but the real
+number does reach it, so it is fine. SHE and Mahalanobis don't rely on a fixed class count, so GRAM was the only
+method affected.
+
 ### Likely reasons for the differences (not tested)
 Our models are weaker (30 vs 600 epochs, fewer images); our dissimilar group is black ink only, while the paper's
 also includes green and purple ink; the paper averages 25 seeds and we use 5 folds; the red-ink set has only 23
