@@ -2,7 +2,7 @@
 
 Draft for the presentation and README. All numbers come from `outputs/part1/` (aggregated from 5 folds of
 ResNet-18 + one 100-epoch run). Gap = AUROC(similar) - AUROC(dissimilar) in percentage points (pp); red ink is
-"similar" to the lesion, black ink "dissimilar". Paper numbers: Table 2 of arXiv 2602.20068, ink columns
+"similar" to the lesion, black ink "dissimilar". Paper numbers: Table 2 of the CVPR 2026 paper (same numbers in arXiv 2602.20068v1), ink columns
 (`paper_table2.csv`).
 
 ## 1. What we ran (and how it differs from the paper)
@@ -58,6 +58,25 @@ Success criterion from the proposal: AUROC within the paper's 95% CI or within 3
   difference -1.2 pp, CI [-9.4, 7.0]). Gap sign matches the paper's Table 3 in 5/5 methods on metal nut and 1/5 on
   pill; pill classifiers are weak (balanced accuracy 0.29-0.47; accuracy no better than always predicting "good").
   Details in outputs/mvtec/mvtec_summary.md (as released: outputs/mvtec_as_released/).
+
+### AURC and FPR@TPR80
+The proposal also lists AURC and FPR@TPR80. They come from the same runs and settings as the AUROC table (mean over
+the 5 folds in `outputs/part1/aurc_fpr_summary.csv`). FPR@TPR80 tells the same story as AUROC: KNN and Mahalanobis
+let through far fewer red-ink images than black ones (0.39 vs 0.73 and 0.40 vs 0.82), while the confidence-based
+methods do a bit worse on red (e.g. MCP 0.75 vs 0.60). AURC can't be compared between the two colours, because it
+depends on how many OOD images are mixed into the test set (23 red vs 824 black), so we only use it to compare
+methods on the same colour.
+
+### Robustness checks
+Two things in the data could make the ink gap look bigger than it is, so we recomputed it from the saved scores with
+the same settings (`extra_checks.py`, results in `outputs/part1/extra_checks.csv`).
+- Red-ink collection: 12 of the 23 red-ink images come from one small collection that has only 3 clean images in
+  training, so part of the gap could be "unfamiliar collection" rather than ink colour. With only the 11 red images
+  from other collections, Mahalanobis goes from +32.1 to +20.3 pp and KNN from +33.4 to +20.5 pp, both still
+  positive on 5/5 folds. Family means become +10.0 (feature) vs -12.9 pp (confidence). So H1 and H2 keep their
+  direction, but the collection explains part of the size. With 11 images this is only a rough check.
+- Duplicate images: the authors' training list has some ISIC images under two folders, so 44-62 ID test images per
+  fold are also in training. Dropping them changes every gap by 0.5 pp or less.
 
 ### ViM sign correction
 The released ViM (source/post_hoc_methods/ViM.py) returns the probability of the virtual OOD class (high = OOD) without
