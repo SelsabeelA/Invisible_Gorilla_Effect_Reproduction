@@ -225,7 +225,7 @@ def fig_mvtec():
     fig.legend(handles=[Line2D([0], [0], marker='s', ls='', color=BLUE, label='feature-based'),
                         Line2D([0], [0], marker='s', ls='', color=ORANGE, label='confidence-based')],
                loc='upper right', ncol=2, frameon=False, fontsize=11, bbox_to_anchor=(1.0, 1.0))
-    fig.text(0.01, 0.005, 'bars: mean over 10 models, whiskers: 95% bootstrap CI over ink images; GRAM has no metal-nut bar (error in the released code)',
+    fig.text(0.01, 0.005, 'bars: mean over 10 models, whiskers: 95% bootstrap CI over ink images; GRAM with the class-count fix',
              fontsize=8.5, color=MUTED)
     fig.tight_layout(rect=(0, 0.03, 1, 0.94))
     fig.savefig(FIG / 'mvtec_gaps.png', dpi=200)
@@ -482,7 +482,7 @@ def build():
     # 8 MVTec
     s = new_slide('H3: on MVTec the effect is not clearly feature-based',
                   notes='Metal nut: gap for most methods; pill: about zero for nearly all and the classifiers are weak (balanced accuracy 0.29-0.47). '
-                        'The metal-nut similar/dissimilar assignment is uncertain in the paper; swapping it flips the signs (sensitivity table in outputs/mvtec).')
+                        'Roles follow the supplementary, Table 18 (metal nut: black similar, blue dissimilar); swapping them flips the signs (sensitivity table in outputs/mvtec).')
     gp = cmp3[cmp3.group == 'gap_pp']
     n3_nut = int(gp[gp.object == 'metal_nut'].gap_sign_matches.sum())
     n3_pill = int(gp[gp.object == 'pill'].gap_sign_matches.sum())
@@ -496,7 +496,7 @@ def build():
         (f'Mean gap: feature-based {ff.loc["feature","mean_delta_pp"]:+.1f} pp vs confidence-based {ff.loc["confidence","mean_delta_pp"]:+.1f} pp '
          f'(difference {ff.loc["feature","feature_minus_confidence_pp"]:+.1f} pp, CI [{ff.loc["feature","boot_ci_low_pp"]:.1f}, {ff.loc["feature","boot_ci_high_pp"]:.1f}])', {}),
         (f'Paper Table 3 (5 shared methods): gap sign matches on {n3_nut} of 5 for metal nut, {n3_pill} of 5 for pill', {}),
-        ('GRAM raised an error on metal nut in all 10 runs (released code), so its gap is pill only', {}),
+        ('GRAM is re-run with the class-count fix; it now covers both objects but stays below 0.5 AUROC on both', {}),
         ('Verdict: H3 not supported. A gap exists on metal nut (as in the paper) but for confidence-based methods too', {'bold': True, 'color': '#a33a00'})],
          size=16, bullets=True, space=7)
     picture(s, 'mvtec_gaps.png', 5.3, 1.3, w=7.7)
@@ -509,7 +509,11 @@ def build():
     text(s, 0.5, 1.3, 12.3, 5.6, [
         ([('A sign bug in the released ViM code. ', {'bold': True}),
           ('It returns the probability of the "virtual OOD class" (high = OOD) but the evaluator assumes high = in-distribution, so every ViM AUROC is '
-           f'inverted. Corrected offline: ISIC ViM gap +6.0 → {pm(vim.gap_pp)} pp; MVTec feature-minus-confidence +2.1 → {ff.loc["feature","feature_minus_confidence_pp"]:+.1f} pp.', {})], {}),
+           f'inverted. Corrected offline: ISIC ViM gap +6.0 → {pm(vim.gap_pp)} pp; MVTec feature-minus-confidence +2.1 → -1.2 pp (before the GRAM fix).', {})], {}),
+        ([('A class-count bug in the released GRAM code. ', {'bold': True}),
+          ("GRAM.py never passes num_classes, so it only uses the first 2 classes (fine for ISIC; MVTec pill has 5, metal nut 4). "
+           "Fixed and re-run: pill gap +16.6 → +15.5 pp, metal nut now runs (-2.7 pp); GRAM stays below 0.5 AUROC on MVTec. "
+           "With batch size 64 it also crashes on metal nut; the authors' default of 32 avoids that.", {})], {}),
         ([('MVTec is only half released. ', {'bold': True}),
           ('The repo has the ink lists and a config but no CSV builder and no annotation handling; the config mixes "color" and "colour" and repeats class names. '
            'We rebuilt it (mvtec_build_csv.py).', {})], {}),
@@ -520,7 +524,7 @@ def build():
            f'(Mahalanobis {pm(paper_gap["Mahalanobis"])} pp, about 21% relative).', {})], {}),
         ([('Two proposal methods were replaced. ', {'bold': True}),
           ('MC-Dropout and Deep Ensemble need extra training; we used SHE and GradNorm instead.', {})], {})],
-         size=18, bullets=True, space=11)
+         size=16, bullets=True, space=8)
 
     # 10 BP1
     s = new_slide('BP1: tune on colour charts, test on ink',
@@ -639,9 +643,9 @@ def build():
         '30 epochs instead of 600, 18.6k of 31.6k ID images, 5 runs instead of 25, 10 of 40 methods',
         'Red ink has only 23 images; purple ink and most chart colours are not evaluated; our "dissimilar" ink is black only (the paper also uses green and purple)',
         'With 5 folds the smallest possible exact Wilcoxon p is 0.031 (one-sided)',
-        'MVTec: tiny OOD sets (6–12 images per colour), weak pill classifiers, GRAM failing on metal nut, and an uncertain similar/dissimilar assignment for the metal nut (swapping it flips the signs)',
+        'MVTec: tiny OOD sets (6–12 images per colour), weak pill classifiers, GRAM below 0.5 AUROC on both objects',
         'MC-Dropout and Deep Ensemble replaced by SHE and GradNorm; MVTec ID set built by us (the authors\' CSV builder is not released)',
-        'BP4 is one run on one fold; the ViM fix is a sign flip applied offline'], size=19, bullets=True, space=12)
+        'BP4 is one run on one fold; the ViM fix is a sign flip applied offline; GRAM was re-run with the class-count fix'], size=19, bullets=True, space=12)
 
     # 21 repo
     s = new_slide('Reproduce it', kicker=REPO_URL,

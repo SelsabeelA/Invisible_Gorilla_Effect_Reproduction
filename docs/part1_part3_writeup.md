@@ -17,6 +17,7 @@ ResNet-18 + one 100-epoch run). Gap = AUROC(similar) - AUROC(dissimilar) in perc
 | OOD sets | red, green, purple, black ink; colour charts | red 23, black 824, green 25 images; chart_red 321, chart_blue 400 |
 | Methods | 40 | 10: MCP, ODIN, ReAct, ViM, SHE, GradNorm, Mahalanobis, KNN, FeatureNorm, GRAM |
 | Setting choice | best per method and artefact type | same ("paper-style"), plus our BP1 alternative |
+| Splits | authors' 5-fold splits (train / validation / test) | own 5-fold split of the 18,649 images; the validation part is the ID test set (no early stopping, last-epoch model) |
 
 The ID task is learned: balanced accuracy 0.76-0.78 and AUC 0.84-0.86 on every fold (always-benign baseline:
 accuracy 0.72). The reductions above are justified under the grading guide's allowance for smaller experiments.
@@ -38,24 +39,48 @@ Success criterion from the proposal: AUROC within the paper's 95% CI or within 3
 | KNN | +15.6 | +33.4 |
 | GRAM | +7.6 | +13.3 |
 | FeatureNorm | +22.2 | -3.4 |
-| MCP / ODIN / SHE / GradNorm | +1.1 / +0.4 / -0.2 / +3.2 | -8.9 / -5.6 / -4.3 / -6.6
-| ViM (sign-corrected, see below) | see paper_table2.csv | -6.5 | |
+| MCP / ODIN / SHE / GradNorm | +1.1 / +0.4 / -0.2 / +3.2 | -8.9 / -5.6 / -4.3 / -6.6 |
+| ViM (sign-corrected, see below) | +0.8 | -6.5 |
 
 ### Verdicts
 - **H1 (Mahalanobis detects red ink better than black): supported in direction, not in size.** Gap +32.1 pp,
   positive on 5 of 5 folds, bootstrap 95% CI [24.1, 39.3], exact Wilcoxon p = 0.031 (the smallest possible with 5
-  folds). The paper's gap is +13.3 pp; ours is larger because our black-ink AUROC is much lower.
+  folds). The paper's gap is +13.3 pp; ours is larger because our black-ink AUROC is much lower. As a relative
+  change ours is +72% (0.765 vs 0.444) and the paper's Table 2 gives +21% (0.770 vs 0.636), so neither reading
+  matches the abstract's "31.5% higher"; the paper does not say which numbers that figure uses.
 - **H2 (feature-based methods drop more than confidence-based): supported.** Mean gap feature-based +18.9 pp,
-  confidence-based -6.0 pp; difference 24.8 pp, bootstrap CI [10.0, 38.7]. The paper's difference is about 13 pp.
-- **H3 (MVTec): not supported.** Family mean gap feature-based +7.8 pp vs confidence-based +9.0 pp (difference -1.2 pp,
-  CI [-9.4, 7.0]). Gap sign matches the paper's Table 3 in 5/5 methods on metal nut and 1/5 on pill; pill classifiers
-  are weak (balanced accuracy 0.29-0.47) and GRAM fails on metal nut (ValueError in the released code). Details in
-  outputs/mvtec/mvtec_summary.md.
+  confidence-based -6.0 pp; difference 24.8 pp, bootstrap CI [10.0, 38.7]. On the same 10 methods the paper's ink
+  columns give a difference of about 13 pp. The proposal quotes the paper's headline 7.1 vs 1.5 pp, which averages
+  ink and colour charts over all its methods; we compare on ink only because our chart groups (red vs blue) are
+  our own choice.
+- **H3 (MVTec): not supported.** Family mean gap feature-based +5.3 pp vs confidence-based +9.0 pp (difference -3.7 pp,
+  CI [-11.9, 4.3]), with GRAM fixed and now included for both objects (see below; as released: +7.8 vs +9.0,
+  difference -1.2 pp, CI [-9.4, 7.0]). Gap sign matches the paper's Table 3 in 5/5 methods on metal nut and 1/5 on
+  pill; pill classifiers are weak (balanced accuracy 0.29-0.47; accuracy no better than always predicting "good").
+  Details in outputs/mvtec/mvtec_summary.md (as released: outputs/mvtec_as_released/).
 
 ### ViM sign correction
 The released ViM (source/post_hoc_methods/ViM.py) returns the probability of the virtual OOD class (high = OOD) without
 negating it, unlike GRAM and KNN. Raw ViM AUROCs were therefore inverted. We flip it offline
 (ige_lib.FLIP_SCORE_METHODS, `--keep-raw-sign` to disable). All ViM numbers here are corrected.
+
+### GRAM class count
+In the released source/post_hoc_methods/GRAM.py, `evaluate` calls `calculate_total_deviations` without
+`num_classes`, so the default of 2 is used and every class after the first two is ignored. This has no effect on
+ISIC (2 classes), but MVTec pill has 5 classes and metal nut 4. We pass the real number of classes and re-run only
+GRAM on the saved MVTec models (notebook 13, `mvtec_gram_merge.py`); the original numbers are kept as "as released".
+The metal-nut crash comes from the batch size: with our default of 64, metal nut's ID test set (62-63 images) fits
+in one batch, and then `calculate_total_deviations` returns a torch tensor instead of a numpy array, which
+`ood_evaluation` misreads ("too many values to unpack"). With the authors' default batch size of 32 it takes two
+batches and works, so the GRAM re-run uses 32. GRAM scores do not depend on the batch size, and ISIC is not affected.
+The paper reports normal GRAM results for both MVTec objects (supplementary Table 18), so the authors may have used
+a different version of the code.
+
+Effect of the fix (outputs/mvtec vs outputs/mvtec_as_released): pill GRAM AUROC 0.402 / 0.236 (similar / dissimilar)
+becomes 0.390 / 0.235, gap +16.6 -> +15.5 pp, so the class count changes little here. Metal nut now has GRAM results:
+0.351 / 0.378, gap -2.7 pp (CI [-32.0, 28.2]). GRAM stays below 0.5 on both objects, so its poor MVTec numbers are not
+caused by the class-count bug. All other methods' AUROCs and gaps are unchanged; their bootstrap CIs move by up to
+2.5 pp because the bootstrap draws one random stream for all methods and GRAM metal nut is now part of it.
 
 ### Likely reasons for the differences (not tested)
 Our models are weaker (30 vs 600 epochs, fewer images); our dissimilar group is black ink only, while the paper's
@@ -106,3 +131,5 @@ fold-to-fold spread is as large, so one extra run cannot show whether the longer
 - MC-Dropout and Deep Ensemble from the proposal were replaced by SHE and GradNorm (they need extra training).
 - The paper's bracketed values in Table 2 are read as CI half-widths; their definition is not given in the text.
 - BP4 is a single run on fold 0, compared with fold 0 of the 30-epoch run.
+- Dissimilar ink is black only (the paper pools green, purple and black); purple ink and most chart colours are not
+  evaluated.

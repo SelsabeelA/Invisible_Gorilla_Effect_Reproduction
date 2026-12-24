@@ -235,18 +235,22 @@ def build():
         f'Mean gap: feature-based {ff.loc["feature", "mean_delta_pp"]:+.1f} pp, confidence-based {ff.loc["confidence", "mean_delta_pp"]:+.1f} pp '
         f'(difference {ff.loc["feature", "feature_minus_confidence_pp"]:+.1f} pp, CI [{ff.loc["feature", "boot_ci_low_pp"]:.1f}, {ff.loc["feature", "boot_ci_high_pp"]:.1f}]).',
         f"The gap's sign matches the paper's Table 3 for {n3_nut} of 5 methods on metal nut and {n3_pill} of 5 on pill.",
-        "GRAM raised an error on metal nut in all 10 runs of the released code, so its gap covers pill only."], 'tight')
+        "GRAM is re-run with the class-count fix. It now covers both objects but stays below 0.5 AUROC on both."], 'tight')
     left = card(left + chip('H3: not supported', 'bad') +
                 '<p class="foot">Metal nut shows a gap, as in the paper, but confidence-based methods show it too.</p>')
     slide('cyan', 'H3 / MVTec', 'On MVTec the effect is not clearly feature-based',
           split(left, fig('mvtec_gaps.png'), '5fr 6fr'),
-          'The metal-nut similar/dissimilar assignment is uncertain in the paper; swapping it flips the signs (sensitivity table in outputs/mvtec).')
+          'Roles follow the supplementary, Table 18 (metal nut: black similar, blue dissimilar); swapping them flips the signs (sensitivity table in outputs/mvtec).')
 
     # ---- 9 findings
     cards = [
         ('ViM sign bug', 'The released ViM returns the probability of the virtual OOD class, so high means OOD. The evaluator expects high to mean '
          f'in-distribution, which inverts every ViM AUROC. We flip it offline: ISIC ViM gap +6.0 → {pm(vim.gap_pp)} pp, '
-         f'MVTec feature minus confidence +2.1 → {ff.loc["feature", "feature_minus_confidence_pp"]:+.1f} pp.'),
+         'MVTec feature minus confidence +2.1 → -1.2 pp (before the GRAM fix).'),
+        ('GRAM class-count bug', "The released GRAM.py never passes num_classes, so it scores against the first 2 classes only. That is fine for ISIC, "
+         "but MVTec pill has 5 classes and metal nut 4. We pass the real number and re-ran GRAM on the saved models. With batch size 64 it also "
+         "crashes on metal nut, whose test set fits in one batch; the authors' default of 32 avoids that. Pill gap +16.6 → +15.5 pp, "
+         "and metal nut now runs (-2.7 pp). GRAM stays below 0.5 AUROC on MVTec, so the bug does not explain its poor numbers."),
         ('MVTec is half released', 'The repo ships the ink lists and a config, but no CSV builder and no annotation handling. The config mixes '
          '"color" and "colour" and repeats class names. We rebuilt the pipeline in mvtec_build_csv.py.'),
         ('Unclear training budget', 'The supplementary says 600 optimisation steps with milestones in epochs. The code trains 600 epochs, and '
@@ -364,9 +368,9 @@ def build():
         '30 epochs instead of 600, 18.6k of 31.6k ID images, 5 runs instead of 25, 10 of 40 methods.',
         'Red ink has only 23 images. Purple ink and most chart colours are not evaluated, and our "dissimilar" ink is black only (the paper adds green and purple).',
         'With 5 folds the smallest exact Wilcoxon p is 0.031 (one-sided).',
-        'MVTec: tiny OOD sets (6 to 12 images per colour), weak pill classifiers, GRAM failing on metal nut, and an uncertain similar/dissimilar assignment for the metal nut (swapping it flips the signs).',
+        'MVTec: tiny OOD sets (6 to 12 images per colour), weak pill classifiers, GRAM below 0.5 AUROC on both objects.',
         "MC-Dropout and Deep Ensemble are replaced by SHE and GradNorm, and we built the MVTec ID set ourselves because the authors' CSV builder is not released.",
-        'BP4 is one run on one fold, and the ViM fix is a sign flip applied offline.'])))
+        'BP4 is one run on one fold. The ViM fix is a sign flip applied offline, and GRAM was re-run with the class-count fix.'])))
 
     # ---- 21 repo
     slide('dark', 'Reproduce it', 'Everything is in the repo', card(bullets(big=True, items=[
