@@ -10,14 +10,21 @@ from pathlib import Path
 INK_PREFIX = '../../data/ISIC_collection_processed/'
 
 # role: 'similar' = artefact colour close to the red-brown lesion ROI; 'dissimilar' = far from it.
-# Chart groups use the <10%-coverage lists (artefact small, as in the paper). Which chart colours
-# count as similar/dissimilar is OUR assumption (red vs blue); change here if the paper says otherwise.
+# Chart groups use the <10%-coverage lists (artefact small, as in the paper). Our main chart numbers
+# use red vs blue (our assumption); the other colours follow the paper's Table 2 caption (similar: red,
+# orange, yellow; dissimilar: green, blue, black, grey) and are pooled in pooled_gap.py.
 OOD_SETS = {
     'ink_red':    {'file': 'Ink_annotations/red.txt',   'role': 'similar',    'artefact': 'ink'},
     'ink_black':  {'file': 'Ink_annotations/black.txt', 'role': 'dissimilar', 'artefact': 'ink'},
     'ink_green':  {'file': 'Ink_annotations/green.txt', 'role': 'dissimilar', 'artefact': 'ink'},
+    'ink_purple': {'file': 'Ink_annotations/purple.txt', 'role': 'dissimilar', 'artefact': 'ink'},
     'chart_red':  {'file': 'Colour_chart/below_10p_coverage/red.txt',  'role': 'similar',    'artefact': 'chart'},
     'chart_blue': {'file': 'Colour_chart/below_10p_coverage/blue.txt', 'role': 'dissimilar', 'artefact': 'chart'},
+    'chart_orange': {'file': 'Colour_chart/below_10p_coverage/orange.txt', 'role': 'similar', 'artefact': 'chart'},
+    'chart_yellow': {'file': 'Colour_chart/below_10p_coverage/yellow.txt', 'role': 'similar', 'artefact': 'chart'},
+    'chart_green':  {'file': 'Colour_chart/below_10p_coverage/green.txt', 'role': 'dissimilar', 'artefact': 'chart'},
+    'chart_black':  {'file': 'Colour_chart/below_10p_coverage/black.txt', 'role': 'dissimilar', 'artefact': 'chart'},
+    'chart_white':  {'file': 'Colour_chart/below_10p_coverage/white.txt', 'role': 'dissimilar', 'artefact': 'chart'},
 }
 
 CONFIDENCE_METHODS = ['MCP', 'ODIN', 'ReAct', 'ViM', 'SHE', 'gradnorm']

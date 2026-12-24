@@ -193,14 +193,15 @@ def load_needed(isic_root: Path):
     """
     clean = read_path_list(isic_root / 'annotations' / 'Training data' / 'training_data.txt')
     ink_colours = defaultdict(set)
-    for colour in ('red', 'black', 'green'):
+    for colour in ('red', 'black', 'green', 'purple'):
         lst = isic_root / 'annotations' / 'Ink_annotations' / f'{colour}.txt'
         if not lst.is_file():
             continue
         for p in read_path_list(lst):
             p = strip_ink_prefix(p)
-            # green is a BP2 extra: tolerate paths outside the 25 known collections
-            if colour == 'green' and collection_for_path(p) is None:
+            # green and purple are extras (pooled dissimilar group, as in the paper):
+            # tolerate paths outside the 25 known collections
+            if colour in ('green', 'purple') and collection_for_path(p) is None:
                 continue
             ink_colours[p].add(colour)
     ink_paths = sorted(ink_colours)

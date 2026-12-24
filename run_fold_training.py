@@ -7,6 +7,10 @@ passed explicitly on the CLI (the config's weight_decay is not read by the optim
 `--dataset_seed 0` for every fold, `--seed 100+fold`, last-epoch checkpoint. Epochs are set through
 the IGE_EPOCHS environment variable read by source/config/ISIC.py.
 
+With --pretrained (Ext1) the run goes through train_pretrained.py instead, which is training.py with
+ImageNet starting weights; everything else is the same. Use another --seed then (we use 300 + fold) so
+the checkpoint does not clash with the Part I models.
+
 Idempotent: if the checkpoint for this seed already exists the training step is skipped.
 Outputs under --out-dir: models/ResNet18_ISIC-<seed>.pth, models/model_row_<seed>.csv (the registry
 row needed by load_net), train_<tag>.log, train_summary_<tag>.json.
@@ -46,7 +50,8 @@ def drop_registry_rows(seed: int) -> None:
 def run_training(args, batch: int, log_path: Path):
     env = dict(os.environ, IGE_EPOCHS=str(args.epochs))
     env.setdefault('IGE_NUM_WORKERS', str(args.workers))
-    cmd = [sys.executable, 'training.py', '--dataset', 'ISIC', '--setting', 'setting1',
+    script = 'train_pretrained.py' if args.pretrained else 'training.py'
+    cmd = [sys.executable, script, '--dataset', 'ISIC', '--setting', 'setting1',
            '--net_type', 'ResNet18', '--seed', str(args.seed), '--dataset_seed', str(args.dataset_seed),
            '--fold', str(args.fold), '--optimiser', 'AdamW', '--lr', str(args.lr),
            '--weight_decay', str(args.weight_decay), '--batch_size', str(batch),
@@ -85,6 +90,7 @@ def main() -> int:
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--out-dir', default='out')
     ap.add_argument('--tag', default=None, help='file tag (default fold<k>)')
+    ap.add_argument('--pretrained', action='store_true', help='start from ImageNet weights (Ext1)')
     args = ap.parse_args()
     args.seed = 100 + args.fold if args.seed is None else args.seed
     tag = args.tag or f'fold{args.fold}'
@@ -94,7 +100,7 @@ def main() -> int:
     log_path = out / f'train_{tag}.log'
     summary = {'tag': tag, 'fold': args.fold, 'seed': args.seed, 'epochs': args.epochs,
                'dataset_seed': args.dataset_seed, 'lr': args.lr, 'weight_decay': args.weight_decay,
-               'optimiser': 'AdamW', 'scheduler': args.scheduler}
+               'optimiser': 'AdamW', 'scheduler': args.scheduler, 'pretrained': args.pretrained}
 
     if ckpt_path(args.seed).is_file():
         print(f'checkpoint {ckpt_path(args.seed)} already exists -> skipping training')
