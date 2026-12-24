@@ -276,7 +276,9 @@ def evaluate(net, idloader, oodloader, use_cuda=True,verbose=True,trainloader=No
             if verbose==True:
                 print('Evaluating '+['ID','OOD'][OOD]+' dataset')
 
-            total_deviations = calculate_total_deviations(loader, extractor, power, mins_per_class, maxs_per_class, layer_weights=layer_weights, verbose=verbose)
+            # fix (reproduction): pass the real number of classes; the released call left the default of 2,
+            # which ignores every class after the first two (no effect on ISIC, which has 2 classes)
+            total_deviations = calculate_total_deviations(loader, extractor, power, mins_per_class, maxs_per_class, num_classes=len(mins_per_class), layer_weights=layer_weights, verbose=verbose)
             confidence[OOD] = total_deviations
 
             del total_deviations

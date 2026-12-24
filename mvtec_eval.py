@@ -215,7 +215,7 @@ def main() -> int:
             failures.append([method, cfg_tag(extra), f'{type(exc).__name__}: {exc}'[:300],
                              round(time.time() - t0, 1)])
             print(f'[{i}/{len(grid)}] {method} {cfg_tag(extra)}: FAILED {type(exc).__name__}: {exc}', flush=True)
-            traceback.print_exc(limit=3)
+            traceback.print_exc()
             if use_cuda:
                 torch.cuda.empty_cache()
         save()
