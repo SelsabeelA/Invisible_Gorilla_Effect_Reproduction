@@ -65,7 +65,7 @@ def main() -> int:
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
 
-    runs = sorted([Run(f) for d in args.inputs for f in sorted(Path(d).glob('scores_fold*.npz'))],
+    runs = sorted([Run(f) for d in args.inputs for f in sorted(Path(d).glob('scores_*.npz')) if 'bp4' not in f.name],
                   key=lambda r: r.fold)
     if not runs:
         print('no scores_fold*.npz in', args.inputs)

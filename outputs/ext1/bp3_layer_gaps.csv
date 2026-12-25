@@ -1,0 +1,336 @@
+method,config,layer_index,layer,auroc_similar,auroc_dissimilar,gap_pp
+Mahalanobis,mahalanobis_module=all,65,Mahalanobis (module avgpool),0.6308259908985285,0.48567988340317586,14.514610749535272
+Mahalanobis,mahalanobis_module=all,1,Mahalanobis (module bn1),0.7462805904306296,0.37126293443688974,37.50176559937398
+Mahalanobis,mahalanobis_module=all,0,Mahalanobis (module conv1),0.5763682232656586,0.41694876641973105,15.941945684592755
+Mahalanobis,mahalanobis_module=all,66,Mahalanobis (module fc),0.5159665239300529,0.5135761519792513,0.2390371950801595
+Mahalanobis,mahalanobis_module=all,4,Mahalanobis (module layer1),0.8256817337051743,0.45139421046083517,37.42875232443393
+Mahalanobis,mahalanobis_module=all,5,Mahalanobis (module layer1.0),0.8005861919495025,0.4630859858074632,33.750020614203926
+Mahalanobis,mahalanobis_module=all,7,Mahalanobis (module layer1.0.bn1),0.7693267459993784,0.41450542961282133,35.48213163865571
+Mahalanobis,mahalanobis_module=all,10,Mahalanobis (module layer1.0.bn2),0.8005861919495025,0.4630859858074632,33.750020614203926
+Mahalanobis,mahalanobis_module=all,6,Mahalanobis (module layer1.0.conv1),0.7840076907661574,0.40233192589067335,38.1675764875484
+Mahalanobis,mahalanobis_module=all,9,Mahalanobis (module layer1.0.conv2),0.7534753034837104,0.4016815498249458,35.179375365876474
+Mahalanobis,mahalanobis_module=all,8,Mahalanobis (module layer1.0.relu),0.8005861919495025,0.4630859858074632,33.750020614203926
+Mahalanobis,mahalanobis_module=all,11,Mahalanobis (module layer1.1),0.8256817337051743,0.45139421046083517,37.42875232443393
+Mahalanobis,mahalanobis_module=all,13,Mahalanobis (module layer1.1.bn1),0.8273411769545465,0.40617620124059944,42.1164975713947
+Mahalanobis,mahalanobis_module=all,16,Mahalanobis (module layer1.1.bn2),0.8256817337051743,0.45139421046083517,37.42875232443393
+Mahalanobis,mahalanobis_module=all,12,Mahalanobis (module layer1.1.conv1),0.8040858425240952,0.4524080661677893,35.16777763563061
+Mahalanobis,mahalanobis_module=all,15,Mahalanobis (module layer1.1.conv2),0.8252380545571265,0.4121089977512984,41.312905680582816
+Mahalanobis,mahalanobis_module=all,14,Mahalanobis (module layer1.1.relu),0.8256817337051743,0.45139421046083517,37.42875232443393
+Mahalanobis,mahalanobis_module=all,17,Mahalanobis (module layer2),0.8650097822546909,0.5779457734598794,28.706400879481137
+Mahalanobis,mahalanobis_module=all,18,Mahalanobis (module layer2.0),0.8583069505194431,0.5313176137812443,32.69893367381987
+Mahalanobis,mahalanobis_module=all,20,Mahalanobis (module layer2.0.bn1),0.8299376104428575,0.5448723607208742,28.50652497219832
+Mahalanobis,mahalanobis_module=all,23,Mahalanobis (module layer2.0.bn2),0.8583069505194431,0.5313176137812443,32.69893367381987
+Mahalanobis,mahalanobis_module=all,19,Mahalanobis (module layer2.0.conv1),0.8374761529702128,0.5071740243851561,33.03021285850568
+Mahalanobis,mahalanobis_module=all,22,Mahalanobis (module layer2.0.conv2),0.8445099205900795,0.527606019584021,31.690390100605835
+Mahalanobis,mahalanobis_module=all,24,Mahalanobis (module layer2.0.downsample),0.8262715772963167,0.449687896493597,37.65836808027197
+Mahalanobis,mahalanobis_module=all,25,Mahalanobis (module layer2.0.downsample.0),0.8226999879435184,0.4511316265226187,37.15683614208998
+Mahalanobis,mahalanobis_module=all,26,Mahalanobis (module layer2.0.downsample.1),0.8262715772963167,0.449687896493597,37.65836808027197
+Mahalanobis,mahalanobis_module=all,21,Mahalanobis (module layer2.0.relu),0.8583069505194431,0.5313176137812443,32.69893367381987
+Mahalanobis,mahalanobis_module=all,27,Mahalanobis (module layer2.1),0.8650097822546909,0.5779457734598794,28.706400879481137
+Mahalanobis,mahalanobis_module=all,29,Mahalanobis (module layer2.1.bn1),0.8469558771846826,0.5456776223659979,30.127825481868463
+Mahalanobis,mahalanobis_module=all,32,Mahalanobis (module layer2.1.bn2),0.8650097822546909,0.5779457734598794,28.706400879481137
+Mahalanobis,mahalanobis_module=all,28,Mahalanobis (module layer2.1.conv1),0.8639442312236241,0.5427253006923538,32.12189305312702
+Mahalanobis,mahalanobis_module=all,31,Mahalanobis (module layer2.1.conv2),0.8474332250813201,0.5423720535790836,30.506117150223666
+Mahalanobis,mahalanobis_module=all,30,Mahalanobis (module layer2.1.relu),0.8650097822546909,0.5779457734598794,28.706400879481137
+Mahalanobis,mahalanobis_module=all,33,Mahalanobis (module layer3),0.9024986925266163,0.6474671170519475,25.503157547466877
+Mahalanobis,mahalanobis_module=all,34,Mahalanobis (module layer3.0),0.9042399635573541,0.6192350234008854,28.500494015646876
+Mahalanobis,mahalanobis_module=all,36,Mahalanobis (module layer3.0.bn1),0.8925361688977723,0.6174975788219088,27.50385900758633
+Mahalanobis,mahalanobis_module=all,39,Mahalanobis (module layer3.0.bn2),0.9042399635573541,0.6192350234008854,28.500494015646876
+Mahalanobis,mahalanobis_module=all,35,Mahalanobis (module layer3.0.conv1),0.8758786607183857,0.5888890766942596,28.6989584024126
+Mahalanobis,mahalanobis_module=all,38,Mahalanobis (module layer3.0.conv2),0.9012488495625236,0.6261124733238953,27.513637623862824
+Mahalanobis,mahalanobis_module=all,40,Mahalanobis (module layer3.0.downsample),0.8621749448932517,0.5918495933178147,27.0325351575437
+Mahalanobis,mahalanobis_module=all,41,Mahalanobis (module layer3.0.downsample.0),0.8649493473042229,0.5927700483073781,27.217929899684485
+Mahalanobis,mahalanobis_module=all,42,Mahalanobis (module layer3.0.downsample.1),0.8621749448932517,0.5918495933178147,27.0325351575437
+Mahalanobis,mahalanobis_module=all,37,Mahalanobis (module layer3.0.relu),0.9042399635573541,0.6192350234008854,28.500494015646876
+Mahalanobis,mahalanobis_module=all,43,Mahalanobis (module layer3.1),0.9024986925266163,0.6474671170519475,25.503157547466877
+Mahalanobis,mahalanobis_module=all,45,Mahalanobis (module layer3.1.bn1),0.8934729053160456,0.5726878378136527,32.078506750239285
+Mahalanobis,mahalanobis_module=all,48,Mahalanobis (module layer3.1.bn2),0.9024986925266163,0.6474671170519475,25.503157547466877
+Mahalanobis,mahalanobis_module=all,44,Mahalanobis (module layer3.1.conv1),0.9035986981500568,0.6259177786190658,27.7680919530991
+Mahalanobis,mahalanobis_module=all,47,Mahalanobis (module layer3.1.conv2),0.8852707424076284,0.5568437711041101,32.84269713035183
+Mahalanobis,mahalanobis_module=all,46,Mahalanobis (module layer3.1.relu),0.9024986925266163,0.6474671170519475,25.503157547466877
+Mahalanobis,mahalanobis_module=all,49,Mahalanobis (module layer4),0.6308259908985285,0.48567988340317586,14.514610749535272
+Mahalanobis,mahalanobis_module=all,50,Mahalanobis (module layer4.0),0.9045562147286568,0.696816730585873,20.773948414278376
+Mahalanobis,mahalanobis_module=all,52,Mahalanobis (module layer4.0.bn1),0.9100114291194382,0.68072933770744,22.928209141199822
+Mahalanobis,mahalanobis_module=all,55,Mahalanobis (module layer4.0.bn2),0.9045562147286568,0.696816730585873,20.773948414278376
+Mahalanobis,mahalanobis_module=all,51,Mahalanobis (module layer4.0.conv1),0.9072199469533565,0.6386155741105657,26.860437284279087
+Mahalanobis,mahalanobis_module=all,54,Mahalanobis (module layer4.0.conv2),0.8958799148175347,0.6452372758630123,25.06426389545225
+Mahalanobis,mahalanobis_module=all,56,Mahalanobis (module layer4.0.downsample),0.9076183897573233,0.6221871234389471,28.543126631837623
+Mahalanobis,mahalanobis_module=all,57,Mahalanobis (module layer4.0.downsample.0),0.9063617936631172,0.6187707979106415,28.75909957524755
+Mahalanobis,mahalanobis_module=all,58,Mahalanobis (module layer4.0.downsample.1),0.9076183897573233,0.6221871234389471,28.543126631837623
+Mahalanobis,mahalanobis_module=all,53,Mahalanobis (module layer4.0.relu),0.9045562147286568,0.696816730585873,20.773948414278376
+Mahalanobis,mahalanobis_module=all,59,Mahalanobis (module layer4.1),0.6308259908985285,0.48567988340317586,14.514610749535272
+Mahalanobis,mahalanobis_module=all,61,Mahalanobis (module layer4.1.bn1),0.7486696158627412,0.6233842486943952,12.528536716834607
+Mahalanobis,mahalanobis_module=all,64,Mahalanobis (module layer4.1.bn2),0.6308259908985285,0.48567988340317586,14.514610749535272
+Mahalanobis,mahalanobis_module=all,60,Mahalanobis (module layer4.1.conv1),0.8915278619288101,0.6502759267894029,24.125193513940726
+Mahalanobis,mahalanobis_module=all,63,Mahalanobis (module layer4.1.conv2),0.6797391792608761,0.5427875612090957,13.695161805178035
+Mahalanobis,mahalanobis_module=all,62,Mahalanobis (module layer4.1.relu),0.6308259908985285,0.48567988340317586,14.514610749535272
+Mahalanobis,mahalanobis_module=all,3,Mahalanobis (module maxpool),0.7677204319164983,0.42621687174510586,34.15035601713924
+Mahalanobis,mahalanobis_module=all,2,Mahalanobis (module relu),0.7462805904306296,0.37126293443688974,37.50176559937398
+KNN,mahalanobis_module=all n_neighbours=1,65,"KNN (n_neighbours 1,module avgpool)",0.7067966891157292,0.5761391089527855,13.065758016294366
+KNN,mahalanobis_module=all n_neighbours=1,1,"KNN (n_neighbours 1,module bn1)",0.7448136145153662,0.440039172741115,30.477444177425124
+KNN,mahalanobis_module=all n_neighbours=1,0,"KNN (n_neighbours 1,module conv1)",0.6277372734802948,0.47625046914988,15.14868043304148
+KNN,mahalanobis_module=all n_neighbours=1,66,"KNN (n_neighbours 1,module fc)",0.4948807866540094,0.4755582323332255,1.932255432078388
+KNN,mahalanobis_module=all n_neighbours=1,4,"KNN (n_neighbours 1,module layer1)",0.8999084495117717,0.5889076146234631,31.100083488830883
+KNN,mahalanobis_module=all n_neighbours=1,5,"KNN (n_neighbours 1,module layer1.0)",0.8404902252317683,0.5639211126771427,27.656911255462564
+KNN,mahalanobis_module=all n_neighbours=1,7,"KNN (n_neighbours 1,module layer1.0.bn1)",0.8610863318165674,0.5397515382322583,32.1334793584309
+KNN,mahalanobis_module=all n_neighbours=1,10,"KNN (n_neighbours 1,module layer1.0.bn2)",0.8404902252317683,0.5639211126771427,27.656911255462564
+KNN,mahalanobis_module=all n_neighbours=1,6,"KNN (n_neighbours 1,module layer1.0.conv1)",0.8345033015597998,0.570692613864133,26.38106876956669
+KNN,mahalanobis_module=all n_neighbours=1,9,"KNN (n_neighbours 1,module layer1.0.conv2)",0.8319086479420161,0.5346502941874255,29.725835375459063
+KNN,mahalanobis_module=all n_neighbours=1,8,"KNN (n_neighbours 1,module layer1.0.relu)",0.8404902252317683,0.5639211126771427,27.656911255462564
+KNN,mahalanobis_module=all n_neighbours=1,11,"KNN (n_neighbours 1,module layer1.1)",0.8999084495117717,0.5889076146234631,31.100083488830883
+KNN,mahalanobis_module=all n_neighbours=1,13,"KNN (n_neighbours 1,module layer1.1.bn1)",0.8694372711452697,0.5347101222793922,33.47271488658775
+KNN,mahalanobis_module=all n_neighbours=1,16,"KNN (n_neighbours 1,module layer1.1.bn2)",0.8999084495117717,0.5889076146234631,31.100083488830883
+KNN,mahalanobis_module=all n_neighbours=1,12,"KNN (n_neighbours 1,module layer1.1.conv1)",0.8208505055360569,0.5896395376983646,23.12109678376923
+KNN,mahalanobis_module=all n_neighbours=1,15,"KNN (n_neighbours 1,module layer1.1.conv2)",0.8478462231875742,0.5297735960507048,31.807262713686946
+KNN,mahalanobis_module=all n_neighbours=1,14,"KNN (n_neighbours 1,module layer1.1.relu)",0.8999084495117717,0.5889076146234631,31.100083488830883
+KNN,mahalanobis_module=all n_neighbours=1,17,"KNN (n_neighbours 1,module layer2)",0.9030817661079453,0.6515008986859553,25.15808674219902
+KNN,mahalanobis_module=all n_neighbours=1,18,"KNN (n_neighbours 1,module layer2.0)",0.8799429559935922,0.6273355535090139,25.260740248457815
+KNN,mahalanobis_module=all n_neighbours=1,20,"KNN (n_neighbours 1,module layer2.0.bn1)",0.8587876587266123,0.63121333609829,22.757432262832236
+KNN,mahalanobis_module=all n_neighbours=1,23,"KNN (n_neighbours 1,module layer2.0.bn2)",0.8799429559935922,0.6273355535090139,25.260740248457815
+KNN,mahalanobis_module=all n_neighbours=1,19,"KNN (n_neighbours 1,module layer2.0.conv1)",0.8805669103313795,0.5907902039582031,28.977670637317633
+KNN,mahalanobis_module=all n_neighbours=1,22,"KNN (n_neighbours 1,module layer2.0.conv2)",0.8142276316865843,0.6256079658937861,18.86196657927981
+KNN,mahalanobis_module=all n_neighbours=1,24,"KNN (n_neighbours 1,module layer2.0.downsample)",0.891823069116336,0.5788319346576772,31.299113445865895
+KNN,mahalanobis_module=all n_neighbours=1,25,"KNN (n_neighbours 1,module layer2.0.downsample.0)",0.890969766551569,0.5820174709286394,30.895229562292947
+KNN,mahalanobis_module=all n_neighbours=1,26,"KNN (n_neighbours 1,module layer2.0.downsample.1)",0.891823069116336,0.5788319346576772,31.299113445865895
+KNN,mahalanobis_module=all n_neighbours=1,21,"KNN (n_neighbours 1,module layer2.0.relu)",0.8799429559935922,0.6273355535090139,25.260740248457815
+KNN,mahalanobis_module=all n_neighbours=1,27,"KNN (n_neighbours 1,module layer2.1)",0.9030817661079453,0.6515008986859553,25.15808674219902
+KNN,mahalanobis_module=all n_neighbours=1,29,"KNN (n_neighbours 1,module layer2.1.bn1)",0.8903191241586603,0.6277851602034896,26.253396395517058
+KNN,mahalanobis_module=all n_neighbours=1,32,"KNN (n_neighbours 1,module layer2.1.bn2)",0.9030817661079453,0.6515008986859553,25.15808674219902
+KNN,mahalanobis_module=all n_neighbours=1,28,"KNN (n_neighbours 1,module layer2.1.conv1)",0.8702653666922456,0.6285380355800896,24.17273311121561
+KNN,mahalanobis_module=all n_neighbours=1,31,"KNN (n_neighbours 1,module layer2.1.conv2)",0.8802984580925983,0.6212927332283569,25.90057248642415
+KNN,mahalanobis_module=all n_neighbours=1,30,"KNN (n_neighbours 1,module layer2.1.relu)",0.9030817661079453,0.6515008986859553,25.15808674219902
+KNN,mahalanobis_module=all n_neighbours=1,33,"KNN (n_neighbours 1,module layer3)",0.9172097006632253,0.6914468577239723,22.5762842939253
+KNN,mahalanobis_module=all n_neighbours=1,34,"KNN (n_neighbours 1,module layer3.0)",0.907905377156409,0.6755163500137936,23.23890271426152
+KNN,mahalanobis_module=all n_neighbours=1,36,"KNN (n_neighbours 1,module layer3.0.bn1)",0.9109150300625884,0.671960311328384,23.895471873420444
+KNN,mahalanobis_module=all n_neighbours=1,39,"KNN (n_neighbours 1,module layer3.0.bn2)",0.907905377156409,0.6755163500137936,23.23890271426152
+KNN,mahalanobis_module=all n_neighbours=1,35,"KNN (n_neighbours 1,module layer3.0.conv1)",0.8946096667975467,0.6486446873167441,24.59649794808028
+KNN,mahalanobis_module=all n_neighbours=1,38,"KNN (n_neighbours 1,module layer3.0.conv2)",0.900370148676705,0.668747658011128,23.1622490665577
+KNN,mahalanobis_module=all n_neighbours=1,40,"KNN (n_neighbours 1,module layer3.0.downsample)",0.8976824935417176,0.6242982374514527,27.338425609026494
+KNN,mahalanobis_module=all n_neighbours=1,41,"KNN (n_neighbours 1,module layer3.0.downsample.0)",0.9025854798137395,0.6322994514179935,27.028602839574596
+KNN,mahalanobis_module=all n_neighbours=1,42,"KNN (n_neighbours 1,module layer3.0.downsample.1)",0.8976824935417176,0.6242982374514527,27.338425609026494
+KNN,mahalanobis_module=all n_neighbours=1,37,"KNN (n_neighbours 1,module layer3.0.relu)",0.907905377156409,0.6755163500137936,23.23890271426152
+KNN,mahalanobis_module=all n_neighbours=1,43,"KNN (n_neighbours 1,module layer3.1)",0.9172097006632253,0.6914468577239723,22.5762842939253
+KNN,mahalanobis_module=all n_neighbours=1,45,"KNN (n_neighbours 1,module layer3.1.bn1)",0.9078890313556357,0.6451854867681028,26.27035445875331
+KNN,mahalanobis_module=all n_neighbours=1,48,"KNN (n_neighbours 1,module layer3.1.bn2)",0.9172097006632253,0.6914468577239723,22.5762842939253
+KNN,mahalanobis_module=all n_neighbours=1,44,"KNN (n_neighbours 1,module layer3.1.conv1)",0.8873052500772793,0.681728018217513,20.55772318597663
+KNN,mahalanobis_module=all n_neighbours=1,47,"KNN (n_neighbours 1,module layer3.1.conv2)",0.8840290742194444,0.6257085431036203,25.83205311158241
+KNN,mahalanobis_module=all n_neighbours=1,46,"KNN (n_neighbours 1,module layer3.1.relu)",0.9172097006632253,0.6914468577239723,22.5762842939253
+KNN,mahalanobis_module=all n_neighbours=1,49,"KNN (n_neighbours 1,module layer4)",0.7067966891157292,0.5761391089527855,13.065758016294366
+KNN,mahalanobis_module=all n_neighbours=1,50,"KNN (n_neighbours 1,module layer4.0)",0.9046782387008934,0.6973737607716096,20.730447792928363
+KNN,mahalanobis_module=all n_neighbours=1,52,"KNN (n_neighbours 1,module layer4.0.bn1)",0.9019923121721607,0.6931692325317325,20.882307964042816
+KNN,mahalanobis_module=all n_neighbours=1,55,"KNN (n_neighbours 1,module layer4.0.bn2)",0.9046782387008934,0.6973737607716096,20.730447792928363
+KNN,mahalanobis_module=all n_neighbours=1,51,"KNN (n_neighbours 1,module layer4.0.conv1)",0.9053967512392747,0.6878202340649041,21.75765171743705
+KNN,mahalanobis_module=all n_neighbours=1,54,"KNN (n_neighbours 1,module layer4.0.conv2)",0.8839517683219993,0.6815653051293235,20.238646319267595
+KNN,mahalanobis_module=all n_neighbours=1,56,"KNN (n_neighbours 1,module layer4.0.downsample)",0.913018160587271,0.6731516999984875,23.98664605887836
+KNN,mahalanobis_module=all n_neighbours=1,57,"KNN (n_neighbours 1,module layer4.0.downsample.0)",0.9154543732190941,0.6709674448914755,24.448692832761846
+KNN,mahalanobis_module=all n_neighbours=1,58,"KNN (n_neighbours 1,module layer4.0.downsample.1)",0.913018160587271,0.6731516999984875,23.98664605887836
+KNN,mahalanobis_module=all n_neighbours=1,53,"KNN (n_neighbours 1,module layer4.0.relu)",0.9046782387008934,0.6973737607716096,20.730447792928363
+KNN,mahalanobis_module=all n_neighbours=1,59,"KNN (n_neighbours 1,module layer4.1)",0.7067966891157292,0.5761391089527855,13.065758016294366
+KNN,mahalanobis_module=all n_neighbours=1,61,"KNN (n_neighbours 1,module layer4.1.bn1)",0.7697624691824358,0.6283833076374962,14.137916154493963
+KNN,mahalanobis_module=all n_neighbours=1,64,"KNN (n_neighbours 1,module layer4.1.bn2)",0.7067966891157292,0.5761391089527855,13.065758016294366
+KNN,mahalanobis_module=all n_neighbours=1,60,"KNN (n_neighbours 1,module layer4.1.conv1)",0.8788668682790469,0.667810490571384,21.105637770766283
+KNN,mahalanobis_module=all n_neighbours=1,63,"KNN (n_neighbours 1,module layer4.1.conv2)",0.7002667617681435,0.5722975270745986,12.796923469354496
+KNN,mahalanobis_module=all n_neighbours=1,62,"KNN (n_neighbours 1,module layer4.1.relu)",0.7067966891157292,0.5761391089527855,13.065758016294366
+KNN,mahalanobis_module=all n_neighbours=1,3,"KNN (n_neighbours 1,module maxpool)",0.8304907619436925,0.537817648008158,29.26731139355344
+KNN,mahalanobis_module=all n_neighbours=1,2,"KNN (n_neighbours 1,module relu)",0.7448136145153662,0.440039172741115,30.477444177425124
+KNN,mahalanobis_module=all n_neighbours=20,65,"KNN (n_neighbours 20,module avgpool)",0.5709398616633612,0.4228570948577467,14.808276680561455
+KNN,mahalanobis_module=all n_neighbours=20,1,"KNN (n_neighbours 20,module bn1)",0.7384118478485151,0.37112894420158704,36.72829036469281
+KNN,mahalanobis_module=all n_neighbours=20,0,"KNN (n_neighbours 20,module conv1)",0.6624760974860158,0.3983099539640856,26.41661435219301
+KNN,mahalanobis_module=all n_neighbours=20,66,"KNN (n_neighbours 20,module fc)",0.4957448447131735,0.45382923401388664,4.1915610699286745
+KNN,mahalanobis_module=all n_neighbours=20,4,"KNN (n_neighbours 20,module layer1)",0.8479530885645632,0.5039019494532526,34.405113911131046
+KNN,mahalanobis_module=all n_neighbours=20,5,"KNN (n_neighbours 20,module layer1.0)",0.8016282651942067,0.4863108953403241,31.53173698538826
+KNN,mahalanobis_module=all n_neighbours=20,7,"KNN (n_neighbours 20,module layer1.0.bn1)",0.8056805990142692,0.4484112490159894,35.726934999828
+KNN,mahalanobis_module=all n_neighbours=20,10,"KNN (n_neighbours 20,module layer1.0.bn2)",0.8016282651942067,0.4863108953403241,31.53173698538826
+KNN,mahalanobis_module=all n_neighbours=20,6,"KNN (n_neighbours 20,module layer1.0.conv1)",0.7894698477147903,0.5132537881902748,27.62160595245156
+KNN,mahalanobis_module=all n_neighbours=20,9,"KNN (n_neighbours 20,module layer1.0.conv2)",0.7931398357123862,0.4578128339650009,33.53270017473854
+KNN,mahalanobis_module=all n_neighbours=20,8,"KNN (n_neighbours 20,module layer1.0.relu)",0.8016282651942067,0.4863108953403241,31.53173698538826
+KNN,mahalanobis_module=all n_neighbours=20,11,"KNN (n_neighbours 20,module layer1.1)",0.8479530885645632,0.5039019494532526,34.405113911131046
+KNN,mahalanobis_module=all n_neighbours=20,13,"KNN (n_neighbours 20,module layer1.1.bn1)",0.8305069533264746,0.449245785596177,38.126116773029764
+KNN,mahalanobis_module=all n_neighbours=20,16,"KNN (n_neighbours 20,module layer1.1.bn2)",0.8479530885645632,0.5039019494532526,34.405113911131046
+KNN,mahalanobis_module=all n_neighbours=20,12,"KNN (n_neighbours 20,module layer1.1.conv1)",0.7869729831971032,0.519149193813265,26.78237893838382
+KNN,mahalanobis_module=all n_neighbours=20,15,"KNN (n_neighbours 20,module layer1.1.conv2)",0.832724218752027,0.4494132679938166,38.33109507582104
+KNN,mahalanobis_module=all n_neighbours=20,14,"KNN (n_neighbours 20,module layer1.1.relu)",0.8479530885645632,0.5039019494532526,34.405113911131046
+KNN,mahalanobis_module=all n_neighbours=20,17,"KNN (n_neighbours 20,module layer2)",0.8807138724965646,0.5408469133333711,33.98669591631936
+KNN,mahalanobis_module=all n_neighbours=20,18,"KNN (n_neighbours 20,module layer2.0)",0.8388582096184216,0.5217694668983166,31.70887427201049
+KNN,mahalanobis_module=all n_neighbours=20,20,"KNN (n_neighbours 20,module layer2.0.bn1)",0.8093744233355468,0.5344731489076798,27.490127442786694
+KNN,mahalanobis_module=all n_neighbours=20,23,"KNN (n_neighbours 20,module layer2.0.bn2)",0.8388582096184216,0.5217694668983166,31.70887427201049
+KNN,mahalanobis_module=all n_neighbours=20,19,"KNN (n_neighbours 20,module layer2.0.conv1)",0.8447634811829332,0.5129294642499974,33.18340169329357
+KNN,mahalanobis_module=all n_neighbours=20,22,"KNN (n_neighbours 20,module layer2.0.conv2)",0.7580332530703626,0.5374797771622355,22.05534759081272
+KNN,mahalanobis_module=all n_neighbours=20,24,"KNN (n_neighbours 20,module layer2.0.downsample)",0.842201263470508,0.5069450794007511,33.52561840697571
+KNN,mahalanobis_module=all n_neighbours=20,25,"KNN (n_neighbours 20,module layer2.0.downsample.0)",0.8395715782247002,0.5081400791638115,33.14314990608886
+KNN,mahalanobis_module=all n_neighbours=20,26,"KNN (n_neighbours 20,module layer2.0.downsample.1)",0.842201263470508,0.5069450794007511,33.52561840697571
+KNN,mahalanobis_module=all n_neighbours=20,21,"KNN (n_neighbours 20,module layer2.0.relu)",0.8388582096184216,0.5217694668983166,31.70887427201049
+KNN,mahalanobis_module=all n_neighbours=20,27,"KNN (n_neighbours 20,module layer2.1)",0.8807138724965646,0.5408469133333711,33.98669591631936
+KNN,mahalanobis_module=all n_neighbours=20,29,"KNN (n_neighbours 20,module layer2.1.bn1)",0.8690358562638579,0.5091228936304653,35.99129626333927
+KNN,mahalanobis_module=all n_neighbours=20,32,"KNN (n_neighbours 20,module layer2.1.bn2)",0.8807138724965646,0.5408469133333711,33.98669591631936
+KNN,mahalanobis_module=all n_neighbours=20,28,"KNN (n_neighbours 20,module layer2.1.conv1)",0.842199149131863,0.5222012107700047,31.999793836185837
+KNN,mahalanobis_module=all n_neighbours=20,31,"KNN (n_neighbours 20,module layer2.1.conv2)",0.8683803862769169,0.5149318497807247,35.34485364961921
+KNN,mahalanobis_module=all n_neighbours=20,30,"KNN (n_neighbours 20,module layer2.1.relu)",0.8807138724965646,0.5408469133333711,33.98669591631936
+KNN,mahalanobis_module=all n_neighbours=20,33,"KNN (n_neighbours 20,module layer3)",0.8797882854323411,0.5724005237000489,30.738776173229216
+KNN,mahalanobis_module=all n_neighbours=20,34,"KNN (n_neighbours 20,module layer3.0)",0.871763526914415,0.5536732753054,31.809025160901495
+KNN,mahalanobis_module=all n_neighbours=20,36,"KNN (n_neighbours 20,module layer3.0.bn1)",0.8804433934435059,0.5598143002865379,32.06290931569679
+KNN,mahalanobis_module=all n_neighbours=20,39,"KNN (n_neighbours 20,module layer3.0.bn2)",0.871763526914415,0.5536732753054,31.809025160901495
+KNN,mahalanobis_module=all n_neighbours=20,35,"KNN (n_neighbours 20,module layer3.0.conv1)",0.8639793291200979,0.5410370865746031,32.29422425454946
+KNN,mahalanobis_module=all n_neighbours=20,38,"KNN (n_neighbours 20,module layer3.0.conv2)",0.8509490564107363,0.5533192447458581,29.762981166487823
+KNN,mahalanobis_module=all n_neighbours=20,40,"KNN (n_neighbours 20,module layer3.0.downsample)",0.8774055151792103,0.5168799995698166,36.052551560939385
+KNN,mahalanobis_module=all n_neighbours=20,41,"KNN (n_neighbours 20,module layer3.0.downsample.0)",0.8801565504596264,0.5257585073128155,35.4398043146811
+KNN,mahalanobis_module=all n_neighbours=20,42,"KNN (n_neighbours 20,module layer3.0.downsample.1)",0.8774055151792103,0.5168799995698166,36.052551560939385
+KNN,mahalanobis_module=all n_neighbours=20,37,"KNN (n_neighbours 20,module layer3.0.relu)",0.871763526914415,0.5536732753054,31.809025160901495
+KNN,mahalanobis_module=all n_neighbours=20,43,"KNN (n_neighbours 20,module layer3.1)",0.8797882854323411,0.5724005237000489,30.738776173229216
+KNN,mahalanobis_module=all n_neighbours=20,45,"KNN (n_neighbours 20,module layer3.1.bn1)",0.8687066714917601,0.5125665713122372,35.61401001795229
+KNN,mahalanobis_module=all n_neighbours=20,48,"KNN (n_neighbours 20,module layer3.1.bn2)",0.8797882854323411,0.5724005237000489,30.738776173229216
+KNN,mahalanobis_module=all n_neighbours=20,44,"KNN (n_neighbours 20,module layer3.1.conv1)",0.8503713980870486,0.5739153821208585,27.64560159661903
+KNN,mahalanobis_module=all n_neighbours=20,47,"KNN (n_neighbours 20,module layer3.1.conv2)",0.8317325420380317,0.4994849018930732,33.224764014495854
+KNN,mahalanobis_module=all n_neighbours=20,46,"KNN (n_neighbours 20,module layer3.1.relu)",0.8797882854323411,0.5724005237000489,30.738776173229216
+KNN,mahalanobis_module=all n_neighbours=20,49,"KNN (n_neighbours 20,module layer4)",0.5709398616633612,0.4228570948577467,14.808276680561455
+KNN,mahalanobis_module=all n_neighbours=20,50,"KNN (n_neighbours 20,module layer4.0)",0.8563131829420886,0.572070346554429,28.424283638765957
+KNN,mahalanobis_module=all n_neighbours=20,52,"KNN (n_neighbours 20,module layer4.0.bn1)",0.8564360352699444,0.5655112259495554,29.0924809320389
+KNN,mahalanobis_module=all n_neighbours=20,55,"KNN (n_neighbours 20,module layer4.0.bn2)",0.8563131829420886,0.572070346554429,28.424283638765957
+KNN,mahalanobis_module=all n_neighbours=20,51,"KNN (n_neighbours 20,module layer4.0.conv1)",0.8591906565487248,0.5731847196168713,28.60059369318534
+KNN,mahalanobis_module=all n_neighbours=20,54,"KNN (n_neighbours 20,module layer4.0.conv2)",0.828529029535129,0.5578297954825514,27.06992340525776
+KNN,mahalanobis_module=all n_neighbours=20,56,"KNN (n_neighbours 20,module layer4.0.downsample)",0.8827536460072588,0.5668358544507319,31.591779155652688
+KNN,mahalanobis_module=all n_neighbours=20,57,"KNN (n_neighbours 20,module layer4.0.downsample.0)",0.8863369429945355,0.5624022560122051,32.39346869823306
+KNN,mahalanobis_module=all n_neighbours=20,58,"KNN (n_neighbours 20,module layer4.0.downsample.1)",0.8827536460072588,0.5668358544507319,31.591779155652688
+KNN,mahalanobis_module=all n_neighbours=20,53,"KNN (n_neighbours 20,module layer4.0.relu)",0.8563131829420886,0.572070346554429,28.424283638765957
+KNN,mahalanobis_module=all n_neighbours=20,59,"KNN (n_neighbours 20,module layer4.1)",0.5709398616633612,0.4228570948577467,14.808276680561455
+KNN,mahalanobis_module=all n_neighbours=20,61,"KNN (n_neighbours 20,module layer4.1.bn1)",0.6567634201659456,0.4815773674814138,17.518605268453175
+KNN,mahalanobis_module=all n_neighbours=20,64,"KNN (n_neighbours 20,module layer4.1.bn2)",0.5709398616633612,0.4228570948577467,14.808276680561455
+KNN,mahalanobis_module=all n_neighbours=20,60,"KNN (n_neighbours 20,module layer4.1.conv1)",0.8217180108049457,0.5408370450705877,28.088096573435795
+KNN,mahalanobis_module=all n_neighbours=20,63,"KNN (n_neighbours 20,module layer4.1.conv2)",0.5563352372071337,0.41170877384997623,14.462646335715746
+KNN,mahalanobis_module=all n_neighbours=20,62,"KNN (n_neighbours 20,module layer4.1.relu)",0.5709398616633612,0.4228570948577467,14.808276680561455
+KNN,mahalanobis_module=all n_neighbours=20,3,"KNN (n_neighbours 20,module maxpool)",0.7839258210981301,0.4659238321008887,31.800198899724137
+KNN,mahalanobis_module=all n_neighbours=20,2,"KNN (n_neighbours 20,module relu)",0.7384118478485151,0.37112894420158704,36.72829036469281
+KNN,mahalanobis_module=all n_neighbours=5,65,"KNN (n_neighbours 5,module avgpool)",0.6425487889737802,0.4858509955131856,15.669779346059462
+KNN,mahalanobis_module=all n_neighbours=5,1,"KNN (n_neighbours 5,module bn1)",0.7430883298103212,0.39505176957680865,34.80365602335126
+KNN,mahalanobis_module=all n_neighbours=5,0,"KNN (n_neighbours 5,module conv1)",0.6310947263411555,0.4241185566857754,20.697616965537996
+KNN,mahalanobis_module=all n_neighbours=5,66,"KNN (n_neighbours 5,module fc)",0.496242808349362,0.45484794748559076,4.13948608637712
+KNN,mahalanobis_module=all n_neighbours=5,4,"KNN (n_neighbours 5,module layer1)",0.8748901192522631,0.5365209988397611,33.83691204125021
+KNN,mahalanobis_module=all n_neighbours=5,5,"KNN (n_neighbours 5,module layer1.0)",0.8147189678526437,0.5196871522580295,29.50318155946142
+KNN,mahalanobis_module=all n_neighbours=5,7,"KNN (n_neighbours 5,module layer1.0.bn1)",0.829553978012191,0.4833147791928509,34.623919881934015
+KNN,mahalanobis_module=all n_neighbours=5,10,"KNN (n_neighbours 5,module layer1.0.bn2)",0.8147189678526437,0.5196871522580295,29.50318155946142
+KNN,mahalanobis_module=all n_neighbours=5,6,"KNN (n_neighbours 5,module layer1.0.conv1)",0.8031086823515959,0.5387998403037192,26.43088420478768
+KNN,mahalanobis_module=all n_neighbours=5,9,"KNN (n_neighbours 5,module layer1.0.conv2)",0.8134787763255714,0.48928897636999985,32.41897999555715
+KNN,mahalanobis_module=all n_neighbours=5,8,"KNN (n_neighbours 5,module layer1.0.relu)",0.8147189678526437,0.5196871522580295,29.50318155946142
+KNN,mahalanobis_module=all n_neighbours=5,11,"KNN (n_neighbours 5,module layer1.1)",0.8748901192522631,0.5365209988397611,33.83691204125021
+KNN,mahalanobis_module=all n_neighbours=5,13,"KNN (n_neighbours 5,module layer1.1.bn1)",0.846968837667962,0.48051055900113004,36.6458278666832
+KNN,mahalanobis_module=all n_neighbours=5,16,"KNN (n_neighbours 5,module layer1.1.bn2)",0.8748901192522631,0.5365209988397611,33.83691204125021
+KNN,mahalanobis_module=all n_neighbours=5,12,"KNN (n_neighbours 5,module layer1.1.conv1)",0.7953961782672556,0.5467731403235545,24.86230379437012
+KNN,mahalanobis_module=all n_neighbours=5,15,"KNN (n_neighbours 5,module layer1.1.conv2)",0.8405600796796833,0.4807922062518496,35.97678734278338
+KNN,mahalanobis_module=all n_neighbours=5,14,"KNN (n_neighbours 5,module layer1.1.relu)",0.8748901192522631,0.5365209988397611,33.83691204125021
+KNN,mahalanobis_module=all n_neighbours=5,17,"KNN (n_neighbours 5,module layer2)",0.9000204000545027,0.5878532105288282,31.216718952567447
+KNN,mahalanobis_module=all n_neighbours=5,18,"KNN (n_neighbours 5,module layer2.0)",0.8683366022121597,0.5645693149482002,30.37672872639594
+KNN,mahalanobis_module=all n_neighbours=5,20,"KNN (n_neighbours 5,module layer2.0.bn1)",0.8408518171512187,0.5717594454223679,26.90923717288508
+KNN,mahalanobis_module=all n_neighbours=5,23,"KNN (n_neighbours 5,module layer2.0.bn2)",0.8683366022121597,0.5645693149482002,30.37672872639594
+KNN,mahalanobis_module=all n_neighbours=5,19,"KNN (n_neighbours 5,module layer2.0.conv1)",0.8666039091945942,0.5443991776438665,32.22047315507278
+KNN,mahalanobis_module=all n_neighbours=5,22,"KNN (n_neighbours 5,module layer2.0.conv2)",0.7926358729059912,0.5719106192470594,22.072525365893185
+KNN,mahalanobis_module=all n_neighbours=5,24,"KNN (n_neighbours 5,module layer2.0.downsample)",0.8663359783509728,0.5361419652876763,33.01940130632964
+KNN,mahalanobis_module=all n_neighbours=5,25,"KNN (n_neighbours 5,module layer2.0.downsample.0)",0.8634218514148204,0.5382488329048216,32.51730185099989
+KNN,mahalanobis_module=all n_neighbours=5,26,"KNN (n_neighbours 5,module layer2.0.downsample.1)",0.8663359783509728,0.5361419652876763,33.01940130632964
+KNN,mahalanobis_module=all n_neighbours=5,21,"KNN (n_neighbours 5,module layer2.0.relu)",0.8683366022121597,0.5645693149482002,30.37672872639594
+KNN,mahalanobis_module=all n_neighbours=5,27,"KNN (n_neighbours 5,module layer2.1)",0.9000204000545027,0.5878532105288282,31.216718952567447
+KNN,mahalanobis_module=all n_neighbours=5,29,"KNN (n_neighbours 5,module layer2.1.bn1)",0.8876541497131185,0.5580061677163723,32.964798199674625
+KNN,mahalanobis_module=all n_neighbours=5,32,"KNN (n_neighbours 5,module layer2.1.bn2)",0.9000204000545027,0.5878532105288282,31.216718952567447
+KNN,mahalanobis_module=all n_neighbours=5,28,"KNN (n_neighbours 5,module layer2.1.conv1)",0.8672570997969402,0.5671065208807452,30.015057891619506
+KNN,mahalanobis_module=all n_neighbours=5,31,"KNN (n_neighbours 5,module layer2.1.conv2)",0.8821472440561655,0.5597235294609127,32.24237145952527
+KNN,mahalanobis_module=all n_neighbours=5,30,"KNN (n_neighbours 5,module layer2.1.relu)",0.9000204000545027,0.5878532105288282,31.216718952567447
+KNN,mahalanobis_module=all n_neighbours=5,33,"KNN (n_neighbours 5,module layer3)",0.9067123865828771,0.6260011496588921,28.071123692398515
+KNN,mahalanobis_module=all n_neighbours=5,34,"KNN (n_neighbours 5,module layer3.0)",0.8966490652038095,0.606287456291233,29.036160891257634
+KNN,mahalanobis_module=all n_neighbours=5,36,"KNN (n_neighbours 5,module layer3.0.bn1)",0.9027177335089949,0.6073244695922508,29.539326391674397
+KNN,mahalanobis_module=all n_neighbours=5,39,"KNN (n_neighbours 5,module layer3.0.bn2)",0.8966490652038095,0.606287456291233,29.036160891257634
+KNN,mahalanobis_module=all n_neighbours=5,35,"KNN (n_neighbours 5,module layer3.0.conv1)",0.8865193987913698,0.5861695065058393,30.034989228553044
+KNN,mahalanobis_module=all n_neighbours=5,38,"KNN (n_neighbours 5,module layer3.0.conv2)",0.8825909319566501,0.6023963151019229,28.019461685472713
+KNN,mahalanobis_module=all n_neighbours=5,40,"KNN (n_neighbours 5,module layer3.0.downsample)",0.8935460312997765,0.562017171220654,33.15288600791225
+KNN,mahalanobis_module=all n_neighbours=5,41,"KNN (n_neighbours 5,module layer3.0.downsample.0)",0.8985654518628327,0.570508604782913,32.80568470799198
+KNN,mahalanobis_module=all n_neighbours=5,42,"KNN (n_neighbours 5,module layer3.0.downsample.1)",0.8935460312997765,0.562017171220654,33.15288600791225
+KNN,mahalanobis_module=all n_neighbours=5,37,"KNN (n_neighbours 5,module layer3.0.relu)",0.8966490652038095,0.606287456291233,29.036160891257634
+KNN,mahalanobis_module=all n_neighbours=5,43,"KNN (n_neighbours 5,module layer3.1)",0.9067123865828771,0.6260011496588921,28.071123692398515
+KNN,mahalanobis_module=all n_neighbours=5,45,"KNN (n_neighbours 5,module layer3.1.bn1)",0.8942917951751005,0.5707767191754359,32.35150759996645
+KNN,mahalanobis_module=all n_neighbours=5,48,"KNN (n_neighbours 5,module layer3.1.bn2)",0.9067123865828771,0.6260011496588921,28.071123692398515
+KNN,mahalanobis_module=all n_neighbours=5,44,"KNN (n_neighbours 5,module layer3.1.conv1)",0.8768255993520195,0.6205514786777077,25.627412067431194
+KNN,mahalanobis_module=all n_neighbours=5,47,"KNN (n_neighbours 5,module layer3.1.conv2)",0.8625003667427285,0.5548090127832899,30.76913539594386
+KNN,mahalanobis_module=all n_neighbours=5,46,"KNN (n_neighbours 5,module layer3.1.relu)",0.9067123865828771,0.6260011496588921,28.071123692398515
+KNN,mahalanobis_module=all n_neighbours=5,49,"KNN (n_neighbours 5,module layer4)",0.6425487889737802,0.4858509955131856,15.669779346059462
+KNN,mahalanobis_module=all n_neighbours=5,50,"KNN (n_neighbours 5,module layer4.0)",0.8892067557183342,0.627417480078502,26.17892756398324
+KNN,mahalanobis_module=all n_neighbours=5,52,"KNN (n_neighbours 5,module layer4.0.bn1)",0.8884532259309317,0.62179409808718,26.665912784375173
+KNN,mahalanobis_module=all n_neighbours=5,55,"KNN (n_neighbours 5,module layer4.0.bn2)",0.8892067557183342,0.627417480078502,26.17892756398324
+KNN,mahalanobis_module=all n_neighbours=5,51,"KNN (n_neighbours 5,module layer4.0.conv1)",0.8912589889478918,0.6241792329120781,26.707975603581364
+KNN,mahalanobis_module=all n_neighbours=5,54,"KNN (n_neighbours 5,module layer4.0.conv2)",0.8650856377483344,0.6117104999760199,25.337513777231447
+KNN,mahalanobis_module=all n_neighbours=5,56,"KNN (n_neighbours 5,module layer4.0.downsample)",0.9036757552282288,0.614539791757203,28.91359634710261
+KNN,mahalanobis_module=all n_neighbours=5,57,"KNN (n_neighbours 5,module layer4.0.downsample.0)",0.9073873679394054,0.611108262439787,29.62791054996184
+KNN,mahalanobis_module=all n_neighbours=5,58,"KNN (n_neighbours 5,module layer4.0.downsample.1)",0.9036757552282288,0.614539791757203,28.91359634710261
+KNN,mahalanobis_module=all n_neighbours=5,53,"KNN (n_neighbours 5,module layer4.0.relu)",0.8892067557183342,0.627417480078502,26.17892756398324
+KNN,mahalanobis_module=all n_neighbours=5,59,"KNN (n_neighbours 5,module layer4.1)",0.6425487889737802,0.4858509955131856,15.669779346059462
+KNN,mahalanobis_module=all n_neighbours=5,61,"KNN (n_neighbours 5,module layer4.1.bn1)",0.7188590542285662,0.5452156966873799,17.364335754118642
+KNN,mahalanobis_module=all n_neighbours=5,64,"KNN (n_neighbours 5,module layer4.1.bn2)",0.6425487889737802,0.4858509955131856,15.669779346059462
+KNN,mahalanobis_module=all n_neighbours=5,60,"KNN (n_neighbours 5,module layer4.1.conv1)",0.8563762648794941,0.5947581879890078,26.161807689048622
+KNN,mahalanobis_module=all n_neighbours=5,63,"KNN (n_neighbours 5,module layer4.1.conv2)",0.6312885115421666,0.4773586786107183,15.392983293144821
+KNN,mahalanobis_module=all n_neighbours=5,62,"KNN (n_neighbours 5,module layer4.1.relu)",0.6425487889737802,0.4858509955131856,15.669779346059462
+KNN,mahalanobis_module=all n_neighbours=5,3,"KNN (n_neighbours 5,module maxpool)",0.8058431724007162,0.49956089802242715,30.628227437828908
+KNN,mahalanobis_module=all n_neighbours=5,2,"KNN (n_neighbours 5,module relu)",0.7430883298103212,0.39505176957680865,34.80365602335126
+FeatureNorm,default,65,FeatureNorm (module=avgpool),0.5948409255564308,0.5314002180048838,6.344070755154683
+FeatureNorm,default,1,FeatureNorm (module=bn1),0.2975520659798692,0.516995052718975,-21.944298673910573
+FeatureNorm,default,0,FeatureNorm (module=conv1),0.34774436858061514,0.5159082780853291,-16.816390950471398
+FeatureNorm,default,66,FeatureNorm (module=fc),0.6635665776450075,0.6602904597037824,0.3276117941225154
+FeatureNorm,default,4,FeatureNorm (module=layer1),0.20216271273774317,0.402896699405214,-20.073398666747075
+FeatureNorm,default,5,FeatureNorm (module=layer1.0),0.25132952858656804,0.5050944896564047,-25.376496106983666
+FeatureNorm,default,7,FeatureNorm (module=layer1.0.bn1),0.2798259321634263,0.6739850381131882,-39.4159105949762
+FeatureNorm,default,10,FeatureNorm (module=layer1.0.bn2),0.25132952858656804,0.5050944896564047,-25.376496106983666
+FeatureNorm,default,6,FeatureNorm (module=layer1.0.conv1),0.21580326035145223,0.5137590982532017,-29.795583790174952
+FeatureNorm,default,9,FeatureNorm (module=layer1.0.conv2),0.31160305848900244,0.5233219770531211,-21.17189185641187
+FeatureNorm,default,8,FeatureNorm (module=layer1.0.relu),0.25132952858656804,0.5050944896564047,-25.376496106983666
+FeatureNorm,default,11,FeatureNorm (module=layer1.1),0.20216271273774317,0.402896699405214,-20.073398666747075
+FeatureNorm,default,13,FeatureNorm (module=layer1.1.bn1),0.19072401375745515,0.5221510296193436,-33.142701586188835
+FeatureNorm,default,16,FeatureNorm (module=layer1.1.bn2),0.20216271273774317,0.402896699405214,-20.073398666747075
+FeatureNorm,default,12,FeatureNorm (module=layer1.1.conv1),0.17297403705300327,0.5061312886247685,-33.31572515717652
+FeatureNorm,default,15,FeatureNorm (module=layer1.1.conv2),0.2227178229088842,0.46885506545688715,-24.61372425480029
+FeatureNorm,default,14,FeatureNorm (module=layer1.1.relu),0.20216271273774317,0.402896699405214,-20.073398666747075
+FeatureNorm,default,17,FeatureNorm (module=layer2),0.21737277981548048,0.2767087902619331,-5.9336010446452665
+FeatureNorm,default,18,FeatureNorm (module=layer2.0),0.23103229520993832,0.3540177243620611,-12.298542915212277
+FeatureNorm,default,20,FeatureNorm (module=layer2.0.bn1),0.21951935368506187,0.3641207557658529,-14.460140208079103
+FeatureNorm,default,23,FeatureNorm (module=layer2.0.bn2),0.23103229520993832,0.3540177243620611,-12.298542915212277
+FeatureNorm,default,19,FeatureNorm (module=layer2.0.conv1),0.21765899700013355,0.3571610432165059,-13.950204621637239
+FeatureNorm,default,22,FeatureNorm (module=layer2.0.conv2),0.21138078160572893,0.3559048505166156,-14.452406891088668
+FeatureNorm,default,24,FeatureNorm (module=layer2.0.downsample),0.2558448938174694,0.37064061290577943,-11.479571908831003
+FeatureNorm,default,25,FeatureNorm (module=layer2.0.downsample.0),0.20740946440369915,0.3820075490848739,-17.45980846811747
+FeatureNorm,default,26,FeatureNorm (module=layer2.0.downsample.1),0.2558448938174694,0.37064061290577943,-11.479571908831003
+FeatureNorm,default,21,FeatureNorm (module=layer2.0.relu),0.23103229520993832,0.3540177243620611,-12.298542915212277
+FeatureNorm,default,27,FeatureNorm (module=layer2.1),0.21737277981548048,0.2767087902619331,-5.9336010446452665
+FeatureNorm,default,29,FeatureNorm (module=layer2.1.bn1),0.1838799533282563,0.35704148677818204,-17.316153344992568
+FeatureNorm,default,32,FeatureNorm (module=layer2.1.bn2),0.21737277981548048,0.2767087902619331,-5.9336010446452665
+FeatureNorm,default,28,FeatureNorm (module=layer2.1.conv1),0.21072564983795022,0.3794288512298142,-16.870320139186397
+FeatureNorm,default,31,FeatureNorm (module=layer2.1.conv2),0.19172934489792798,0.2736460979685044,-8.191675307057642
+FeatureNorm,default,30,FeatureNorm (module=layer2.1.relu),0.21737277981548048,0.2767087902619331,-5.9336010446452665
+FeatureNorm,default,33,FeatureNorm (module=layer3),0.215071832029736,0.28884773971248456,-7.377590768274855
+FeatureNorm,default,34,FeatureNorm (module=layer3.0),0.22103515413087976,0.29024809246817274,-6.921293833729298
+FeatureNorm,default,36,FeatureNorm (module=layer3.0.bn1),0.23173537970305547,0.25539102485549614,-2.3655645152440634
+FeatureNorm,default,39,FeatureNorm (module=layer3.0.bn2),0.22103515413087976,0.29024809246817274,-6.921293833729298
+FeatureNorm,default,35,FeatureNorm (module=layer3.0.conv1),0.22949931341822633,0.2520231246689383,-2.2523811250711936
+FeatureNorm,default,38,FeatureNorm (module=layer3.0.conv2),0.23084666415409213,0.2952662706343669,-6.441960648027479
+FeatureNorm,default,40,FeatureNorm (module=layer3.0.downsample),0.19426456509407572,0.29238971373470724,-9.812514864063157
+FeatureNorm,default,41,FeatureNorm (module=layer3.0.downsample.0),0.2229803516235192,0.29012717301726165,-6.7146821393742435
+FeatureNorm,default,42,FeatureNorm (module=layer3.0.downsample.1),0.19426456509407572,0.29238971373470724,-9.812514864063157
+FeatureNorm,default,37,FeatureNorm (module=layer3.0.relu),0.22103515413087976,0.29024809246817274,-6.921293833729298
+FeatureNorm,default,43,FeatureNorm (module=layer3.1),0.215071832029736,0.28884773971248456,-7.377590768274855
+FeatureNorm,default,45,FeatureNorm (module=layer3.1.bn1),0.2667655310661334,0.40777363251823023,-14.100810145209685
+FeatureNorm,default,48,FeatureNorm (module=layer3.1.bn2),0.215071832029736,0.28884773971248456,-7.377590768274855
+FeatureNorm,default,44,FeatureNorm (module=layer3.1.conv1),0.2797581926793306,0.4233059992059719,-14.354780652664129
+FeatureNorm,default,47,FeatureNorm (module=layer3.1.conv2),0.28447935958170356,0.46184998126297216,-17.737062168126865
+FeatureNorm,default,46,FeatureNorm (module=layer3.1.relu),0.215071832029736,0.28884773971248456,-7.377590768274855
+FeatureNorm,default,49,FeatureNorm (module=layer4),0.6167591549159734,0.5408983297695392,7.586082514643408
+FeatureNorm,default,50,FeatureNorm (module=layer4.0),0.2932161035083174,0.26192175812337426,3.1294345384943156
+FeatureNorm,default,52,FeatureNorm (module=layer4.0.bn1),0.27151972528851853,0.35052837174171003,-7.900864645319141
+FeatureNorm,default,55,FeatureNorm (module=layer4.0.bn2),0.2932161035083174,0.26192175812337426,3.1294345384943156
+FeatureNorm,default,51,FeatureNorm (module=layer4.0.conv1),0.2700599063658067,0.35124633278704986,-8.118642642124321
+FeatureNorm,default,54,FeatureNorm (module=layer4.0.conv2),0.27702940234204576,0.39106338695808074,-11.403398461603498
+FeatureNorm,default,56,FeatureNorm (module=layer4.0.downsample),0.2901686185069462,0.39567603291901077,-10.550741441206455
+FeatureNorm,default,57,FeatureNorm (module=layer4.0.downsample.0),0.28809554447517904,0.39571797700359035,-10.762243252841133
+FeatureNorm,default,58,FeatureNorm (module=layer4.0.downsample.1),0.2901686185069462,0.39567603291901077,-10.550741441206455
+FeatureNorm,default,53,FeatureNorm (module=layer4.0.relu),0.2932161035083174,0.26192175812337426,3.1294345384943156
+FeatureNorm,default,59,FeatureNorm (module=layer4.1),0.6167591549159734,0.5408983297695392,7.586082514643408
+FeatureNorm,default,61,FeatureNorm (module=layer4.1.bn1),0.6033381574889084,0.39073993963094167,21.25982178579667
+FeatureNorm,default,64,FeatureNorm (module=layer4.1.bn2),0.6167591549159734,0.5408983297695392,7.586082514643408
+FeatureNorm,default,60,FeatureNorm (module=layer4.1.conv1),0.5121108179774175,0.3983928596843609,11.371795829305661
+FeatureNorm,default,63,FeatureNorm (module=layer4.1.conv2),0.6440050875414034,0.5846687939005888,5.9336293640814555
+FeatureNorm,default,62,FeatureNorm (module=layer4.1.relu),0.6167591549159734,0.5408983297695392,7.586082514643408
+FeatureNorm,default,3,FeatureNorm (module=maxpool),0.2381572275856425,0.4348605144028367,-19.670328681719422
+FeatureNorm,default,2,FeatureNorm (module=relu),0.2975520659798692,0.516995052718975,-21.944298673910573
