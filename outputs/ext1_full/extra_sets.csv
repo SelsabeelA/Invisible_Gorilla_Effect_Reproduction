@@ -1,0 +1,31 @@
+method,ood_set,role,auroc_mean,auroc_std,n_images,setting
+MCP,ink_green,dissimilar,0.7400300271522122,0.022730439226130956,25,MCP|default|MCP
+MCP,chart_red,similar,0.6006738047578318,0.07407744122401391,321,MCP|default|MCP
+MCP,chart_blue,dissimilar,0.48346166746526115,0.0903239922111088,400,MCP|default|MCP
+ODIN,ink_green,dissimilar,0.8074397061172336,0.020453902238702647,25,"ODIN|temperature=10 noiseMagnitude=0.01|ODIN (T=10.0, noiseMagnitude=0.01)"
+ODIN,chart_red,similar,0.7338613013059632,0.040291421679432005,321,"ODIN|temperature=10 noiseMagnitude=0.1|ODIN (T=10.0, noiseMagnitude=0.1)"
+ODIN,chart_blue,dissimilar,0.6210206436671457,0.03901378188365451,400,"ODIN|temperature=10 noiseMagnitude=0.1|ODIN (T=10.0, noiseMagnitude=0.1)"
+ReAct,ink_green,dissimilar,0.7064954480114998,0.027325006289852977,25,ReAct|ReAct_percentile=0.9|ReAct (percentile: 0.9)
+ReAct,chart_red,similar,0.5897607749302038,0.11873216737638051,321,ReAct|ReAct_percentile=0.7|ReAct (percentile: 0.7)
+ReAct,chart_blue,dissimilar,0.5112571074908162,0.09153964106851466,400,ReAct|ReAct_percentile=0.6|ReAct (percentile: 0.6)
+ViM,ink_green,dissimilar,0.7185880849704521,0.03668156087067495,25,"ViM|ViM_alpha=0.75 Feature_based_Dim=20|ViM (alpha=0.75, D=20)"
+ViM,chart_red,similar,0.6244266415096968,0.1305228605500775,321,"ViM|ViM_alpha=0.75 Feature_based_Dim=5|ViM (alpha=0.75, D=5)"
+ViM,chart_blue,dissimilar,0.5242198929883405,0.10711667410947441,400,"ViM|ViM_alpha=0.75 Feature_based_Dim=5|ViM (alpha=0.75, D=5)"
+SHE,ink_green,dissimilar,0.7422571474205398,0.020629265437995658,25,SHE|default|SHE
+SHE,chart_red,similar,0.5880513847031095,0.06060367107223417,321,SHE|default|SHE
+SHE,chart_blue,dissimilar,0.4713015093435553,0.08127680149859057,400,SHE|default|SHE
+GradNorm,ink_green,dissimilar,0.7485219613480275,0.04913747902633426,25,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=layer2.1.bn1.bias, summation_method=l1)"
+GradNorm,chart_red,similar,0.795330038446975,0.048294624740217194,321,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=conv1.weight, summation_method=l1)"
+GradNorm,chart_blue,dissimilar,0.7404938508225523,0.05040636876587005,400,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=conv1.weight, summation_method=l1)"
+Mahalanobis,ink_green,dissimilar,0.8595253154448171,0.014085759483190437,25,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer4.0)
+Mahalanobis,chart_red,similar,0.9351658713063762,0.018956987009431357,321,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer4.1.bn1)
+Mahalanobis,chart_blue,dissimilar,0.9225686791247405,0.007230064885319716,400,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer3.1.conv1)
+KNN,ink_green,dissimilar,0.9023146462226483,0.009963042305000674,25,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer3)"
+KNN,chart_red,similar,0.9494427999866651,0.010603663136404436,321,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer4.1.bn1)"
+KNN,chart_blue,dissimilar,0.9142282782303146,0.028755200943470918,400,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer4.1.bn1)"
+FeatureNorm,ink_green,dissimilar,0.7098259064047276,0.03824789102794661,25,FeatureNorm|default|FeatureNorm (module=fc)
+FeatureNorm,chart_red,similar,0.8675973650860467,0.018825569312996483,321,FeatureNorm|default|FeatureNorm (module=layer1.1.conv2)
+FeatureNorm,chart_blue,dissimilar,0.8213786136399935,0.021249067721116423,400,FeatureNorm|default|FeatureNorm (module=layer1.1.conv2)
+GRAM,ink_green,dissimilar,0.5907663312569877,0.06530229328583743,25,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"
+GRAM,chart_red,similar,0.7757245192386633,0.05718272427964237,321,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"
+GRAM,chart_blue,dissimilar,0.7848621625938349,0.029450115055810012,400,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"

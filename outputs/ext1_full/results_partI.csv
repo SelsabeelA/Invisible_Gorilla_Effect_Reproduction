@@ -1,0 +1,101 @@
+method,artefact,similar/dissimilar,fold,AUROC,AURC,FPR@TPR80,ood_set,setting
+MCP,ink,similar,0,0.640917203113824,0.019128893692224376,0.7452483628813289,ink_red,MCP|default|MCP
+MCP,ink,dissimilar,0,0.7489493249163026,0.022298166196464114,0.42453282223287014,ink_black,MCP|default|MCP
+MCP,ink,similar,1,0.8147712200440269,0.01706114772449851,0.28573710269924935,ink_red,MCP|default|MCP
+MCP,ink,dissimilar,1,0.7350481598987724,0.021387430438031103,0.45280306660277914,ink_black,MCP|default|MCP
+MCP,ink,similar,2,0.8179655979389319,0.017778138425245376,0.26561252196134805,ink_red,MCP|default|MCP
+MCP,ink,dissimilar,2,0.73878536881884,0.022228159649273025,0.4456157163392429,ink_black,MCP|default|MCP
+MCP,ink,similar,3,0.7793865405581828,0.016718588052589425,0.2874940105414471,ink_red,MCP|default|MCP
+MCP,ink,dissimilar,3,0.7161978413138508,0.02023414286862002,0.46222648139274874,ink_black,MCP|default|MCP
+MCP,ink,similar,4,0.7677652548905232,0.017639342096011795,0.3255071074908162,ink_red,MCP|default|MCP
+MCP,ink,dissimilar,4,0.7372221007531599,0.0217589619087932,0.439865836128414,ink_black,MCP|default|MCP
+ODIN,ink,similar,0,0.7404776289382861,0.020062151889261012,0.6048554544002556,ink_red,"ODIN|temperature=10 noiseMagnitude=0.01|ODIN (T=10.0, noiseMagnitude=0.01)"
+ODIN,ink,dissimilar,0,0.7650680433504993,0.022483967066724522,0.40536655486344036,ink_black,"ODIN|temperature=100 noiseMagnitude=0.001|ODIN (T=100.0, noiseMagnitude=0.001)"
+ODIN,ink,similar,1,0.8523641868572183,0.01939832448223403,0.25810573390832137,ink_red,"ODIN|temperature=10 noiseMagnitude=0.01|ODIN (T=10.0, noiseMagnitude=0.01)"
+ODIN,ink,dissimilar,1,0.7383206527385587,0.021543605957790857,0.4481712186551669,ink_black,"ODIN|temperature=100 noiseMagnitude=0.001|ODIN (T=100.0, noiseMagnitude=0.001)"
+ODIN,ink,similar,2,0.8871967945112255,0.022161612801400533,0.17808656764095193,ink_red,"ODIN|temperature=10 noiseMagnitude=0.01|ODIN (T=10.0, noiseMagnitude=0.01)"
+ODIN,ink,dissimilar,2,0.7495668787981696,0.023142141130636753,0.4216578821274557,ink_black,"ODIN|temperature=100 noiseMagnitude=0.001|ODIN (T=100.0, noiseMagnitude=0.001)"
+ODIN,ink,similar,3,0.8553571800587487,0.02427617705031535,0.2654528030666028,ink_red,"ODIN|temperature=10 noiseMagnitude=0.01|ODIN (T=10.0, noiseMagnitude=0.01)"
+ODIN,ink,dissimilar,3,0.7276221035443639,0.021124790151368495,0.4556780067081936,ink_black,"ODIN|temperature=100 noiseMagnitude=0.001|ODIN (T=100.0, noiseMagnitude=0.001)"
+ODIN,ink,similar,4,0.8667319430845191,0.022671490208652844,0.23590480753873183,ink_red,"ODIN|temperature=10 noiseMagnitude=0.01|ODIN (T=10.0, noiseMagnitude=0.01)"
+ODIN,ink,dissimilar,4,0.745413896784378,0.022253162826699088,0.42884523239099187,ink_black,"ODIN|temperature=100 noiseMagnitude=0.001|ODIN (T=100.0, noiseMagnitude=0.001)"
+ReAct,ink,similar,0,0.6398894467476371,0.020992449804726046,0.731831975722728,ink_red,ReAct|ReAct_percentile=0.9|ReAct (percentile: 0.9)
+ReAct,ink,dissimilar,0,0.7278622633873121,0.024963619594699983,0.45296278549752433,ink_black,ReAct|ReAct_percentile=0.9|ReAct (percentile: 0.9)
+ReAct,ink,similar,1,0.7885530162566058,0.019460661840482965,0.34754831496566047,ink_red,ReAct|ReAct_percentile=0.9|ReAct (percentile: 0.9)
+ReAct,ink,dissimilar,1,0.6813677829931941,0.023929170175121445,0.529308417185753,ink_black,ReAct|ReAct_percentile=0.9|ReAct (percentile: 0.9)
+ReAct,ink,similar,2,0.7843100490961994,0.020052108154377284,0.29020923175211627,ink_red,ReAct|ReAct_percentile=0.9|ReAct (percentile: 0.9)
+ReAct,ink,dissimilar,2,0.7603930674246336,0.024821864486318214,0.4119150295479955,ink_black,ReAct|ReAct_percentile=0.9|ReAct (percentile: 0.9)
+ReAct,ink,similar,3,0.7289431470177704,0.018044901816534592,0.4269286056540489,ink_red,ReAct|ReAct_percentile=0.9|ReAct (percentile: 0.9)
+ReAct,ink,dissimilar,3,0.708096080994537,0.02115139145121164,0.47628174413033064,ink_black,ReAct|ReAct_percentile=0.9|ReAct (percentile: 0.9)
+ReAct,ink,similar,4,0.7010201176364381,0.019401426152664165,0.44162274397061174,ink_red,ReAct|ReAct_percentile=0.9|ReAct (percentile: 0.9)
+ReAct,ink,dissimilar,4,0.7425835384092928,0.023816648975448444,0.4191023798115317,ink_black,ReAct|ReAct_percentile=0.9|ReAct (percentile: 0.9)
+ViM,ink,similar,0,0.6287716228134136,0.02170512593511834,0.7808656764095192,ink_red,"ViM|ViM_alpha=0.75 Feature_based_Dim=20|ViM (alpha=0.75, D=20)"
+ViM,ink,dissimilar,0,0.7305916344515206,0.025389213422181103,0.4462545919182239,ink_black,"ViM|ViM_alpha=0.75 Feature_based_Dim=20|ViM (alpha=0.75, D=20)"
+ViM,ink,similar,1,0.8102817302417311,0.019356158323899853,0.32375019964861845,ink_red,"ViM|ViM_alpha=0.75 Feature_based_Dim=20|ViM (alpha=0.75, D=20)"
+ViM,ink,dissimilar,1,0.692073794781379,0.0241894764747035,0.5026353617632966,ink_black,"ViM|ViM_alpha=0.75 Feature_based_Dim=20|ViM (alpha=0.75, D=20)"
+ViM,ink,similar,2,0.8032888203717978,0.019646818250385074,0.24564766011819197,ink_red,"ViM|ViM_alpha=0.75 Feature_based_Dim=20|ViM (alpha=0.75, D=20)"
+ViM,ink,dissimilar,2,0.772467253749905,0.02444133580440201,0.3925890432838205,ink_black,"ViM|ViM_alpha=0.75 Feature_based_Dim=20|ViM (alpha=0.75, D=20)"
+ViM,ink,similar,3,0.7503940890120345,0.01796302781008275,0.41255390512697654,ink_red,"ViM|ViM_alpha=0.75 Feature_based_Dim=20|ViM (alpha=0.75, D=20)"
+ViM,ink,dissimilar,3,0.7061606523974117,0.02112492491302446,0.4698929883405207,ink_black,"ViM|ViM_alpha=0.75 Feature_based_Dim=20|ViM (alpha=0.75, D=20)"
+ViM,ink,similar,4,0.7154850940605404,0.01948855914387197,0.47644146302507584,ink_red,"ViM|ViM_alpha=0.75 Feature_based_Dim=20|ViM (alpha=0.75, D=20)"
+ViM,ink,dissimilar,4,0.7378427559727888,0.023742757327972874,0.4280466379172656,ink_black,"ViM|ViM_alpha=0.75 Feature_based_Dim=20|ViM (alpha=0.75, D=20)"
+SHE,ink,similar,0,0.6407366513197642,0.018369720503213754,0.7476441463025076,ink_red,SHE|default|SHE
+SHE,ink,dissimilar,0,0.7436600902799423,0.021326878445147066,0.4345951126018208,ink_black,SHE|default|SHE
+SHE,ink,similar,1,0.8011985861405665,0.01643610055467953,0.3065005590161316,ink_red,SHE|default|SHE
+SHE,ink,dissimilar,1,0.7198277633307127,0.020254883614250707,0.4794761220252356,ink_black,SHE|default|SHE
+SHE,ink,similar,2,0.8169204808233161,0.017545753852429465,0.27695256348826064,ink_red,SHE|default|SHE
+SHE,ink,dissimilar,2,0.7386680994847127,0.021636972177199548,0.4436990896023,ink_black,SHE|default|SHE
+SHE,ink,similar,3,0.7739422095373013,0.016039818431594008,0.3074588723846031,ink_red,SHE|default|SHE
+SHE,ink,dissimilar,3,0.7096835782614831,0.019395015041086188,0.4689346749720492,ink_black,SHE|default|SHE
+SHE,ink,similar,4,0.7786643333819434,0.016883026713479847,0.33604855454400256,ink_red,SHE|default|SHE
+SHE,ink,dissimilar,4,0.7283323098918718,0.02068457545690405,0.4660597348666347,ink_black,SHE|default|SHE
+GradNorm,ink,similar,0,0.7485816267716645,0.04134982233852215,0.4119150295479955,ink_red,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=layer2.0.bn2.bias, summation_method=l1)"
+GradNorm,ink,dissimilar,0,0.7876347337423998,0.033417504513540225,0.3365277112282383,ink_black,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=layer3.1.bn2.weight, summation_method=l1)"
+GradNorm,ink,similar,1,0.8385589189114115,0.03524694925935823,0.2592237661715381,ink_red,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=layer2.0.bn2.bias, summation_method=l1)"
+GradNorm,ink,dissimilar,1,0.7358949220246154,0.029064302620322675,0.44769206197093114,ink_black,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=layer3.1.bn2.weight, summation_method=l1)"
+GradNorm,ink,similar,2,0.8096081331638925,0.044235592589100994,0.34690943938667945,ink_red,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=layer2.0.bn2.bias, summation_method=l1)"
+GradNorm,ink,dissimilar,2,0.7666755054792885,0.04314430975320306,0.3863600063887558,ink_black,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=layer3.1.bn2.weight, summation_method=l1)"
+GradNorm,ink,similar,3,0.7763518815580231,0.0494041139126385,0.387797476441463,ink_red,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=layer2.0.bn2.bias, summation_method=l1)"
+GradNorm,ink,dissimilar,3,0.7695668245247588,0.04204715258240225,0.3526593195975084,ink_black,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=layer3.1.bn2.weight, summation_method=l1)"
+GradNorm,ink,similar,4,0.7851225321694687,0.042859790019297746,0.39977639354735667,ink_red,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=layer2.0.bn2.bias, summation_method=l1)"
+GradNorm,ink,dissimilar,4,0.7497728270089303,0.03610270935653008,0.4061651493371666,ink_black,"gradnorm|gradnorm_summation_method=l1|GradNorm (parameter=layer3.1.bn2.weight, summation_method=l1)"
+Mahalanobis,ink,similar,0,0.9304250605890155,0.04258076277925991,0.12857371026992492,ink_red,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer4.0.bn1)
+Mahalanobis,ink,dissimilar,0,0.7453051561290963,0.04867257944049528,0.4352339881808018,ink_black,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer4.0)
+Mahalanobis,ink,similar,1,0.924459907085269,0.05286178484551647,0.12569877016451045,ink_red,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer4.0.bn1)
+Mahalanobis,ink,dissimilar,1,0.7502180628113937,0.05716783466891248,0.41702603417984346,ink_black,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer4.0)
+Mahalanobis,ink,similar,2,0.9453830822968966,0.0473595776494557,0.08768567321514135,ink_red,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer4.0.bn1)
+Mahalanobis,ink,dissimilar,2,0.7769403519708226,0.05145339874384677,0.3718255869669382,ink_black,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer4.0)
+Mahalanobis,ink,similar,3,0.9320500267355541,0.045222788601491926,0.13863600063887557,ink_red,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer4.0.bn1)
+Mahalanobis,ink,dissimilar,3,0.7732537336229983,0.049511292880522695,0.37102699249321197,ink_black,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer4.0)
+Mahalanobis,ink,similar,4,0.9291334208315104,0.04693778999643826,0.14438588084970452,ink_red,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer4.0.bn1)
+Mahalanobis,ink,dissimilar,4,0.7362463423597769,0.04956864963625731,0.45056700207634565,ink_black,mahalanobis|mahalanobis_module=all|Mahalanobis (module layer4.0)
+KNN,ink,similar,0,0.937265195863975,0.043781542554927604,0.11547676090081456,ink_red,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer3)"
+KNN,ink,dissimilar,0,0.7723149005323446,0.04085724250094779,0.37230474365117394,ink_black,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer4.0)"
+KNN,ink,similar,1,0.9166545141420664,0.04729048573286164,0.14023318958632805,ink_red,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer3)"
+KNN,ink,dissimilar,1,0.7782644293616051,0.045791663286500105,0.3520204440185274,ink_black,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer4.0)"
+KNN,ink,similar,2,0.9348208023443956,0.04338452920493169,0.11883085769046478,ink_red,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer3)"
+KNN,ink,dissimilar,2,0.7745375905396793,0.04096626510102843,0.34403449928126495,ink_black,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer4.0)"
+KNN,ink,similar,3,0.9319875280376103,0.048218617832681374,0.11403929084810734,ink_red,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer3)"
+KNN,ink,dissimilar,3,0.767032837739559,0.04526703523138028,0.363999361124421,ink_black,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer4.0)"
+KNN,ink,similar,4,0.9236057582133705,0.044842245159232824,0.13592077942820635,ink_red,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer3)"
+KNN,ink,dissimilar,4,0.7297993395701236,0.04084973190556027,0.4484906564446574,ink_black,"KNN|mahalanobis_module=all n_neighbours=1|KNN (n_neighbours 1,module layer4.0)"
+FeatureNorm,ink,similar,0,0.6195634813163615,0.021604504553668125,0.8113719853058616,ink_red,FeatureNorm|default|FeatureNorm (module=fc)
+FeatureNorm,ink,dissimilar,0,0.7357728068502348,0.025218805447810716,0.44433796518128094,ink_black,FeatureNorm|default|FeatureNorm (module=fc)
+FeatureNorm,ink,similar,1,0.8085109337999903,0.01897244522927178,0.3417984347548315,ink_red,FeatureNorm|default|FeatureNorm (module=fc)
+FeatureNorm,ink,dissimilar,1,0.6922998047707879,0.023713153649213305,0.511899057658521,ink_black,FeatureNorm|default|FeatureNorm (module=fc)
+FeatureNorm,ink,similar,2,0.8042193565411832,0.020009482732615703,0.26689027311931,ink_red,FeatureNorm|default|FeatureNorm (module=fc)
+FeatureNorm,ink,dissimilar,2,0.7668905638697252,0.02487163876304586,0.39482510781025393,ink_black,FeatureNorm|default|FeatureNorm (module=fc)
+FeatureNorm,ink,similar,3,0.7393526523752978,0.01826573073811754,0.4037693659159879,ink_red,FeatureNorm|default|FeatureNorm (module=fc)
+FeatureNorm,ink,dissimilar,3,0.7003425427558178,0.021558905300341744,0.4858648778150455,ink_black,FeatureNorm|default|FeatureNorm (module=fc)
+FeatureNorm,ink,similar,4,0.6979507371374207,0.019687187828311633,0.4839482510781025,ink_red,FeatureNorm|default|FeatureNorm (module=fc)
+FeatureNorm,ink,dissimilar,4,0.7320631223028053,0.023961812168395005,0.43731033381249,ink_black,FeatureNorm|default|FeatureNorm (module=fc)
+GRAM,ink,similar,0,0.5777587966917356,0.11960469038788646,0.6989298834052068,ink_red,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"
+GRAM,ink,dissimilar,0,0.23478716294273536,0.14410682496834237,0.9385082255230793,ink_black,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"
+GRAM,ink,similar,1,0.3892002249953126,0.13312003631291505,0.7647340680402491,ink_red,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"
+GRAM,ink,dissimilar,1,0.22155491771375582,0.15744813758755435,0.9506468615237182,ink_black,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"
+GRAM,ink,similar,2,0.4634278452532239,0.1256334636459598,0.7129851461427887,ink_red,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"
+GRAM,ink,dissimilar,2,0.22530908707470967,0.14809593571837903,0.9466538891550871,ink_black,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"
+GRAM,ink,similar,3,0.5717103115907307,0.12435911484868255,0.7214502475642869,ink_red,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"
+GRAM,ink,dissimilar,3,0.2232953496990927,0.13479432444311784,0.9583133684714902,ink_black,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"
+GRAM,ink,similar,4,0.61498024346715,0.11725093688695015,0.6078901134004153,ink_red,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"
+GRAM,ink,dissimilar,4,0.22443877416523617,0.1358529312286675,0.9461747324708513,ink_black,"GRAM|default|GRAM (powers=[1, 3, 5, 7])"
