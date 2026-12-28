@@ -27,6 +27,12 @@ OOD_SETS = {
     'chart_white':  {'file': 'Colour_chart/below_10p_coverage/white.txt', 'role': 'dissimilar', 'artefact': 'chart'},
 }
 
+# Ext2 adds synthetic groups on the fly: IGE_EXTRA_SETS can point to a JSON file with more entries like the above.
+import json as _json
+import os as _os
+if _os.environ.get('IGE_EXTRA_SETS'):
+    OOD_SETS.update(_json.loads(Path(_os.environ['IGE_EXTRA_SETS']).read_text()))
+
 CONFIDENCE_METHODS = ['MCP', 'ODIN', 'ReAct', 'ViM', 'SHE', 'gradnorm']
 FEATURE_METHODS = ['mahalanobis', 'KNN', 'FeatureNorm', 'GRAM']
 FAMILY = {**{m: 'confidence' for m in CONFIDENCE_METHODS}, **{m: 'feature' for m in FEATURE_METHODS}}
