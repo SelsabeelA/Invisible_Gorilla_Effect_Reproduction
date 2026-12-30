@@ -5,12 +5,13 @@ Folds: [0, 1, 2, 3, 4] | OOD images: {'ink_red': 23, 'ink_black': 824, 'ink_gree
 
 ### ID task per fold
 ```
-  tag  fold  seed  accuracy  balanced_accuracy  auc_malignant  always_benign_baseline    n
-fold0     0   100     0.820              0.833          0.913                   0.832 6261
-fold1     1   101     0.806              0.827          0.906                   0.832 6261
-fold2     2   102     0.816              0.826          0.904                   0.832 6261
-fold3     3   103     0.815              0.839          0.915                   0.832 6261
-fold4     4   104     0.818              0.825          0.907                   0.832 6261
+      tag  fold  seed  accuracy  balanced_accuracy  auc_malignant  always_benign_baseline    n
+    fold0     0   100     0.820              0.833          0.913                   0.832 6261
+    fold1     1   101     0.806              0.827          0.906                   0.832 6261
+    fold2     2   102     0.816              0.826          0.904                   0.832 6261
+    fold3     3   103     0.815              0.839          0.915                   0.832 6261
+    fold4     4   104     0.818              0.825          0.907                   0.832 6261
+bp4_fold0     0   200     0.866              0.842          0.915                   0.832 6261
 ```
 
 
@@ -71,4 +72,30 @@ FeatureNorm                                        defaults (no tuning)         
        GRAM                    paper_style (tuned on each ink test set)          0.428             0.279  14.913                  1.505
        GRAM BP1 chart-tuned (one setting, chosen on colour charts only)          0.428             0.279  14.913                  1.505
        GRAM                                        defaults (no tuning)          0.428             0.279  14.913                  1.505
+```
+
+
+### BP4: epochs
+```
+                    run      method  auroc_similar  auroc_dissimilar  gap_pp  id_balanced_accuracy
+30 epochs (main fold 0)         MCP          0.630             0.695  -6.516                 0.833
+30 epochs (main fold 0)        ODIN          0.659             0.695  -3.635                 0.833
+30 epochs (main fold 0)       ReAct          0.393             0.571 -17.801                 0.833
+30 epochs (main fold 0)         ViM          0.576             0.703 -12.770                 0.833
+30 epochs (main fold 0)         SHE          0.605             0.704  -9.879                 0.833
+30 epochs (main fold 0)    GradNorm          0.693             0.740  -4.722                 0.833
+30 epochs (main fold 0) Mahalanobis          0.825             0.463  36.182                 0.833
+30 epochs (main fold 0)         KNN          0.874             0.527  34.716                 0.833
+30 epochs (main fold 0) FeatureNorm          0.570             0.707 -13.690                 0.833
+30 epochs (main fold 0)        GRAM          0.397             0.261  13.565                 0.833
+  80 epochs (bp4_fold0)         MCP          0.696             0.711  -1.451                 0.842
+  80 epochs (bp4_fold0)        ODIN          0.736             0.716   2.023                 0.842
+  80 epochs (bp4_fold0)       ReAct          0.694             0.676   1.754                 0.842
+  80 epochs (bp4_fold0)         ViM          0.714             0.713   0.173                 0.842
+  80 epochs (bp4_fold0)         SHE          0.706             0.706   0.048                 0.842
+  80 epochs (bp4_fold0)    GradNorm          0.746             0.775  -2.950                 0.842
+  80 epochs (bp4_fold0) Mahalanobis          0.812             0.474  33.787                 0.842
+  80 epochs (bp4_fold0)         KNN          0.869             0.536  33.307                 0.842
+  80 epochs (bp4_fold0) FeatureNorm          0.729             0.754  -2.527                 0.842
+  80 epochs (bp4_fold0)        GRAM          0.374             0.302   7.213                 0.842
 ```
