@@ -5,10 +5,14 @@ The ring is drawn with the authors' generator (make_synthetic_artefacts.RandomEr
 middle of the image like an ink mark around a lesion) and filled with one colour per condition (ext2_colours.py).
 Each base image gets the same ring in every condition, so conditions only differ in colour or width.
 
+--design soft (the second design) draws the ring at 4x resolution and shrinks it, so the edges are soft like real
+ink after resizing, varies the radius, roundness and angle a little per image, and blends the colour with the skin
+underneath (--opacity, default 0.5). The default --design hard is the first design: a solid ring with sharp edges.
+
 Writes data/ISIC/ext2/fold<k>/<cond>/<image>.png, one list per condition in data/ISIC/annotations/Ext2/, rows in
 test.csv, and data/ISIC/ext2/extra_sets.json (point IGE_EXTRA_SETS at it before running run_ood_eval.py).
 
-Run from the repo root:  python ext2_make_images.py --fold 0 --n 300
+Run from the repo root:  python ext2_make_images.py --fold 0 --n 300 [--design soft]
 """
 import argparse
 import json
@@ -36,11 +40,26 @@ def ring_mask(img_t, width, seed):
     return r._get_bool_mask(img_t, h, w, i, j)[0].numpy()
 
 
+def soft_ring_alpha(width, seed, size=224, up=4):
+    rng = random.Random(seed)
+    scale, ellipse, angle = rng.uniform(0.38, 0.52), rng.uniform(0.85, 1.0), rng.uniform(0, 180)
+    random.seed(seed)
+    r = RandomErasing_ring(scale=(scale, scale), ratio=(1, 1), setting='near_centre', ring_width=width * up,
+                           ellipse_parameter=ellipse, rotation_angle=angle)
+    big = torch.zeros(3, size * up, size * up)
+    h, w = r._get_artefact_area(size * up, size * up)
+    i, j = r._get_erased_coordinates(size * up, size * up, h, w)
+    m = r._rotate_mask(r._get_bool_mask(big, h, w, i, j))[0].float().numpy()
+    return m.reshape(size, up, size, up).mean(axis=(1, 3))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--fold', type=int, required=True)
     ap.add_argument('--n', type=int, default=300)
     ap.add_argument('--seed', type=int, default=0)
+    ap.add_argument('--design', choices=['hard', 'soft'], default='hard')
+    ap.add_argument('--opacity', type=float, default=0.5)
     ap.add_argument('--isic-root', default='data/ISIC')
     ap.add_argument('--id-scores', default='outputs/part1_full_runs/scores_fold{fold}.npz',
                     help='score file whose id_paths are this fold\'s ID test images')
@@ -63,9 +82,16 @@ def main() -> int:
         for c in conds:
             key = (idx, c['width'])
             if key not in masks:
-                masks[key] = ring_mask(img_t, c['width'], args.seed * 100003 + idx)
-            new = img.copy()
-            new[masks[key]] = (c['R'], c['G'], c['B'])
+                if args.design == 'soft':
+                    masks[key] = soft_ring_alpha(c['width'], args.seed * 100003 + idx) * args.opacity
+                else:
+                    masks[key] = ring_mask(img_t, c['width'], args.seed * 100003 + idx)
+            if args.design == 'soft':
+                a = masks[key][..., None]
+                new = np.round(img * (1 - a) + np.array((c['R'], c['G'], c['B'])) * a).astype(np.uint8)
+            else:
+                new = img.copy()
+                new[masks[key]] = (c['R'], c['G'], c['B'])
             dest = out_dir / c['cond'] / (Path(rel).stem + '.png')
             dest.parent.mkdir(parents=True, exist_ok=True)
             Image.fromarray(new).save(dest)
@@ -91,7 +117,8 @@ def main() -> int:
     new = pd.DataFrame(rows, columns=test.columns)
     test = pd.concat([test, new[~new['Path'].isin(test['Path'])]], ignore_index=True)
     test.to_csv(test_csv, index=False)
-    ring_px = {w: int(np.mean([m.sum() for (i, ww), m in masks.items() if ww == w])) for w in (2, 4, 8)}
+    ring_px = {w: round(float(np.mean([(m > 0).sum() for (i, ww), m in masks.items() if ww == w])))
+               for w in (2, 4, 8)}
     print(f'fold {args.fold}: {len(base)} base images x {len(conds)} conditions -> {len(rows)} images; '
           f'mean ring pixels per width {ring_px}; test.csv now {len(test)} rows')
     return 0
