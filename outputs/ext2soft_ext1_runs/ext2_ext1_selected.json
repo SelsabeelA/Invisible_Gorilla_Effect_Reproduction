@@ -1,0 +1,12 @@
+{
+ "FeatureNorm": "FeatureNorm (module=fc)",
+ "GRAM": "GRAM (powers=[1, 3, 5, 7])",
+ "KNN": "KNN (n_neighbours 1,module layer4.0.bn1)",
+ "MCP": "MCP",
+ "ODIN": "ODIN (T=10.0, noiseMagnitude=0.01)",
+ "ReAct": "ReAct (percentile: 0.9)",
+ "SHE": "SHE",
+ "ViM": "ViM (alpha=0.75, D=20)",
+ "gradnorm": "GradNorm (parameter=layer3.1.bn2.weight, summation_method=l1)",
+ "mahalanobis": "Mahalanobis (module layer4.0.bn1)"
+}
