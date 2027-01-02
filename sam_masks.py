@@ -9,6 +9,10 @@ Fix pass: for the images that look wrong, click positive/negative points in tool
 the json and pass it with --prompts. Only those images are redone; the rest keep their first-pass mask.
 Repeat until all masks fit.
 
+SAM gives three masks per prompt. All three are saved (candidates/) and shown on the sheets, the one the
+script picked marked with *. If one of the others is right, press 1/2/3 on that image in the click page
+(no points needed) and apply it locally with apply_picks.py, no new SAM run needed.
+
 Masks are made on the 224x224 store images, which is what the models see. --exclude skips images that
 already have a mask (e.g. the Missouri S&T ink masks), --max-per-set takes a random sample of the rest.
 Masks that look suspicious (very big, sitting on the lesion in the middle, low SAM score, no ink-coloured
@@ -28,7 +32,6 @@ import numpy as np
 import pandas as pd
 from PIL import Image, ImageDraw
 from scipy import ndimage
-from skimage.color import rgb2lab
 
 import ige_lib
 
@@ -59,6 +62,7 @@ CENTRE = np.hypot(*np.meshgrid(np.arange(224) - 111.5, np.arange(224) - 111.5)) 
 
 
 def candidates(img, colour, min_px=6, keep=3):
+    from skimage.color import rgb2lab
     lab = rgb2lab(img)
     L, a, b = lab[..., 0], lab[..., 1], lab[..., 2]
     C = np.hypot(a, b)
@@ -107,35 +111,45 @@ def review_reason(mask, score, cand_px, source):
     return ''
 
 
-def overlay(img, mask, label):
-    base = Image.fromarray(img).convert('RGB').resize((336, 336), Image.NEAREST)
-    m = Image.fromarray((mask * 255).astype(np.uint8)).resize((336, 336), Image.NEAREST)
-    edge = np.array(m) > 0
-    edge = edge & ~ndimage.binary_erosion(edge, iterations=2)
-    arr = np.array(base)
-    arr[edge] = [0, 255, 0]
-    out = Image.fromarray(arr)
-    ImageDraw.Draw(out).rectangle([0, 0, 336, 16], fill=(0, 0, 0))
-    ImageDraw.Draw(out).text((4, 3), label, fill=(255, 255, 0))
-    return out
+def panel(img, mask, label, size=256):
+    base = Image.fromarray(img).convert('RGB').resize((size, size), Image.NEAREST)
+    if mask is not None:
+        m = np.array(Image.fromarray((mask * 255).astype(np.uint8)).resize((size, size), Image.NEAREST)) > 0
+        edge = m & ~ndimage.binary_erosion(m, iterations=2)
+        arr = np.array(base)
+        arr[edge] = [0, 255, 0]
+        base = Image.fromarray(arr)
+    d = ImageDraw.Draw(base)
+    d.rectangle([0, 0, size, 15], fill=(0, 0, 0))
+    d.text((4, 2), label, fill=(255, 255, 0))
+    return base
 
 
-def sheets(rows, img_dir, mask_dir, out_dir, per_sheet=12, cols=4):
-    out_dir.mkdir(parents=True, exist_ok=True)
+def sheets(rows, out, per_sheet=8, size=256):
+    img_dir, cand_dir = out / 'originals', out / 'candidates'
+    sheet_dir = out / 'sheets'
+    if sheet_dir.is_dir():
+        shutil.rmtree(sheet_dir)
+    sheet_dir.mkdir(parents=True)
     for s in range(0, len(rows), per_sheet):
         chunk = rows[s:s + per_sheet]
-        r = (len(chunk) + cols - 1) // cols
-        sheet = Image.new('RGB', (cols * 2 * 336, r * 336), (40, 40, 40))
+        sheet = Image.new('RGB', (4 * size, len(chunk) * size), (40, 40, 40))
         for i, row in enumerate(chunk):
             img = np.array(Image.open(img_dir / f"{row['id']}.png").convert('RGB'))
-            mask = np.array(Image.open(mask_dir / f"{row['id']}.png")) > 0
-            flag = f" CHECK: {row['review']}" if isinstance(row.get('review'), str) and row['review'] else ''
-            lab = f"{s + i + 1}. {row['id']} {row['set']} {row['source']}{flag}"
-            cell = Image.new('RGB', (672, 336))
-            cell.paste(Image.fromarray(img).resize((336, 336), Image.NEAREST), (0, 0))
-            cell.paste(overlay(img, mask, lab), (336, 0))
-            sheet.paste(cell, ((i % cols) * 672, (i // cols) * 336))
-        sheet.save(out_dir / f'sheet_{s // per_sheet + 1:02d}.png')
+            flag = f"  CHECK: {row['review']}" if isinstance(row.get('review'), str) and row['review'] else ''
+            sheet.paste(panel(img, None, f"{s + i + 1}. {row['id']} {row['set']}{flag}", size), (0, i * size))
+            for k in range(3):
+                f = cand_dir / f"{row['id']}_{k + 1}.png"
+                if not f.is_file():
+                    continue
+                m = np.array(Image.open(f)) > 0
+                star = ' *' if int(row.get('pick', 0) or 0) == k + 1 else ''
+                sheet.paste(panel(img, m, f"{k + 1}{star}  {100 * m.mean():.1f}%", size), ((k + 1) * size, i * size))
+        sheet.save(sheet_dir / f'sheet_{s // per_sheet + 1:02d}.png')
+
+
+def sort_rows(rows):
+    return sorted(rows, key=lambda r: (not (isinstance(r.get('review'), str) and r['review']), r['set'], r['id']))
 
 
 def main():
@@ -158,10 +172,12 @@ def main():
     predictor = SamPredictor(sam)
 
     root, out = Path(args.isic_root), Path(args.out)
-    img_dir, mask_dir = out / 'originals', out / 'masks'
-    img_dir.mkdir(parents=True, exist_ok=True)
-    mask_dir.mkdir(parents=True, exist_ok=True)
-    clicks = json.loads(Path(args.prompts).read_text()) if args.prompts else {}
+    img_dir, mask_dir, cand_dir = out / 'originals', out / 'masks', out / 'candidates'
+    for d in (img_dir, mask_dir, cand_dir):
+        d.mkdir(parents=True, exist_ok=True)
+    given = json.loads(Path(args.prompts).read_text()) if args.prompts else {}
+    picks = {k: int(v) for k, v in given.get('_picks', {}).items()}
+    clicks = {k: v for k, v in given.items() if not k.startswith('_')}
     old = {}
     if (out / 'summary.csv').is_file():
         old = {r['id']: r for r in pd.read_csv(out / 'summary.csv').to_dict('records')}
@@ -181,7 +197,7 @@ def main():
         print(f'{set_name}: {len(paths)} images ({len(missing)} not in the store)')
         for rel in paths:
             iid = isic_id(rel)
-            if iid in old and iid not in clicks and (mask_dir / f'{iid}.png').is_file():
+            if iid in old and iid not in clicks and iid not in picks and (mask_dir / f'{iid}.png').is_file():
                 rows.append(old[iid])
                 continue
             img = np.array(Image.open(root / rel).convert('RGB'))
@@ -192,11 +208,15 @@ def main():
                 choice, source = clicks[iid].get('choice'), 'clicks'
             else:
                 pos, neg, choice, source = auto_pos, [], None, 'auto'
+                if iid in picks:
+                    choice, source = picks[iid] - 1, 'picked'
                 centre = [112, 112]
                 if not cand[112, 112]:
                     neg = [centre]
+            for k in range(3):
+                (cand_dir / f'{iid}_{k + 1}.png').unlink(missing_ok=True)
             if not pos:
-                mask, score, source = np.zeros(img.shape[:2], bool), 0.0, 'none'
+                mask, score, source, k = np.zeros(img.shape[:2], bool), 0.0, 'none', -1
             else:
                 predictor.set_image(img)
                 coords = np.array(pos + neg, float)
@@ -204,20 +224,20 @@ def main():
                 masks, scores, _ = predictor.predict(point_coords=coords, point_labels=labels, multimask_output=True)
                 k = pick_mask(masks, scores, cand if source == 'auto' else None, choice)
                 mask, score = masks[k], float(scores[k])
+                for j, m in enumerate(masks):
+                    Image.fromarray((m * 255).astype(np.uint8)).save(cand_dir / f'{iid}_{j + 1}.png')
             Image.fromarray((mask * 255).astype(np.uint8)).save(mask_dir / f'{iid}.png')
             used[iid] = {'pos': pos, 'neg': neg}
             rows.append({'id': iid, 'path': rel, 'set': set_name, 'source': source, 'n_pos': len(pos),
                          'n_neg': len(neg), 'sam_score': round(score, 3),
                          'area_pct': round(100 * mask.mean(), 3),
                          'colour_px_pct': round(100 * cand.mean(), 3),
-                         'review': review_reason(mask, score, int(cand.sum()), source)})
+                         'pick': k + 1, 'review': review_reason(mask, score, int(cand.sum()), source)})
 
-    rows.sort(key=lambda r: (not (isinstance(r.get('review'), str) and r['review']), r['set'], r['id']))
+    rows = sort_rows(rows)
     pd.DataFrame(rows).to_csv(out / 'summary.csv', index=False)
     (out / 'prompts_used.json').write_text(json.dumps(used, indent=1))
-    if (out / 'sheets').is_dir():
-        shutil.rmtree(out / 'sheets')
-    sheets(rows, img_dir, mask_dir, out / 'sheets')
+    sheets(rows, out)
     df = pd.DataFrame(rows)
     print(df.groupby(['set', 'source']).size().to_string())
     flagged = df['review'].fillna('').astype(bool)

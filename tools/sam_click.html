@@ -39,7 +39,9 @@
 <div class="help">
   Click on the artefact to add a positive point (green). Shift+click or right-click on something that should not be
   in the mask (red), e.g. the lesion. Keys: n / p next and previous, u undo, m mask on/off.
-  Choose SAM's mask: 1, 2 or 3 (leave it to let the script pick). Only images with points end up in the json.
+  If one of SAM's three masks on the sheet is already right, just press 1, 2 or 3 on that image (no points
+  needed), apply_picks.py uses it without running SAM again. If you add points, 1/2/3 instead picks which of
+  SAM's new masks to keep (leave it to let the script pick).
 </div>
 <script>
 const S = 672, BASE = 224, K = S / BASE;
@@ -49,6 +51,15 @@ let items = [], idx = 0, clicks = {}, masks = {}, showMask = true;
 function idOf(name) { const m = name.match(/ISIC_\d+/); return m ? m[0] : name.replace(/\.png$/, ''); }
 function save() { try { localStorage.setItem('samClicks', JSON.stringify(clicks)); } catch (e) {} }
 function load() { try { const v = localStorage.getItem('samClicks'); if (v) clicks = JSON.parse(v); } catch (e) {} }
+function fromJson(j) {
+  const c = {};
+  for (const [id, v] of Object.entries(j)) {
+    if (id === '_picks') { for (const [pid, k] of Object.entries(v)) { c[pid] = c[pid] || { pos: [], neg: [] }; c[pid].choice = k; } continue; }
+    c[id] = { pos: v.pos || [], neg: v.neg || [] };
+    if (v.choice !== undefined) c[id].choice = v.choice + 1;
+  }
+  return c;
+}
 
 function readImages(files, cb) {
   let left = files.length; const out = [];
@@ -79,7 +90,8 @@ function draw() {
   }
   document.getElementById('name').textContent = `${idx + 1}/${items.length}  ${it.id}` + (c.choice ? `  (mask ${c.choice})` : '');
   [...document.getElementById('list').children].forEach((el, i) => {
-    el.className = (i === idx ? 'on ' : '') + (clicks[items[i].id] && ((clicks[items[i].id].pos || []).length) ? 'done' : '');
+    const c = clicks[items[i].id];
+    el.className = (i === idx ? 'on ' : '') + (c && (((c.pos || []).length) || c.choice) ? 'done' : '');
   });
 }
 
@@ -105,7 +117,7 @@ cv.addEventListener('contextmenu', e => { e.preventDefault(); addPoint(e, true);
 
 document.getElementById('imgs').onchange = e => readImages(e.target.files, out => { items = out.sort((a, b) => a.id.localeCompare(b.id)); idx = 0; buildList(); draw(); });
 document.getElementById('masks').onchange = e => readImages(e.target.files, out => { out.forEach(o => masks[o.id] = o.img); draw(); });
-document.getElementById('jsonin').onchange = e => { const r = new FileReader(); r.onload = () => { try { clicks = JSON.parse(r.result); save(); draw(); } catch (err) { console.log('bad json', err); } }; r.readAsText(e.target.files[0]); };
+document.getElementById('jsonin').onchange = e => { const r = new FileReader(); r.onload = () => { try { clicks = fromJson(JSON.parse(r.result)); save(); draw(); } catch (err) { console.log('bad json', err); } }; r.readAsText(e.target.files[0]); };
 
 function undo() {
   if (!items.length) return;
@@ -121,11 +133,14 @@ document.getElementById('undo').onclick = undo;
 document.getElementById('clear').onclick = clearImg;
 document.getElementById('toggle').onclick = () => { showMask = !showMask; draw(); };
 document.getElementById('export').onclick = () => {
-  const out = {};
+  const out = { _picks: {} };
   for (const [id, c] of Object.entries(clicks)) {
-    if (!(c.pos || []).length) continue;
-    out[id] = { pos: c.pos, neg: c.neg || [] };
-    if (c.choice) out[id].choice = c.choice - 1;
+    if ((c.pos || []).length) {
+      out[id] = { pos: c.pos, neg: c.neg || [] };
+      if (c.choice) out[id].choice = c.choice - 1;
+    } else if (c.choice) {
+      out._picks[id] = c.choice;
+    }
   }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }));
